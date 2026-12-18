@@ -133,6 +133,8 @@ Quota ledger slice implemented: provider free-limit/429 responses can be persist
 
 Explicit fallback executor slice implemented: candidates are attempted in declared order only when the caller opts in; active cooldowns and ineligible routes are skipped, quota failures may advance to the next candidate, and ordinary failures stop the sequence.
 
+Verification-hardening batch implemented: changed-content preflight scans for secret-like paths/assignments, dependency manifest changes, and protected-check definition drift. Secret/protected-check findings fail preflight; dependency changes are reported for review.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
