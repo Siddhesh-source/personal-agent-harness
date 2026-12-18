@@ -24,8 +24,9 @@ import { pruneJsonl, redactJsonl } from "./retention.js";
 import { classifyChangeRisk } from "./change-risk.js";
 import { evaluateReadiness } from "./readiness.js";
 import { probeCodex } from "./codex-probe.js";
+import { appendEscalation, escalationGate, readEscalations } from "./escalation.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -113,6 +114,7 @@ async function main(): Promise<void> {
   if (command === "risk") { const paths = args.filter((value) => value !== "--paths"); if (!paths.length) usage(); const result = classifyChangeRisk(paths); console.log(JSON.stringify(result, null, 2)); if (result.highest === "high") process.exitCode = 1; return; }
   if (command === "readiness") { const configPath = args[0]; if (!configPath) usage(); const result = evaluateReadiness(JSON.parse(readFileSync(configPath, "utf8"))); console.log(JSON.stringify(result, null, 2)); if (!result.allowed) process.exitCode = 1; return; }
   if (command === "codex") { if (args[0] !== "status") usage(); console.log(JSON.stringify(await probeCodex(), null, 2)); return; }
+  if (command === "escalation") { const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "escalation.jsonl"); if (action === "record") { const requestPath = args[1]; if (!requestPath) usage(); const request = appendEscalation(path, JSON.parse(readFileSync(requestPath, "utf8"))); console.log(JSON.stringify({ path, requestId: request.requestId, approval: request.approval, executionEnabled: false }, null, 2)); return; } if (action === "list") { console.log(JSON.stringify({ path, requests: readEscalations(path) }, null, 2)); return; } if (action === "gate") { const taskId = args[1]; if (!taskId) usage(); const result = escalationGate(taskId, path); console.log(JSON.stringify({ path, ...result }, null, 2)); process.exitCode = 1; return; } usage(); }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
     if (args.includes("--live")) { const outDir = arg("--out-dir", args) ?? resolve(".harness", "evaluations", `live-${Date.now()}`); const report = await runLiveEvaluation(manifest, outDir); console.log(JSON.stringify({ ...report, outDir }, null, 2)); return; }

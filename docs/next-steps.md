@@ -161,6 +161,8 @@ Phase G is complete: `eval/readiness.example.json` shows the expected personal a
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.
 
+Codex escalation requests are now auditable and fail closed even after approval. The next requirement is evidence collection, not enabling execution.
+
 Personal recommendations are now evidence-shaped but intentionally conservative. Populate repeated held-out observations and a measured post-adoption outcome before treating any candidate as a default.
 
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
