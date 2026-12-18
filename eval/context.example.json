@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "repositoryRoot": ".",
+  "budgetTokens": 1600,
+  "items": [
+    { "id": "instructions", "kind": "instruction", "source": "personal-agent-harness.md", "reason": "project constraints and safety boundary", "budgetShare": 0.35 },
+    { "id": "implementation", "kind": "file", "source": "docs/implementation.md", "reason": "current implementation and acceptance evidence", "budgetShare": 0.35 },
+    { "id": "tests", "kind": "test", "source": "test/evaluation.test.mjs", "reason": "evaluation invariants and protected behavior", "budgetShare": 0.20 }
+  ],
+  "skill": {
+    "source": "skills/context-budget/SKILL.md",
+    "version": "1.0.0",
+    "authoritativeSources": ["https://nodejs.org/api/fs.html", "https://www.typescriptlang.org/docs/handbook/compiler-options.html"]
+  }
+}

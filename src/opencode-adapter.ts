@@ -81,7 +81,8 @@ export class OpenCodeAdapter implements AgentAdapter {
       child.stderr.on("data", (chunk: Buffer | string) => chunk.toString().split(/\r?\n/).forEach((line) => consume(line, "stderr")));
       child.on("error", (error) => finish({ success: false, error: error.message }, resolve));
       child.on("close", (code, signal) => { if (buffer.trim()) consume(buffer, "stdout"); if (cancelled) finish({ success: false, error: "cancelled" }, resolve); else if (code === 0) finish({ success: true }, resolve); else finish({ success: false, error: `OpenCode exited with code ${code ?? "unknown"}${signal ? ` (${signal})` : ""}` }, resolve); });
-      child.stdin.end(`${input.task.request}\n`, "utf8");
+      const context = input.task.context?.rendered ? `\n\nUse only this bounded context. Do not assume omitted files are relevant:\n\n${input.task.context.rendered}` : "";
+      child.stdin.end(`${input.task.request}${context}\n`, "utf8");
     });
   }
 }

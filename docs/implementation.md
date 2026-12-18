@@ -1,4 +1,4 @@
-# Implemented slices through prompt 6
+# Implemented slices through prompt 8
 
 This is the first executable slice. It is deliberately local and provider-free by default.
 
@@ -10,6 +10,8 @@ npm test
 npm run build
 node dist/cli.js validate path\to\task.json
 node dist/cli.js eligibility opencode/deepseek-v4.1-flash-free --refresh
+node dist/cli.js context eval\context.example.json --cache .harness\context-cache.json
+node dist/cli.js context eval\context.example.json --skill --cache .harness\context-cache.json
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -27,6 +29,8 @@ Verification runs independently after the adapter returns. Commands are passed a
 
 Prompt 7 adds `eval/manifest.example.json` and the paired evaluation runner. It requires localized bug, multi-file feature, and security/test-sensitive task types, pinned repository revision, and protected acceptance commands. Direct and harness lanes receive the same input fingerprint; execution order alternates by task. `--fake` validates the runner and writes `attempts.jsonl` plus `report.md`. `--live` uses only the currently eligible zero-price OpenCode route, gives each lane a clean worktree, runs acceptance checks independently, and writes the same artifacts locally. It fails closed if eligibility is not current and never invokes a paid fallback.
 
+Prompt 8 adds `src/context.ts`, a bounded context manifest with per-item reasons, SHA-256 content hashes, token estimates, budget shares, and a local cache that refreshes changed sources. OpenCode receives only the rendered bundle when a task includes `context`; the full repository and full skill library are never loaded by default. `skills/context-budget/SKILL.md` is the one selective experimental skill, versioned with authoritative Node.js and TypeScript sources. `src/ablation.ts` runs baseline, context-only, skill-only, and context-plus-skill variants while recording preparation cost, provider consumption provenance, sample size, and outcomes. It deliberately makes no improvement claim without held-out comparative evidence.
+
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
 ## Prompt 2 acceptance evidence
@@ -38,3 +42,4 @@ Events are append-only JSONL with a versioned envelope, contiguous sequence numb
 - The live `eligibility` CLI test used the exact installed OpenCode route and did not send a model request; it only read the catalog.
 - The live adapter smoke request is run separately because it sends one small request to the currently eligible limited-time free route; it is not part of the repeatable test suite.
 - OS-level isolation remains unavailable for this OpenCode path; the limitation is explicit and is not represented as a successful security control.
+- Prompt 8 context unit tests: bounded rendering, changed-source cache invalidation, traversal rejection, and four-variant ablation accounting.

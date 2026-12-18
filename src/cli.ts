@@ -10,8 +10,9 @@ import { createTaskWorktree, inspectScope } from "./worktree.js";
 import { runVerification } from "./verification.js";
 import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, syntheticExecutor, writeEvaluationResults } from "./evaluation.js";
 import { runLiveEvaluation } from "./live-evaluation.js";
+import { buildContextBundle, contextFingerprint, loadContextManifest } from "./context.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -26,6 +27,12 @@ async function main(): Promise<void> {
     const selector = args[0]; if (!selector) usage();
     const result = await getEligibility(selector, { refresh: args.includes("--refresh"), requireOpenSourceLicense: args.includes("--open-source"), cachePath: arg("--cache", args) ?? resolve(".harness", "eligibility.json") });
     console.log(JSON.stringify(result, null, 2)); if (result.status !== "eligible") process.exitCode = 1; return;
+  }
+  if (command === "context") {
+    const manifestPath = args[0]; if (!manifestPath) usage();
+    const manifest = loadContextManifest(manifestPath);
+    const bundle = buildContextBundle(manifest, { cachePath: arg("--cache", args), includeSkill: args.includes("--skill") });
+    console.log(JSON.stringify({ ...bundle, fingerprint: contextFingerprint(bundle) }, null, 2)); return;
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);

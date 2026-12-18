@@ -51,3 +51,12 @@ test("CLI eligibility reports the live selected free route", async () => {
   const output = execFileSync(process.execPath, [cli, "eligibility", "opencode/deepseek-v4.1-flash-free", "--refresh", "--cache", join(dir, "eligibility.json")], { encoding: "utf8" });
   const result = JSON.parse(output); assert.equal(result.status, "eligible"); assert.equal(result.price.inputZero, true); assert.equal(result.price.outputZero, true);
 });
+
+test("CLI context renders a bounded bundle and fingerprint", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-context-cli-"));
+  const source = join(dir, "source.md"); const manifest = join(dir, "context.json");
+  await writeFile(source, "context source");
+  await writeFile(manifest, JSON.stringify({ schemaVersion: "1.0.0", repositoryRoot: dir, budgetTokens: 100, items: [{ id: "source", kind: "file", source: "source.md", reason: "targeted file", budgetShare: 1 }] }));
+  const result = JSON.parse(execFileSync(process.execPath, [cli, "context", manifest, "--cache", join(dir, "cache.json")], { encoding: "utf8" }));
+  assert.equal(result.items.length, 1); assert.equal(result.items[0].reason, "targeted file"); assert.equal(result.fingerprint.length, 64); assert.ok(result.estimatedTokens <= 100);
+});

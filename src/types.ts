@@ -33,6 +33,26 @@ export interface TaskSpec {
     gitPush: "deny" | "ask";
     secretFiles: "deny";
   };
+  context?: ContextBundle;
+}
+
+export interface ContextItem {
+  id: string;
+  kind: "instruction" | "file" | "symbol" | "test" | "diff" | "skill";
+  source: string;
+  reason: string;
+  contentHash: string;
+  estimatedTokens: number;
+  budgetTokens: number;
+  content: string;
+}
+
+export interface ContextBundle {
+  schemaVersion: "1.0.0";
+  budgetTokens: number;
+  estimatedTokens: number;
+  items: ContextItem[];
+  rendered: string;
 }
 
 export interface ModelEligibility {
