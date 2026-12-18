@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordId": "learning-phase-example",
+  "taskId": "phase-example",
+  "concept": "provider permissions and containment",
+  "prompt": "Explain what the live permission probe proved, what it did not prove, and the rollback or approval path.",
+  "response": "The provider process could perform several actions despite declarative policy. The result is not an OS sandbox. Keep untrusted work blocked and require a proven containment backend before relaxing the gate.",
+  "critical": true,
+  "assessment": "needs_review",
+  "reviewer": null,
+  "createdAt": "2026-12-18T00:00:00.000Z",
+  "evidence": ["docs/results.md", "docs/ownership.md"]
+}

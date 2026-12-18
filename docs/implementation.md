@@ -24,6 +24,8 @@ node dist/cli.js history permissions --db .harness\history.db
 node dist/cli.js history preparation --db .harness\history.db
 node dist/cli.js history routing --db .harness\history.db
 node dist/cli.js history failures --db .harness\history.db
+node dist/cli.js learning record eval\learning.phase.example.json --log .harness\learning.jsonl
+node dist/cli.js learning list --log .harness\learning.jsonl
 node dist/cli.js ownership record eval\ownership.phase-f.json --log .harness\ownership.jsonl
 node dist/cli.js ownership list --log .harness\ownership.jsonl
 node dist/cli.js quota status opencode/deepseek-v4.1-flash-free --ledger .harness\quota.json
@@ -77,6 +79,8 @@ History expansion now indexes Phase C preparation observations and routing decis
 The `history failures` query groups recorded failure classes by task and lane, including occurrences, unsuccessful attempts, repair attempts, and latest evidence time. It is intentionally derived from imported attempts rather than a second failure log.
 
 Evaluation reports now include per-lane elapsed-time standard deviation and a personal adoption evidence gate. The gate remains false for synthetic runs, fewer than five personal tasks, tied verified outcomes, or any invalid changes; it is an evidence guard, not an automatic model decision.
+
+The learning ledger adds explain-back records for consequential concepts. Critical records cannot be marked understood without a reviewer; unresolved critical understanding remains non-approvable. Routine work does not require a learning record.
 
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 

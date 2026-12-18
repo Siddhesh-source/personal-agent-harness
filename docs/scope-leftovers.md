@@ -262,6 +262,7 @@ The React dashboard remains intentionally deferred. It is not missing by acciden
 The original scope explicitly includes preserving developer understanding. Still absent:
 
 - Explain-back prompts for important changes.
+- Explain-back records are now supported locally with criticality, evidence, assessment, and reviewer fields; automatic prompt generation and task integration remain.
 - Failure prediction or debugging exercises tied to actual tasks.
 - Small modification exercises to verify understanding.
 - Concept/debt tracking for unresolved critical topics.

@@ -141,6 +141,8 @@ Recurring failure query implemented: imported attempts can now be grouped by tas
 
 Repeated-evaluation guard implemented: reports now include elapsed variance and explicitly state whether the sample is sufficient for personal adoption. Small or tied samples remain non-adoptable.
 
+Developer-understanding slice implemented: consequential concepts can be recorded with an explain-back response, evidence, assessment, reviewer, and criticality. Critical items remain blocked until reviewed as understood.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
