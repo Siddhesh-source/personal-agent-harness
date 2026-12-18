@@ -14,6 +14,7 @@ import { buildContextBundle, contextFingerprint, loadContextManifest } from "./c
 import { routeTask } from "./routing.js";
 import { HistoryStore } from "./history.js";
 import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
+import { authorizeContainment, containmentStatus } from "./containment.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -73,13 +74,14 @@ async function main(): Promise<void> {
   if (command === "run") {
     const taskPath = args[0]; if (!taskPath) usage();
     const task = loadTask(taskPath); const prepared = prepareRun(task); const logPath = arg("--events", args) ?? eventPath(taskPath, prepared.runId);
-    if (args.includes("--dry-run")) { console.log(JSON.stringify({ dryRun: true, runId: prepared.runId, taskId: task.taskId, model: task.model.selector, limits: task.limits, policy: task.policy, checks: task.checks.map((check) => check.id), events: logPath }, null, 2)); return; }
+    if (args.includes("--dry-run")) { console.log(JSON.stringify({ dryRun: true, runId: prepared.runId, taskId: task.taskId, model: task.model.selector, limits: task.limits, policy: task.policy, containment: { decision: authorizeContainment(task), status: containmentStatus() }, checks: task.checks.map((check) => check.id), events: logPath }, null, 2)); return; }
     mkdirSync(dirname(logPath), { recursive: true }); const controller = new AbortController();
     const onSignal = () => controller.abort(); process.once("SIGINT", onSignal);
     const adapter = args.includes("--opencode") ? new OpenCodeAdapter({ diagnosticPath: `${logPath}.diagnostic.jsonl` }) : new FakeAdapter("success");
     let worktree: Awaited<ReturnType<typeof createTaskWorktree>> | undefined;
     let executionTask = task;
     if (args.includes("--opencode")) {
+      const containment = authorizeContainment(task); if (!containment.allowed) { console.log(JSON.stringify({ blocked: true, reason: containment.reason, containment }, null, 2)); process.exitCode = 1; return; }
       const eligibility = await getEligibility(task.model.selector, { requireOpenSourceLicense: task.model.requireOpenSourceLicense, cachePath: resolve(".harness", "eligibility.json") });
       if (eligibility.status !== "eligible") { console.log(JSON.stringify({ blocked: true, reasons: eligibility.reasons, eligibility }, null, 2)); process.exitCode = 1; return; }
       worktree = await createTaskWorktree(task);

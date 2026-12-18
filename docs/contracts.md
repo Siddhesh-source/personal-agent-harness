@@ -52,6 +52,7 @@ type TaskSpec = {
     gitPush: "deny" | "ask";
     secretFiles: "deny";
   };
+  containment?: { trust: "trusted_personal" | "untrusted" }; // untrusted requires a proven OS/process backend
 };
 ```
 

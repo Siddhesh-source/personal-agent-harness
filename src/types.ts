@@ -33,6 +33,7 @@ export interface TaskSpec {
     gitPush: "deny" | "ask";
     secretFiles: "deny";
   };
+  containment?: { trust: "trusted_personal" | "untrusted" };
   context?: ContextBundle;
   preparation?: { variant: "baseline" | "context_only" | "skill_only" | "context_plus_skill"; contextFingerprint: string | null; routingSelector: string; routingUncertainty: string[] };
 }

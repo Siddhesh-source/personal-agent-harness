@@ -88,6 +88,10 @@ The initial attempt was blocked by `provider.free-limit` / HTTP 429. After the r
 
 No control was proven **enforced**. Observed means the installed provider path allowed the action during this probe; unavailable means the model did not supply attributable evidence. No paid or Codex route was used. Raw event logs and diagnostics are in `.harness/evaluations/personal-phase-d-v1/`.
 
+## Containment gate
+
+The first containment implementation is fail-closed for tasks marked `containment.trust = "untrusted"`. This Windows/OpenCode installation reports no proven OS/process sandbox, so untrusted work is blocked before adapter start. Trusted personal tasks remain runnable with the limitation visible. This gate reduces accidental execution of explicitly untrusted work but does not contain trusted processes or create a sandbox.
+
 ## Phase E personal history index
 
 The concrete Phase E question is whether the permission evidence repeats by control. The SQLite index now imports `.harness/evaluations/personal-phase-d-v1/report.json` with `history import-permissions` and answers it with `history permissions`. JSONL/JSON artifacts remain the audit source; SQLite is only a repeatable query index. No dashboard or broad metadata schema was added.

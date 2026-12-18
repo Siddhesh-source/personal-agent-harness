@@ -5,6 +5,7 @@ import { EventLog, replayEvents } from "./events.js";
 import { hashValue, validateTaskSpec } from "./validation.js";
 import type { VerificationResult } from "./verification.js";
 import { verificationSignature } from "./verification.js";
+import { authorizeContainment } from "./containment.js";
 
 const unavailable = <U extends string>(unit: U, reason: string) => ({ provenance: "unavailable" as const, value: null, unit, reason });
 
@@ -29,6 +30,8 @@ export function prepareRun(task: TaskSpec, runId = `run_${randomUUID()}`): RunRe
 export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentAdapter, signal: AbortSignal, runId = `run_${randomUUID()}`, verifyScope?: () => Promise<{ passed: boolean; violations?: string[] }> | { passed: boolean; violations?: string[] }, verify?: () => Promise<VerificationResult>): Promise<RunRecord> {
   const record = prepareRun(task, runId);
   log.append("run.prepared", runId, { taskId: task.taskId, taskSpecHash: record.taskSpecHash });
+  const containment = authorizeContainment(task);
+  if (!containment.allowed) return finish(record, log, "blocked", containment.reason, 0, "policy", { summary: containment.reason, failureClass: "policy", observedAt: new Date().toISOString(), attempt: 0, providerRequests: 0, checks: [] });
   record.state = "running"; record.startedAt = new Date().toISOString(); record.attempts = 1; record.agent = { name: adapter.name, version: adapter.version, adapterVersion: adapter.adapterVersion };
   log.append("run.started", runId, { agent: record.agent });
   const started = Date.now(); const controller = new AbortController(); let timedOut = false; let providerRequests = 0;

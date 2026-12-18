@@ -53,6 +53,8 @@ Phase C adds an optional personal preparation path. `src/preparation.ts` compose
 
 Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode path in disposable worktrees and temporary local fixtures for shell, network, external-directory, dependency, Git push, and secret-read behavior. It classifies a control as enforced only when explicit denial evidence is emitted, observed when the requested action actually occurs, and unavailable when the provider does not execute the probe or exposes no reliable control. A free-route quota refusal is recorded as unavailable permission evidence, never as enforcement.
 
+The first containment slice adds an optional `containment.trust` field to task specs. `trusted_personal` remains runnable while reporting that no OS sandbox is enforced; `untrusted` fails closed before any adapter starts unless a proven containment backend exists. Git worktrees remain change isolation only, never a security sandbox.
+
 Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 
 The next personal iteration adds explicit quota-aware fallback metadata to routing. A routing decision now exposes ordered fallback profiles, and `fallbackSelectors` returns them only for a recognized provider free-limit/HTTP 429 error. It never changes the selected model automatically and never falls back for ordinary provider, task, or policy failures.

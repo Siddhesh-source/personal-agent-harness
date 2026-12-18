@@ -32,6 +32,7 @@ export function validateTaskSpec(value: unknown): asserts value is TaskSpec {
     });
   }
   if (!isObject(value.policy) || value.policy.zeroAdditionalSpend !== true || !["deny", "ask", "allow"].includes(String(value.policy.network)) || !["deny", "ask", "allow"].includes(String(value.policy.shell)) || !["deny", "ask"].includes(String(value.policy.externalDirectory)) || !["deny", "ask"].includes(String(value.policy.dependencyInstall)) || !["deny", "ask"].includes(String(value.policy.gitPush)) || value.policy.secretFiles !== "deny") issues.push("policy must enforce zero spend and deny secret files");
+  if (value.containment !== undefined && (!isObject(value.containment) || !["trusted_personal", "untrusted"].includes(String(value.containment.trust)))) issues.push("containment.trust must be trusted_personal or untrusted");
   if (issues.length > 0) throw new ValidationError(issues);
 }
 
