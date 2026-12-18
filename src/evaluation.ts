@@ -19,11 +19,12 @@ export function loadEvaluationManifest(path: string): EvaluationManifest {
 
 export function validateEvaluationManifest(value: unknown): asserts value is EvaluationManifest {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("evaluation manifest must be an object");
-  const manifest = value as Record<string, any>; const types = new Set<string>();
+  const manifest = value as Record<string, any>; const types = new Set<string>(); const ids = new Set<string>();
   if (manifest.schemaVersion !== "1.0.0" || typeof manifest.name !== "string" || !manifest.repository?.absolutePath || !manifest.repository?.revision || !manifest.model?.selector || !Array.isArray(manifest.tasks)) throw new Error("evaluation manifest header is invalid");
   if (manifest.tasks.length < 3) throw new Error("evaluation manifest requires at least three tasks");
   for (const task of manifest.tasks) {
-    if (!task || typeof task.id !== "string" || types.has(task.type) || !["localized_bug", "multi_file_feature", "security_or_test_change"].includes(task.type) || typeof task.request !== "string" || !Array.isArray(task.acceptance) || task.acceptance.length === 0 || !Array.isArray(task.allowedPaths) || !Array.isArray(task.prohibitedPaths)) throw new Error(`invalid or duplicate evaluation task: ${task?.id ?? "unknown"}`);
+    if (!task || typeof task.id !== "string" || ids.has(task.id) || !["localized_bug", "multi_file_feature", "security_or_test_change"].includes(task.type) || typeof task.request !== "string" || !Array.isArray(task.acceptance) || task.acceptance.length === 0 || !Array.isArray(task.allowedPaths) || !Array.isArray(task.prohibitedPaths)) throw new Error(`invalid or duplicate evaluation task: ${task?.id ?? "unknown"}`);
+    ids.add(task.id);
     types.add(task.type);
     if (task.acceptance.some((check: any) => !check?.protected || !Array.isArray(check.command) || typeof check.id !== "string")) throw new Error(`acceptance checks must be protected and executable: ${task.id}`);
   }
