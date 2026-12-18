@@ -45,3 +45,9 @@ test("CLI rejects malformed input with a nonzero exit", async () => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Task validation failed/);
 });
+
+test("CLI eligibility reports the live selected free route", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-eligibility-cli-"));
+  const output = execFileSync(process.execPath, [cli, "eligibility", "opencode/deepseek-v4.1-flash-free", "--refresh", "--cache", join(dir, "eligibility.json")], { encoding: "utf8" });
+  const result = JSON.parse(output); assert.equal(result.status, "eligible"); assert.equal(result.price.inputZero, true); assert.equal(result.price.outputZero, true);
+});

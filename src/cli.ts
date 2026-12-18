@@ -4,8 +4,9 @@ import { EventLog, compactRunRecord } from "./events.js";
 import { FakeAdapter } from "./fake-adapter.js";
 import { executeFake, loadTask, prepareRun } from "./runner.js";
 import { ValidationError } from "./validation.js";
+import { getEligibility } from "./eligibility.js";
 
-function usage(): never { console.error("Usage: harness <validate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -15,6 +16,11 @@ async function main(): Promise<void> {
   if (command === "validate") {
     const taskPath = args[0]; if (!taskPath) usage();
     const task = loadTask(taskPath); console.log(JSON.stringify({ valid: true, taskId: task.taskId }, null, 2)); return;
+  }
+  if (command === "eligibility") {
+    const selector = args[0]; if (!selector) usage();
+    const result = await getEligibility(selector, { refresh: args.includes("--refresh"), requireOpenSourceLicense: args.includes("--open-source"), cachePath: arg("--cache", args) ?? resolve(".harness", "eligibility.json") });
+    console.log(JSON.stringify(result, null, 2)); if (result.status !== "eligible") process.exitCode = 1; return;
   }
   if (command === "run") {
     const taskPath = args[0]; if (!taskPath) usage();
