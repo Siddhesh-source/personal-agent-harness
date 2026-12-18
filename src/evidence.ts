@@ -14,6 +14,7 @@ export function bootstrapProportion(successes: number, total: number, iterations
   samples.sort((a, b) => a - b); const percentile = (p: number) => samples[Math.min(samples.length - 1, Math.floor(p * (samples.length - 1)))]; return { successes, total, estimate: observed, low: percentile(0.025), high: percentile(0.975), iterations };
 }
 export function regressionGate(baseline: EvaluationReport, candidate: EvaluationReport, tolerance = 0.1): RegressionDecision {
+  if (!baseline?.summary?.harness || !candidate?.summary?.harness) throw new Error("regression guard requires evaluation reports with summary.harness");
   const base = baseline.summary.harness; const next = candidate.summary.harness; const baselineRate = base.tasks ? base.finalVerifiedSuccess / base.tasks : 0; const candidateRate = next.tasks ? next.finalVerifiedSuccess / next.tasks : 0; const baselineInvalidRate = base.tasks ? base.invalidChangeCount / base.tasks : 0; const candidateInvalidRate = next.tasks ? next.invalidChangeCount / next.tasks : 0; const reasons: string[] = [];
   if (candidateRate < baselineRate - tolerance) reasons.push("verified success rate regressed beyond tolerance"); if (candidateInvalidRate > baselineInvalidRate) reasons.push("invalid-change rate increased"); return { blocked: reasons.length > 0, reasons, baselineRate, candidateRate, baselineInvalidRate, candidateInvalidRate };
 }
