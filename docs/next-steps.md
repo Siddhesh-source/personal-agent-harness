@@ -149,6 +149,8 @@ Ownership decisions now have an executable adoption gate; the current personal d
 
 History retention and redaction are now available as non-destructive local operations. The remaining privacy work is a personal retention schedule and review of which fields are genuinely needed for future queries.
 
+The concrete cross-table effectiveness query is now available. Repeat it across held-out windows before considering any context, skill, or route change for adoption.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
