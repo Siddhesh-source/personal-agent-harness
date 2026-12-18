@@ -34,7 +34,7 @@ The inspectable path is: task manifest -> exact free-route eligibility -> detach
 3. Verify an enforceable OS-level sandbox for untrusted tasks.
 4. Revisit dashboard requirements only after repeated CLI history use justifies it.
 
-## Gate 1 held-out live comparison
+## Gate 1 held-out live comparison (personal evidence only)
 
 The corrected evaluator ran three code-oriented tasks at committed revision `e9a649e`, using six fresh free-route calls with alternating order and independent protected checks. The direct lane invoked OpenCode directly in a clean worktree; the harness lane used lifecycle, scope, verification, and repair orchestration.
 
@@ -43,6 +43,6 @@ The corrected evaluator ran three code-oriented tasks at committed revision `e9a
 | Direct OpenCode | 3/3 | 3/3 | 108,023 ms | 0 | 0 |
 | Harness | 2/3 | 2/3 | 132,565 ms | 0 | 2 |
 
-The harness was 24,542 ms slower and had one fewer verified completion. Its failed task was a real policy failure: the model edited `test/worktree-permissions.test.mjs` outside the task's allowed `src/permissions.ts` scope. The measured winner for this three-task sample is **direct**, but this is directional evidence only and does not establish a universal harness advantage.
+The harness was 24,542 ms slower and had one fewer verified completion. Its failed task was a real policy failure: the model edited `test/worktree-permissions.test.mjs` outside the task's allowed `src/permissions.ts` scope. For this named three-task personal sample, Direct OpenCode performed better. This must not be generalized to other developers, free models, paid tiers, or harnesses.
 
 The live run also exposed and fixed a Windows verifier defect: `.cmd` checks launched with `shell:false` produced `spawn EINVAL`. The verifier now resolves command shims through `cmd.exe` with an explicit argument boundary, and the regression test passes.

@@ -1,40 +1,111 @@
-# Next implementation gates
+# Next phase: personal-first development plan
 
-This roadmap follows the scope critique. Every gate requires a live provider check where the provider is involved, a reproducible artifact, and real-world task performance. Local fake tests are necessary but never sufficient for a performance claim.
+This repository is a private, works-for-me personal agent harness. The purpose of the next phase is to make the harness more useful on the developer's own repositories and installed Windows/OpenCode setup. It is not to prove that free models beat paid models, publish a universal routing strategy, or create a general-purpose agent platform.
 
-## Gate 1 — valid direct baseline (measured, directional)
+## Operating rules for every change
 
-- Separate raw OpenCode execution from harness execution while keeping repository revision, model, task text, worktree, and protected checks equivalent.
-- Use held-out coding tasks, not documentation markers.
-- Record first-pass success, final verified success, elapsed time, repairs, invalid changes, provider requests, and unavailable usage.
-- Run the live free route only after a fresh eligibility check. No paid or Codex fallback.
-- Acceptance: a report with at least three real coding tasks, identical input fingerprints, alternating order, and no winner claim when outcomes tie.
-- Result: `docs/results.md` records 3/3 direct versus 2/3 harness, with direct 24,542 ms faster. The sample is too small for a durable routing claim; repeat on larger held-out tasks before changing defaults.
+1. **Personal scope first.** Test against the developer's real repository, task shape, machine, and currently available free route.
+2. **Local evidence only.** Record repository revision, model selector, settings, context, date, task, and sample size. Label each result as personal evidence.
+3. **No global claims.** Do not describe a local result as generally best, superior, near-perfect, or representative of other models, tiers, developers, or harnesses.
+4. **Live checks are mandatory for provider changes.** Local fakes prove boundaries; they do not prove model behavior. A provider-facing change needs a real free-route check before adoption.
+5. **Protect personal defaults.** Do not silently change model, permissions, context budget, escalation, retention, or routing. Keep rollback information.
+6. **Optimize the full personal cost.** Include preparation time, verification time, repair time, provider requests, unavailable usage, and developer review burden.
+7. **Keep uncertainty visible.** A failed personal run is useful evidence, not a broad conclusion about a model or paid tier.
 
-## Gate 2 — enforce limits
+## Personal workflow this phase is designed to improve
 
-- Enforce wall-clock and provider-request limits around the complete run.
-- Prove timeout and cancellation terminate the provider process and produce one terminal outcome.
-- Acceptance: live timeout/cancel probes plus local regression tests.
+```text
+developer task
+  -> inspect personal instructions and repository state
+  -> check the currently available free route
+  -> choose a small, explicit context bundle
+  -> run in a clean worktree
+  -> verify independently
+  -> repair only within the personal limit
+  -> review consequential decisions
+  -> save the trace for this developer's future tasks
+```
 
-## Gate 3 — integrate preparation
+The expected outcome is not a public score. It is a repeatable local loop that leaves the developer with correct software, understandable decisions, and enough evidence to adjust personal defaults.
 
-- Put routing, bounded context, selective skill loading, verification, and history on the same execution path.
-- Run a held-out baseline/context/skill/context-plus-skill ablation.
-- Acceptance: no optimization is retained without a measured quality or resource improvement and uncertainty report.
+## Phase A — make the personal baseline trustworthy
 
-## Gate 4 — effective permissions
+Status: measured once, needs repetition on normal work.
 
-- Probe the installed OpenCode version for shell, network, external-directory, secret, dependency, and Git behavior.
-- Add OS isolation only if it works on this machine and has a bounded live test.
-- Acceptance: each control is labelled enforced, observed, or unavailable.
+- Keep raw OpenCode and harness execution genuinely separate.
+- Use the developer's actual task categories: bug fixes, features, tests, security changes, and maintenance.
+- Use protected acceptance checks and scope rules written outside the agent's editable paths.
+- Repeat on unfamiliar or newly encountered tasks, not only tasks designed for the harness.
+- Record personal success, review time, latency, requests, repairs, invalid changes, and unavailable values.
 
-## Gate 5 — historical learning and ownership
+Acceptance for this developer: at least five real tasks from the normal workflow over time, with a readable report and no unexplained terminal outcomes. The result should guide a personal default, not a global model ranking.
 
-- Add only the SQLite records justified by real queries: context snapshots, routing decisions, skills, verification, ownership, and recurring failures.
-- Add explain-back or evidence capture for consequential changes.
-- Acceptance: history totals agree with JSONL and ownership items link to actual files and checks.
+Observed starting point: the corrected three-task run had Direct OpenCode 3/3 verified completions in 108,023 ms and Harness 2/3 in 132,565 ms. The harness failure was a prohibited test-file edit. This is a local starting observation only.
 
-## Explicit deferrals
+## Phase B — enforce personal run limits
 
-React dashboard, broad skill library, automatic Codex escalation, multi-agent orchestration, vector search, cloud services, and model training remain deferred until the CLI evidence justifies them.
+Implement and test:
+
+- wall-clock timeout for the complete task;
+- hard provider-request limit where the adapter can enforce it;
+- cancellation that terminates the child process;
+- one terminal event for timeout, cancellation, provider failure, and policy failure;
+- a compact failure bundle for a future repair or explicit developer decision.
+
+Live acceptance: run a bounded timeout and cancellation probe through the installed free route, inspect child-process state, and verify the event log. If the provider does not expose a hard control, record it as unavailable and apply the outer conservative limit.
+
+## Phase C — connect preparation to the personal execution path
+
+The current context, routing, skill, verification, and history modules should become one optional path for personal tasks:
+
+1. Start with the current personal default route.
+2. Build a bounded context bundle from only relevant files and instructions.
+3. Include the one approved or experimental skill only when its applicability rule matches.
+4. Record the context fingerprint and routing decision.
+5. Execute and verify.
+6. Save the result and preparation overhead.
+
+Live acceptance: compare the same personal held-out tasks with baseline, context-only, skill-only, and context-plus-skill variants. Keep a variant only if it helps this developer's verified outcome or total time without a safety or ownership regression. Otherwise leave it experimental or retire it.
+
+## Phase D — prove effective permissions on this machine
+
+Probe the installed OpenCode behavior for shell, network, external-directory, dependency, Git, and secret access. For each control, record one of:
+
+- **enforced** — the provider or outer process blocked it;
+- **observed** — the harness detected it after the fact;
+- **unavailable** — the interface does not expose a reliable control.
+
+Do not call a Git worktree a sandbox. Add OS isolation only if it works on this Windows machine and has a bounded live test.
+
+## Phase E — grow personal history only when a question needs it
+
+Use SQLite for questions the developer actually asks, such as:
+
+- Which personal task types fail repeatedly?
+- Which context items cost time without helping?
+- Which route has the best verified result for this developer's task shape?
+- Which decisions still need review?
+
+Add tables for context snapshots, routing decisions, skills, verification, ownership, and recurring failures only when a concrete query justifies each one. Keep JSONL as the audit source. Keep credentials and unnecessary repository content out of history.
+
+## Phase F — ownership and personal defaults
+
+For consequential changes, record the decision, alternatives, why it fits this workflow, affected files and checks, approval or rejection, rollback path, and unresolved ownership debt.
+
+The harness may recommend a personal default, but it must not silently alter one. Codex remains an explicit, manually approved escalation until its interface and account constraints are verified.
+
+## Intentionally deferred
+
+Do not build a React dashboard, public benchmark, broad skill marketplace, multi-agent framework, vector database, cloud service, model-training pipeline, or automatic global optimizer during this phase. Those are separate products and do not directly improve the developer's immediate local loop.
+
+## Definition of success for this phase
+
+The phase is successful when the developer can run normal work through the harness and answer, from inspectable local evidence:
+
+- Did the selected route work on my task?
+- Did verification catch anything the agent missed?
+- Did the harness save review effort or add overhead?
+- Which context or skill helped this task, if any?
+- What decision do I still need to understand or approve?
+
+If the answer is unknown, the harness should say unknown and preserve the evidence for the next personal iteration.

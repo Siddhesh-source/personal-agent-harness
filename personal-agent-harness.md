@@ -20,6 +20,17 @@ The system should improve with use: successful approaches, failures, model setti
 - **Local-first operation.** Keep usage history, decisions, skills and learning records locally. Avoid unnecessary hosted infrastructure.
 - **Plain communication.** Explain findings clearly, without unnecessary jargon. Introduce technical terms when they are genuinely useful and explain their significance.
 
+## 2A. Personal-first operating contract
+
+This is a private, works-for-me system. Its target is the developer's actual repositories, machine, installed tools, available accounts, preferences, and ownership needs. It is not a general benchmark, a public leaderboard, a claim that free models outperform paid tiers, or a universal recommendation for other developers.
+
+- Optimize for this developer's verified workflow before adding portability or generality.
+- Treat every model, skill, setting, route, and threshold as local configuration until it works on this machine and this task history.
+- Report results as personal observations with repository, revision, model, date, sample size, and limitations. Never generalize from them to all free models, paid tiers, or harnesses.
+- Retain a change when it helps this developer's verified tasks without violating safety, ownership, latency, or zero-additional-spend preferences. It need not be globally optimal.
+- Ask before changing personal defaults, escalation policy, retention, permissions, or context strategy. Preserve the previous configuration for rollback.
+- Prefer a simple manual control that is useful now over an automatic policy that only looks broadly applicable.
+
 ## 3. Main workflow
 
 1. Developer describes a feature, bug or engineering task.
