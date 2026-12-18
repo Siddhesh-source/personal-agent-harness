@@ -94,6 +94,8 @@ The first containment implementation is fail-closed for tasks marked `containmen
 
 The provider-free containment capability probe checks `WindowsSandbox.exe` and Docker availability on this Windows machine. A bounded Docker proof is available only when the daemon responds and tests network-off, read-only, dropped-capability, no-new-privileges, and isolated-process properties. This machine has no candidate installed, so the proof is `unavailable` and enforcement remains false.
 
+The evidence batch adds provider-free measurement guards: deterministic bootstrap intervals, a correctness/maintainability/security/understanding rubric, a candidate-vs-baseline regression gate, and a two-window stopping rule. These are personal decision aids, not model-quality claims.
+
 ## Quota ledger
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.

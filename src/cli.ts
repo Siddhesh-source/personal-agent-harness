@@ -17,8 +17,9 @@ import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
 import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./quota.js";
 import { appendLearningRecord, readLearningRecords } from "./learning.js";
 import { authorizeContainment, containmentStatus, probeContainmentBackends, proveContainment } from "./containment.js";
+import { adoptionStoppingRule, bootstrapProportion, regressionGate } from "./evidence.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -87,6 +88,13 @@ async function main(): Promise<void> {
     if (args[0] !== "status") usage();
     const result = await probeContainmentBackends();
     console.log(JSON.stringify({ ...result, proof: await proveContainment(result.candidates) }, null, 2)); return;
+  }
+  if (command === "evidence") {
+    const action = args[0];
+    if (action === "bootstrap") { console.log(JSON.stringify(bootstrapProportion(Number(args[1]), Number(args[2])), null, 2)); return; }
+    if (action === "regression") { const baselinePath = args[1]; const candidatePath = args[2]; if (!baselinePath || !candidatePath) usage(); console.log(JSON.stringify(regressionGate(JSON.parse(readFileSync(baselinePath, "utf8")), JSON.parse(readFileSync(candidatePath, "utf8"))), null, 2)); return; }
+    if (action === "stop") { const paths = args.slice(1); if (!paths.length) usage(); console.log(JSON.stringify(adoptionStoppingRule(paths.map((path) => JSON.parse(readFileSync(path, "utf8")))), null, 2)); return; }
+    usage();
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);

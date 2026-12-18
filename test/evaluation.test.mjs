@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, syntheticExecutor, validateEvaluationManifest, writeEvaluationResults } from "../dist/evaluation.js";
+import { adoptionStoppingRule, bootstrapProportion, regressionGate, scoreQuality } from "../dist/evidence.js";
 
 const manifest = (root) => ({ schemaVersion: "1.0.0", name: "test-baseline", repository: { absolutePath: root, revision: "0123456789abcdef0123456789abcdef01234567" }, model: { selector: "opencode/coder-free", settings: { variant: "high" } }, tasks: [
   { id: "bug", type: "localized_bug", request: "fix a bug", allowedPaths: ["src"], prohibitedPaths: [".env"], acceptance: [{ id: "bug-check", command: [process.execPath, "--version"], cwd: ".", timeoutMs: 1000, protected: true }] },
@@ -28,4 +29,9 @@ test("synthetic evaluation writes JSONL and a report without claiming a winner",
 test("CLI fake evaluation validates and reports the manifest", async () => {
   const root = await mkdtemp(join(tmpdir(), "eval-cli-")); const path = join(root, "manifest.json"); const { writeFile } = await import("node:fs/promises"); await writeFile(path, JSON.stringify(manifest(root)));
   const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "evaluate", path, "--fake"], { encoding: "utf8" }); const parsed = JSON.parse(output); assert.equal(parsed.mode, "synthetic"); assert.equal(parsed.sampleSize, 3); assert.equal(parsed.summary.winner, "undetermined");
+});
+
+test("personal evidence utilities are deterministic and fail closed", async () => {
+  const interval = bootstrapProportion(4, 5, 500, 9); assert.equal(interval.estimate, 0.8); assert.ok(interval.low <= interval.estimate && interval.high >= interval.estimate); assert.equal(scoreQuality({ correctness: 3, maintainability: 2, security: 3, understanding: 1 }), 0.75);
+  const root = await mkdtemp(join(tmpdir(), "eval-evidence-")); const base = await runPairedEvaluation(manifest(root), async () => ({ firstPassSuccess: true, finalVerifiedSuccess: true, elapsedMs: 1, repairAttempts: 0, providerRequests: { provenance: "reported", value: 1 }, invalidChanges: [], failureClass: null })); const candidate = { ...base, generatedAt: "2026-12-19T00:00:00.000Z", summary: { ...base.summary, harness: { ...base.summary.harness, finalVerifiedSuccess: 1, invalidChangeCount: 1 } } }; assert.equal(regressionGate(base, candidate).blocked, true); assert.equal(adoptionStoppingRule([base]).ready, false);
 });

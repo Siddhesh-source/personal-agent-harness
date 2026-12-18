@@ -148,3 +148,5 @@ Developer-understanding slice implemented: consequential concepts can be recorde
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
 
 Containment capability probing and a bounded Docker proof are now implemented. On this machine the proof remains unavailable because no candidate backend is installed; the remaining work is review of a successful backend proof before enabling untrusted tasks.
+
+The personal evidence batch now provides deterministic bootstrap uncertainty, quality rubric scoring, regression blocking, and minimum-task/minimum-window stopping rules. Use these reports before changing a personal default; no recommendation is valid until the gates pass.

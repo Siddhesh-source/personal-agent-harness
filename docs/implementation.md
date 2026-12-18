@@ -66,6 +66,8 @@ The first containment slice adds an optional `containment.trust` field to task s
 
 `node dist/cli.js containment status` performs a provider-free local capability probe and, only when Docker responds, a bounded non-networked proof using read-only storage, dropped capabilities, and no-new-privileges. These checks are deliberately narrow: an installed executable or partial proof is not promoted to general enforcement, and the reported status remains unenforced unless the complete backend policy is reviewed.
 
+The evidence batch adds deterministic bootstrap intervals (`evidence bootstrap`), a four-axis personal quality rubric, a harness regression gate (`evidence regression`), and a multi-window adoption stopping rule (`evidence stop`). These are reporting guards only; they never auto-select a model or silently adopt a preparation path.
+
 Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 
 The next personal iteration adds explicit quota-aware fallback metadata to routing. A routing decision now exposes ordered fallback profiles, and `fallbackSelectors` returns them only for a recognized provider free-limit/HTTP 429 error. It never changes the selected model automatically and never falls back for ordinary provider, task, or policy failures.
