@@ -157,6 +157,8 @@ Architecture and semantic-change risk classification is now available as a deter
 
 Recurring failure analysis now retains task/model/preparation dimensions. Use it on repeated personal evidence before changing prompts, skills, or routing.
 
+Phase G is complete: `eval/readiness.example.json` shows the expected personal adoption workflow. Populate it with fresh held-out reports; until then, the correct recommendation remains `hold`.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

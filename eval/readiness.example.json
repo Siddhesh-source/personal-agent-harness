@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "subject": "personal preparation default",
+  "ownershipLog": ".harness/ownership.jsonl",
+  "learningTaskId": "phase-example",
+  "learningLog": ".harness/learning.jsonl",
+  "baselineReport": ".harness/evaluations/baseline.json",
+  "candidateReport": ".harness/evaluations/candidate.json",
+  "changedPaths": ["src/preparation.ts", "skills/context-budget/SKILL.md"],
+  "untrusted": false
+}

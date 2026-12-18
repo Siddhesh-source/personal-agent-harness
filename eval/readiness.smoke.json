@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0.0",
+  "subject": "personal preparation and free-route defaults",
+  "ownershipLog": ".harness/ownership.jsonl",
+  "changedPaths": ["README.md"],
+  "untrusted": false
+}
