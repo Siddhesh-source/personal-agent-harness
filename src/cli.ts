@@ -29,7 +29,7 @@ import { probeOpenCodeConformance } from "./conformance.js";
 import { resolveInstructions } from "./instructions.js";
 import { appendFallbackReport } from "./fallback-report.js";
 import { planFallback, validateFallbackManifest } from "./fallback-manifest.js";
-import { createFallbackApproval, writeFallbackApproval } from "./fallback-approval.js";
+import { createFallbackApproval, policyFromApproval, writeFallbackApproval } from "./fallback-approval.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|fallback|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
