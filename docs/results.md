@@ -182,6 +182,10 @@ The refreshed OpenCode catalog currently exposes these enabled, active/available
 
 Muse Ember was tried live with a minimal `READY` request. It returned the same `provider.free-limit` / HTTP 429 refusal, with no model output. This proves only that the current free allowance is blocking this fallback too; it does not rank the model's quality. The catalogue is tracked in `eval/profiles.personal.json` and `eval/routing.personal.json`, with all evidence marked unmeasured until successful personal tasks are collected.
 
+## Muse Ember controlled smoke (2026-12-18)
+
+After the recorded cooldown window elapsed, a three-task controlled smoke used the exact personal repository and selector `opencode/muse-ember-1.1-free`, with alternating direct and harness lanes, protected acceptance checks, and disposable worktrees. All six calls completed with reported provider request count `1` each and zero invalid changes. Direct completed `3/3` in `34,946 ms`; harness completed `3/3` in `32,888 ms`; no repairs were needed. The harness was `2,058 ms` faster in this three-task sample, but the result is **not an adoption recommendation**: the sample is below the five-task gate, has no quality review scores, and only covers one fallback selector. Raw evidence is under `.harness/evaluations/live-muse-20261218/` locally and the reproducible manifest is `eval/fallback-live-muse.local.json`.
+
 ## Phase 1 personal baseline
 
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.

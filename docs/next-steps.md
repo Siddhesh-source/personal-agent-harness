@@ -175,6 +175,8 @@ Fallback outcomes are now indexed for later personal comparison; no quality conc
 
 Fallback history now has a conservative selector summary for repeated personal observations; it remains descriptive and non-adoptive until held-out comparison evidence exists.
 
+The first controlled Muse Ember smoke is now measured: three tasks, direct `3/3`, harness `3/3`, zero invalid changes, and no repairs. It remains insufficient for adoption; collect the same task protocol for HY4 and at least five held-out personal tasks before comparing routes.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.
