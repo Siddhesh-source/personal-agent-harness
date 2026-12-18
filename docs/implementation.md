@@ -110,6 +110,8 @@ The completed personal-readiness phase adds `readiness <config.json>`, an illust
 
 Context CLI supports `--instructions` for explicit root `AGENTS.md` injection. Fallback results can be persisted with `fallback report <taskId> <result.json> --log <path>`; both paths remain opt-in and auditable.
 
+`fallback validate <manifest.json>` validates a personal fallback comparison manifest with at least three tasks, ordered candidates, protected acceptance checks, and mandatory approval. The example is in `eval/fallback-manifest.example.json`; validation does not execute a model.
+
 `eligibility <selector> --diagnose` compares cached evidence with a forced fresh catalog result and reports drift in status, pricing, capabilities, enablement, or reasons. It does not silently promote fresh evidence into a quality or quota claim.
 
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.

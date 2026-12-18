@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "personal-free-fallback-comparison",
+  "candidates": ["opencode/deepseek-v4.1-flash-free", "opencode/muse-ember-1.1-free", "opencode/hy4-flash-free"],
+  "approvalRequired": true,
+  "tasks": [
+    { "id": "localized-bug", "request": "Fix a localized defect.", "allowedPaths": ["src"], "acceptance": [{ "id": "bug-check", "command": ["npm", "test"], "protected": true }] },
+    { "id": "multi-file-feature", "request": "Implement a coordinated feature.", "allowedPaths": ["src", "test"], "acceptance": [{ "id": "feature-check", "command": ["npm", "test"], "protected": true }] },
+    { "id": "security-test", "request": "Make a security-sensitive test change.", "allowedPaths": ["src", "test"], "acceptance": [{ "id": "security-check", "command": ["npm", "test"], "protected": true }] }
+  ]
+}

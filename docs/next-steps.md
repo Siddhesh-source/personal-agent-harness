@@ -161,6 +161,8 @@ Phase G is complete: `eval/readiness.example.json` shows the expected personal a
 
 The next batch connects instruction injection and fallback report persistence to CLI workflows without making either automatic.
 
+Fallback comparison manifests are now explicit and testable. Live candidate comparison remains deferred until the free-route window permits controlled tasks.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.
