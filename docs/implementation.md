@@ -19,6 +19,8 @@ node dist/cli.js history import-permissions .harness\evaluations\personal-phase-
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
 node dist/cli.js history permissions --db .harness\history.db
+node dist/cli.js ownership record eval\ownership.phase-f.json --log .harness\ownership.jsonl
+node dist/cli.js ownership list --log .harness\ownership.jsonl
 node scripts/phase-b-live.mjs
 node scripts/phase-c-live.mjs
 node scripts/phase-d-live.mjs

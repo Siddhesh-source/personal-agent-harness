@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "decisionId": "phase-f-personal-defaults",
+  "taskId": "phase-f",
+  "subject": "personal preparation and free-route defaults",
+  "decision": "defer",
+  "selected": "keep current explicit route; do not silently adopt context-plus-skill or fallback switching",
+  "alternatives": ["adopt context-plus-skill", "adopt automatic fallback", "keep explicit route and defer"],
+  "rationale": ["Phase C evidence is only five paired tasks", "Phase D found no enforced process-level permissions", "free-route quota is opaque and provider-dependent"],
+  "evidence": ["docs/results.md", "docs/ownership.md", ".harness/evaluations/personal-phase-c-v1/report.md", ".harness/evaluations/personal-phase-d-v1/report.md"],
+  "affectedFiles": ["eval/profiles.personal.json", "eval/routing.personal.json", "src/preparation.ts", "scripts/phase-d-live.mjs"],
+  "checks": ["npm test", "live Phase C ablation", "live Phase D permission probes"],
+  "approval": { "status": "deferred", "by": null, "at": null },
+  "rollback": "No defaults changed; remove the local ownership record if this decision is superseded.",
+  "unresolvedDebt": ["repeat held-out personal tasks", "add OS/process containment before untrusted work", "measure fallback routes after quota reset"],
+  "createdAt": "2026-12-18T00:00:00.000Z"
+}
