@@ -46,3 +46,14 @@ The corrected evaluator ran three code-oriented tasks at committed revision `e9a
 The harness was 24,542 ms slower and had one fewer verified completion. Its failed task was a real policy failure: the model edited `test/worktree-permissions.test.mjs` outside the task's allowed `src/permissions.ts` scope. For this named three-task personal sample, Direct OpenCode performed better. This must not be generalized to other developers, free models, paid tiers, or harnesses.
 
 The live run also exposed and fixed a Windows verifier defect: `.cmd` checks launched with `shell:false` produced `spawn EINVAL`. The verifier now resolves command shims through `cmd.exe` with an explicit argument boundary, and the regression test passes.
+
+## Phase 1 personal baseline
+
+At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
+
+| Lane | First-pass success | Final verified success | Elapsed | Repairs | Invalid changes |
+|---|---:|---:|---:|---:|---:|
+| Direct OpenCode | 4/5 | 4/5 | 166,220 ms | 0 | 1 |
+| Harness | 5/5 | 5/5 | 168,005 ms | 0 | 0 |
+
+For this five-task personal sample, Harness added 1,785 ms total and completed one additional verified task. The direct failure was a real scope violation: an edit to `test/fixtures/provider-fixture.mjs` outside the task's allowed test file. This is a personal baseline observation, not a general claim about models, paid tiers, or harnesses. Ten provider requests were reported; no paid or Codex calls occurred. The attempts are indexed in `.harness/history-personal-phase1.db` and the raw audit remains `.harness/evaluations/personal-phase1-v1/`.

@@ -30,7 +30,7 @@ The expected outcome is not a public score. It is a repeatable local loop that l
 
 ## Phase A — make the personal baseline trustworthy
 
-Status: measured once, needs repetition on normal work.
+Status: first five-task personal baseline measured; repeat later on additional normal work before changing personal defaults.
 
 - Keep raw OpenCode and harness execution genuinely separate.
 - Use the developer's actual task categories: bug fixes, features, tests, security changes, and maintenance.
@@ -40,7 +40,7 @@ Status: measured once, needs repetition on normal work.
 
 Acceptance for this developer: at least five real tasks from the normal workflow over time, with a readable report and no unexplained terminal outcomes. The result should guide a personal default, not a global model ranking.
 
-Observed starting point: the corrected three-task run had Direct OpenCode 3/3 verified completions in 108,023 ms and Harness 2/3 in 132,565 ms. The harness failure was a prohibited test-file edit. This is a local starting observation only.
+Observed starting point: the first five-task personal baseline had Direct OpenCode 4/5 verified completions in 166,220 ms and Harness 5/5 in 168,005 ms. Direct made one unauthorized edit to `test/fixtures/provider-fixture.mjs`; Harness made none. This is local evidence for this repository and free route only.
 
 ## Phase B — enforce personal run limits
 
