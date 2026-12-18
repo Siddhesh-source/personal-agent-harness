@@ -18,8 +18,9 @@ import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./
 import { appendLearningRecord, readLearningRecords } from "./learning.js";
 import { authorizeContainment, containmentStatus, probeContainmentBackends, proveContainment } from "./containment.js";
 import { adoptionStoppingRule, bootstrapProportion, regressionGate } from "./evidence.js";
+import { localInferenceStatus } from "./local-inference.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -96,6 +97,7 @@ async function main(): Promise<void> {
     if (action === "stop") { const paths = args.slice(1); if (!paths.length) usage(); console.log(JSON.stringify(adoptionStoppingRule(paths.map((path) => JSON.parse(readFileSync(path, "utf8")))), null, 2)); return; }
     usage();
   }
+  if (command === "local") { if (args[0] !== "status") usage(); console.log(JSON.stringify(await localInferenceStatus(), null, 2)); return; }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
     if (args.includes("--live")) { const outDir = arg("--out-dir", args) ?? resolve(".harness", "evaluations", `live-${Date.now()}`); const report = await runLiveEvaluation(manifest, outDir); console.log(JSON.stringify({ ...report, outDir }, null, 2)); return; }

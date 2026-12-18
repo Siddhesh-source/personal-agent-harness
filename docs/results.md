@@ -96,6 +96,8 @@ The provider-free containment capability probe checks `WindowsSandbox.exe` and D
 
 The evidence batch adds provider-free measurement guards: deterministic bootstrap intervals, a correctness/maintainability/security/understanding rubric, a candidate-vs-baseline regression gate, and a two-window stopping rule. These are personal decision aids, not model-quality claims.
 
+The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
+
 ## Quota ledger
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.

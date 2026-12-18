@@ -150,3 +150,5 @@ The next implementation slice exposes ordered fallback candidates and recognizes
 Containment capability probing and a bounded Docker proof are now implemented. On this machine the proof remains unavailable because no candidate backend is installed; the remaining work is review of a successful backend proof before enabling untrusted tasks.
 
 The personal evidence batch now provides deterministic bootstrap uncertainty, quality rubric scoring, regression blocking, and minimum-task/minimum-window stopping rules. Use these reports before changing a personal default; no recommendation is valid until the gates pass.
+
+Local inference feasibility is now probeable without network access. The current machine still needs a measured model-fit/serving benchmark before adding any local profile or fallback.

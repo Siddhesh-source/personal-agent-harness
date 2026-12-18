@@ -60,3 +60,7 @@ test("CLI context renders a bounded bundle and fingerprint", async () => {
   const result = JSON.parse(execFileSync(process.execPath, [cli, "context", manifest, "--cache", join(dir, "cache.json")], { encoding: "utf8" }));
   assert.equal(result.items.length, 1); assert.equal(result.items[0].reason, "targeted file"); assert.equal(result.fingerprint.length, 64); assert.ok(result.estimatedTokens <= 100);
 });
+
+test("CLI local inference status is provider-free", () => {
+  const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "local", "status"], { encoding: "utf8" }); const result = JSON.parse(output); assert.equal(result.networkUsed, false); assert.ok(Number.isInteger(result.cpuCount)); assert.ok(Array.isArray(result.runtimes));
+});

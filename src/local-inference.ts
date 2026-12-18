@@ -1,0 +1,8 @@
+import os from "node:os";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+const execFileAsync = promisify(execFile);
+export interface RuntimeProbe { name: string; installed: boolean; version: string | null; evidence: string; }
+export interface LocalInferenceStatus { platform: string; arch: string; cpuCount: number; memoryBytes: number; runtimes: RuntimeProbe[]; networkUsed: false; recommendation: "not_ready" | "runtime_available_review_model_fit"; }
+async function probe(name: string, command: string, args: string[]): Promise<RuntimeProbe> { try { const result = await execFileAsync(command, args, { timeout: 3000, maxBuffer: 4096 }); const version = `${result.stdout}${result.stderr}`.trim().split(/\r?\n/)[0] || null; return { name, installed: true, version, evidence: "local executable responded" }; } catch { return { name, installed: false, version: null, evidence: "executable not found or did not respond" }; } }
+export async function localInferenceStatus(): Promise<LocalInferenceStatus> { const runtimes = await Promise.all([probe("ollama", "ollama", ["--version"]), probe("llama.cpp", process.platform === "win32" ? "llama-server.exe" : "llama-server", ["--version"]), probe("llamafile", process.platform === "win32" ? "llamafile.exe" : "llamafile", ["--version"])]); const available = runtimes.some((runtime) => runtime.installed); return { platform: process.platform, arch: process.arch, cpuCount: os.cpus().length, memoryBytes: os.totalmem(), runtimes, networkUsed: false, recommendation: available ? "runtime_available_review_model_fit" : "not_ready" }; }
