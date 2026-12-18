@@ -96,6 +96,8 @@ The first containment implementation is fail-closed for tasks marked `containmen
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.
 
+The post-implementation adapter smoke at 2026-12-18T12:01:37Z captured a live `provider.free-limit` error with `status: 429` and `retryAfterMs: 4,490,000` (about 74.8 minutes). The ledger computed a selector cooldown through 13:16:27Z and reported it as active. No fallback or paid call was attempted.
+
 ## Phase E personal history index
 
 The concrete Phase E question is whether the permission evidence repeats by control. The SQLite index now imports `.harness/evaluations/personal-phase-d-v1/report.json` with `history import-permissions` and answers it with `history permissions`. JSONL/JSON artifacts remain the audit source; SQLite is only a repeatable query index. No dashboard or broad metadata schema was added.
