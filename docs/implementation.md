@@ -114,6 +114,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 `conformance opencode` probes only local version/help output and emits a versioned adapter-conformance report. Start, model selection, and JSON formatting are observed from help; cancellation, resume, usage provenance, and approval loops remain explicitly unavailable until controlled execution evidence exists.
 
+`instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
+
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
 Evaluation attempts now accept reviewer-scored quality fields for correctness, maintainability, security, and understanding. Lane summaries expose reviewed count and mean quality score; absent reviews remain `unknown`.

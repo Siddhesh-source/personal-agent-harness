@@ -165,6 +165,8 @@ Codex escalation requests are now auditable and fail closed even after approval.
 
 OpenCode interface conformance is now repeatable without a model call. Provider-version drift should rerun this probe before changing accepted event or capability assumptions.
 
+Instruction precedence/conflict reporting is now available for preparation. Automatic semantic merging remains deferred; conflicts stay visible for developer resolution.
+
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
 Quality scoring is now part of evaluation evidence. Apply it to held-out personal tasks and keep unreviewed rows unknown rather than treating verification success as a maintainability or learning score.

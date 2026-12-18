@@ -118,6 +118,8 @@ The escalation ledger records explicit alternatives, approval, rollback, constra
 
 The OpenCode conformance probe records local interface capabilities without model execution; unavailable cancellation/resume/usage/approval behavior remains unclaimed.
 
+Repository instruction resolution now records source precedence, content hashes, and conflicts. No conflicting source is silently treated as authoritative.
+
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
 Evaluation reports now preserve optional reviewer quality scores across correctness, maintainability, security, and understanding; no score is inferred when review evidence is absent.
