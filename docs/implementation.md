@@ -64,7 +64,7 @@ Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode pat
 
 The first containment slice adds an optional `containment.trust` field to task specs. `trusted_personal` remains runnable while reporting that no OS sandbox is enforced; `untrusted` fails closed before any adapter starts unless a proven containment backend exists. Git worktrees remain change isolation only, never a security sandbox.
 
-`node dist/cli.js containment status` performs a provider-free local capability probe for candidate Windows/process backends. An installed executable or responsive Docker daemon is only a prerequisite signal; the reported containment status remains unenforced until bounded isolation behavior is proven.
+`node dist/cli.js containment status` performs a provider-free local capability probe and, only when Docker responds, a bounded non-networked proof using read-only storage, dropped capabilities, and no-new-privileges. These checks are deliberately narrow: an installed executable or partial proof is not promoted to general enforcement, and the reported status remains unenforced unless the complete backend policy is reviewed.
 
 Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 

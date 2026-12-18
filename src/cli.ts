@@ -16,7 +16,7 @@ import { HistoryStore } from "./history.js";
 import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
 import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./quota.js";
 import { appendLearningRecord, readLearningRecords } from "./learning.js";
-import { authorizeContainment, containmentStatus, probeContainmentBackends } from "./containment.js";
+import { authorizeContainment, containmentStatus, probeContainmentBackends, proveContainment } from "./containment.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -85,7 +85,8 @@ async function main(): Promise<void> {
   }
   if (command === "containment") {
     if (args[0] !== "status") usage();
-    console.log(JSON.stringify(await probeContainmentBackends(), null, 2)); return;
+    const result = await probeContainmentBackends();
+    console.log(JSON.stringify({ ...result, proof: await proveContainment(result.candidates) }, null, 2)); return;
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);

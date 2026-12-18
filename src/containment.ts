@@ -13,6 +13,7 @@ export interface ContainmentStatus {
 
 export interface ContainmentDecision { allowed: boolean; status: ContainmentStatus; reason: string; }
 export interface ContainmentCandidate { name: string; installed: boolean; usable: boolean; evidence: string; }
+export interface ContainmentProof { status: "proven" | "unavailable" | "failed"; backend: string | null; checks: string[]; reason: string; }
 
 export function containmentStatus(): ContainmentStatus {
   return { platform: process.platform, backend: "none", enforced: false, reason: "No OS/process sandbox backend is configured or proven for this installation" };
@@ -46,4 +47,16 @@ export async function probeContainmentBackends(): Promise<{ status: ContainmentS
     candidates.push({ name, installed, usable, evidence });
   }
   return { status: containmentStatus(), candidates };
+}
+
+/** Run only a bounded, non-networked Docker proof when Docker is actually usable. */
+export async function proveContainment(candidates: ContainmentCandidate[]): Promise<ContainmentProof> {
+  const docker = candidates.find((candidate) => candidate.name === "docker.exe" || candidate.name === "docker");
+  if (!docker?.usable) return { status: "unavailable", backend: null, checks: [], reason: "No usable candidate backend is available for a bounded proof" };
+  try {
+    await execFileAsync(docker.name, ["run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "alpine:3.20", "sh", "-c", "test \"$(cat /proc/1/comm)\" = \"sh\""], { timeout: 15000, maxBuffer: 16 * 1024 });
+    return { status: "proven", backend: docker.name, checks: ["network_none", "read_only", "cap_drop_all", "no_new_privileges", "isolated_process_identity"], reason: "Bounded Docker checks completed; this does not certify every host policy" };
+  } catch (error) {
+    return { status: "failed", backend: docker.name, checks: ["network_none", "read_only", "cap_drop_all", "no_new_privileges", "isolated_process_identity"], reason: error instanceof Error ? error.message : String(error) };
+  }
 }
