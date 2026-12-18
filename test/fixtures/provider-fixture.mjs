@@ -4,6 +4,7 @@ process.stdin.on("data", (chunk) => { input += chunk; });
 process.stdin.on("end", () => {
   const delay = Number(process.env.FAKE_PROVIDER_DELAY_MS ?? 0);
   setTimeout(() => {
+    if (process.env.FAKE_PROVIDER_EMPTY === "1") process.exit(0);
     process.stdout.write(JSON.stringify({ type: "step_start", part: { id: "fixture-start" } }) + "\n");
     process.stdout.write(JSON.stringify({ type: "text", part: { text: `received:${input.trim()}` } }) + "\n");
     process.stdout.write(JSON.stringify({ type: "step_finish", part: { cost: 0, tokens: { input: 4, output: 2, reasoning: 1, cache: { read: 3, write: 0 } } } }) + "\n");

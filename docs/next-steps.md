@@ -163,6 +163,8 @@ Codex interface discovery is now separated from Codex execution. Keep premium es
 
 Codex escalation requests are now auditable and fail closed even after approval. The next requirement is evidence collection, not enabling execution.
 
+Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
+
 Personal recommendations are now evidence-shaped but intentionally conservative. Populate repeated held-out observations and a measured post-adoption outcome before treating any candidate as a default.
 
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
