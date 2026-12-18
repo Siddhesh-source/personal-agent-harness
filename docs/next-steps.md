@@ -163,6 +163,8 @@ The next batch connects instruction injection and fallback report persistence to
 
 Fallback comparison manifests are now explicit and testable. Live candidate comparison remains deferred until the free-route window permits controlled tasks.
 
+Fallback planning is now provider-free and cooldown-aware. The next live step is an explicitly approved comparison after the quota window resets.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.

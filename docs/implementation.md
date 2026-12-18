@@ -112,6 +112,8 @@ Context CLI supports `--instructions` for explicit root `AGENTS.md` injection. F
 
 `fallback validate <manifest.json>` validates a personal fallback comparison manifest with at least three tasks, ordered candidates, protected acceptance checks, and mandatory approval. The example is in `eval/fallback-manifest.example.json`; validation does not execute a model.
 
+`fallback plan <manifest.json>` expands that manifest into task/candidate order and applies the local quota ledger. Candidates are marked `cooling_down` or `available_unknown`; unknown is never promoted to eligible.
+
 `eligibility <selector> --diagnose` compares cached evidence with a forced fresh catalog result and reports drift in status, pricing, capabilities, enablement, or reasons. It does not silently promote fresh evidence into a quality or quota claim.
 
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.
