@@ -63,6 +63,8 @@ The next personal iteration adds explicit quota-aware fallback metadata to routi
 
 The quota ledger adds cooldown persistence. Provider free-limit/429 errors are recorded with selector, observed time, retry duration, and blocked-until time. `run --opencode` blocks another attempt for the same selector while the known cooldown is active; no quota is inferred when the provider omits a retry duration.
 
+The explicit fallback sequence in `src/fallback-executor.ts` is opt-in infrastructure: it skips ineligible or cooling-down candidates, retries only after recognized free-limit failures, and stops on ordinary errors. The default run path does not silently invoke it.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

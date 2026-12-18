@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { approveEscalation, createEscalationRequest, routeTask } from "../dist/routing.js";
 import { fallbackSelectors, isFreeLimitError } from "../dist/fallback.js";
+import { executeFallbackSequence } from "../dist/fallback-executor.js";
 
 const profile = (selector, lane = "free", sampleSize = 0, success = 0.0, rank = 1) => ({ schemaVersion: "1.0.0", selector, lane, version: "test", supportedTaskTypes: ["localized_bug", "multi_file_feature", "security_or_test_change"], supportedRisks: ["low", "medium", "high"], defaultRank: rank, evidence: { sampleSize, verifiedSuccessRate: success, medianLatencyMs: 100, source: "test" } });
 const proof = (status = "eligible", quota = "unknown") => ({ status, quota: { status: quota } });
@@ -41,4 +42,10 @@ test("exhausted quota blocks a route", () => {
 test("quota errors expose ordered free fallbacks without automatic switching", () => {
   const result = routeTask(request, [profile("opencode/a", "free", 0, 0, 1), profile("opencode/b", "free", 0, 0, 2), profile("opencode/c", "free", 0, 0, 3)], new Map([["opencode/a", proof()], ["opencode/b", proof()], ["opencode/c", proof()]]));
   assert.equal(result.selector, "opencode/a"); assert.deepEqual(result.fallbacks.map((item) => item.selector), ["opencode/b", "opencode/c"]); assert.equal(isFreeLimitError("provider.free-limit status 429"), true); assert.deepEqual(fallbackSelectors(result, "provider.free-limit"), ["opencode/b", "opencode/c"]); assert.deepEqual(fallbackSelectors(result, "syntax error"), []);
+});
+
+test("explicit fallback sequence skips cooldowns and retries only quota failures", async () => {
+  const calls = []; const result = await executeFallbackSequence([{ selector: "opencode/a", eligible: true, coolingDown: true }, { selector: "opencode/b", eligible: true, coolingDown: false }, { selector: "opencode/c", eligible: true, coolingDown: false }], async (selector) => { calls.push(selector); return selector === "opencode/b" ? { success: false, error: "provider.free-limit status 429" } : { success: true }; });
+  assert.equal(result.outcome, "completed"); assert.equal(result.selector, "opencode/c"); assert.deepEqual(calls, ["opencode/b", "opencode/c"]);
+  const stopped = await executeFallbackSequence([{ selector: "opencode/a", eligible: true, coolingDown: false }, { selector: "opencode/b", eligible: true, coolingDown: false }], async () => ({ success: false, error: "syntax failure" })); assert.equal(stopped.outcome, "failed"); assert.equal(stopped.attempts.length, 1);
 });

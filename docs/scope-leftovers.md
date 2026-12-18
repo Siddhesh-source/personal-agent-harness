@@ -173,7 +173,7 @@ Acceptance addition: add an adapter conformance report covering start, resume, c
 
 ## 6. Routing and fallback leftovers
 
-- Fallbacks are now exposed and quota errors are recognized, but no runtime executor performs an explicit fallback attempt.
+- Fallbacks are now exposed and an explicit sequence executor performs ordered attempts in provider-free tests; the normal `run` command does not silently invoke it and a task-level fallback report still needs wiring.
 - No persisted cooldown state or cross-process rate limiter exists.
 - Fallback order is declared rank, not measured quality.
 - All fallback profiles have zero personal samples.
