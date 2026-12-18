@@ -101,6 +101,17 @@ export interface RunRecord {
   scopePassed: boolean | null;
   failureClass: FailureClass | null;
   error: string | null;
+  failureBundle?: FailureBundle;
+}
+
+export interface FailureBundle {
+  summary: string;
+  failureClass: FailureClass;
+  observedAt: string;
+  attempt: number;
+  providerRequests: number;
+  checks: Array<{ id: string; passed: boolean; exitCode: number | null; stderr?: string; stdout?: string }>;
+  scopeViolations?: string[];
 }
 
 export interface Event<T = unknown> {

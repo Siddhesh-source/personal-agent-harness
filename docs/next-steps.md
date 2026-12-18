@@ -42,7 +42,7 @@ Acceptance for this developer: at least five real tasks from the normal workflow
 
 Observed starting point: the first five-task personal baseline had Direct OpenCode 4/5 verified completions in 166,220 ms and Harness 5/5 in 168,005 ms. Direct made one unauthorized edit to `test/fixtures/provider-fixture.mjs`; Harness made none. This is local evidence for this repository and free route only.
 
-## Phase B — enforce personal run limits
+## Phase B — enforce personal run limits (measured)
 
 Implement and test:
 
@@ -53,6 +53,8 @@ Implement and test:
 - a compact failure bundle for a future repair or explicit developer decision.
 
 Live acceptance: run a bounded timeout and cancellation probe through the installed free route, inspect child-process state, and verify the event log. If the provider does not expose a hard control, record it as unavailable and apply the outer conservative limit.
+
+Result on this Windows machine: the live timeout probe returned `failed` with `wall-clock limit exceeded`, one terminal event, and child process gone. The live cancellation probe returned `cancelled`, one terminal event, and child process gone. The provider request limit is enforced by the outer runner before every adapter start; the provider does not expose a stronger inner request ceiling. Failure bundles preserve summary, class, attempt, request count, checks, and scope violations.
 
 ## Phase C — connect preparation to the personal execution path
 

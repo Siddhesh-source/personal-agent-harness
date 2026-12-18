@@ -16,6 +16,7 @@ node dist/cli.js route eval\routing.example.json
 node dist/cli.js history import-attempts .harness\evaluations\live\attempts.jsonl --db .harness\history.db
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
+node scripts/phase-b-live.mjs
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -38,6 +39,8 @@ Prompt 8 adds `src/context.ts`, a bounded context manifest with per-item reasons
 Prompt 9 adds versioned model profiles and transparent routing. Only an eligible profile can be selected; evidence below three measured samples falls back to declared default rank and is reported as uncertain. Unknown quota never becomes a success claim. Codex is represented by `DisabledCodexAdapter` and an approval/evidence bundle only; no automatic premium call is possible until its interface, authentication, cancellation, usage, and subscription constraints are verified.
 
 Prompt 10 adds justified local SQLite persistence using Node 22.20.0's `node:sqlite` interface. JSONL attempts and event logs remain the audit source; SQLite is an idempotent query index with raw JSON and provenance retained. The CLI exposes `history import-attempts`, `history import-events`, `history summary`, and `history tasks`. The final measurements, boundaries, deferred dashboard decision, and backlog are in `docs/results.md`.
+
+Phase B adds outer wall-clock cancellation, provider-request counting, blocked terminal outcomes for exhausted request limits, compact failure bundles, and Windows-safe live process probes. The provider's inner quota remains unavailable, so the outer runner is the enforceable boundary.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 

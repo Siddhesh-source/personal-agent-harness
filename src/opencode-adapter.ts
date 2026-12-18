@@ -11,6 +11,7 @@ export interface OpenCodeAdapterOptions {
   diagnosticPath?: string;
   spawnFunction?: SpawnFunction;
   environment?: NodeJS.ProcessEnv;
+  onProcess?: (child: ChildProcessWithoutNullStreams) => void;
 }
 
 const safeSelector = /^[A-Za-z0-9._\/#:-]+$/;
@@ -58,6 +59,7 @@ export class OpenCodeAdapter implements AgentAdapter {
     if (!safeSelector.test(selector)) return Promise.resolve({ success: false, error: "model selector contains unsafe shell characters" });
     const args = [...this.options.prefixArgs, "run", "--standalone", "--model", selector, "--format", "json"];
     const child = this.options.spawnFunction(this.options.executable, args, { cwd: input.task.repository.absolutePath, env: { ...process.env, ...this.options.environment }, shell: this.options.shell, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] }) as ChildProcessWithoutNullStreams;
+    this.options.onProcess?.(child);
     let settled = false;
     let cancelled = false;
     let buffer = "";

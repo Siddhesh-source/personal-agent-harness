@@ -47,6 +47,17 @@ The harness was 24,542 ms slower and had one fewer verified completion. Its fail
 
 The live run also exposed and fixed a Windows verifier defect: `.cmd` checks launched with `shell:false` produced `spawn EINVAL`. The verifier now resolves command shims through `cmd.exe` with an explicit argument boundary, and the regression test passes.
 
+## Phase B live limits
+
+The live probe `node scripts/phase-b-live.mjs` refreshed eligibility for `opencode/deepseek-v4.1-flash-free` and confirmed zero input/output price. The catalog still exposes quota as unknown. Two disposable worktree probes then ran through the real adapter:
+
+| Probe | Limit | Outcome | Terminal events | Child after run |
+|---|---:|---|---:|---|
+| Timeout | 250 ms | `failed` — wall-clock limit exceeded | 1 | gone |
+| Cancellation | 500 ms abort | `cancelled` | 1 | gone |
+
+The outer runner counts each adapter start as one provider request, blocks a repair before a second start when the personal request limit is one, and records a compact failure bundle. The provider's own inner request/quota control remains unavailable and is not represented as enforced.
+
 ## Phase 1 personal baseline
 
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
