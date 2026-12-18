@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import type { AdapterResult, AdapterUsage, AgentAdapter, TaskSpec } from "./types.js";
+import { inspectProviderEvent } from "./provider-events.js";
 
 type SpawnFunction = typeof spawn;
 export interface OpenCodeAdapterOptions {
@@ -66,6 +67,7 @@ export class OpenCodeAdapter implements AgentAdapter {
     let latestUsage: AdapterUsage | undefined;
     let providerError: string | undefined;
     let responseEvidence = false;
+    let sessionId: string | null = null;
     const finish = (result: AdapterResult, resolve: (result: AdapterResult) => void) => { if (settled) return; settled = true; resolve({ ...result, usage: latestUsage }); };
     return new Promise<AdapterResult>((resolve) => {
       const stop = () => { cancelled = true; input.emit("provider.cancel", { reason: "abort signal" }); child.kill(); };
@@ -77,6 +79,7 @@ export class OpenCodeAdapter implements AgentAdapter {
         appendDiagnostic(this.options.diagnosticPath, { stream, event: parsed });
         if (stream === "stderr") { input.emit("provider.stderr", { text: typeof parsed === "string" ? parsed : JSON.stringify(parsed) }); return; }
         input.emit("provider.event", parsed);
+        const evidence = inspectProviderEvent(parsed); if (!evidence.valid) input.emit("provider.event.invalid", evidence); else if (evidence.sessionId) sessionId = sessionId ?? evidence.sessionId;
         if (parsed && typeof parsed === "object" && ["text", "message", "assistant", "step_finish"].includes(String((parsed as any).type))) responseEvidence = true;
         if (parsed && typeof parsed === "object" && (parsed as any).type === "error") providerError = JSON.stringify((parsed as any).error ?? parsed);
         if (parsed && typeof parsed === "object" && (parsed as any).type === "step_finish") {
@@ -86,7 +89,7 @@ export class OpenCodeAdapter implements AgentAdapter {
       child.stdout.on("data", (chunk: Buffer | string) => { buffer += chunk.toString(); const lines = buffer.split(/\r?\n/); buffer = lines.pop() ?? ""; lines.forEach((line) => consume(line, "stdout")); });
       child.stderr.on("data", (chunk: Buffer | string) => chunk.toString().split(/\r?\n/).forEach((line) => consume(line, "stderr")));
       child.on("error", (error) => finish({ success: false, error: error.message }, resolve));
-      child.on("close", (code, signal) => { if (buffer.trim()) consume(buffer, "stdout"); if (cancelled) finish({ success: false, error: "cancelled" }, resolve); else if (code === 0 && responseEvidence) finish({ success: true }, resolve); else if (code === 0) finish({ success: false, error: "provider exited successfully without response evidence" }, resolve); else finish({ success: false, error: providerError ?? `OpenCode exited with code ${code ?? "unknown"}${signal ? ` (${signal})` : ""}` }, resolve); });
+      child.on("close", (code, signal) => { if (buffer.trim()) consume(buffer, "stdout"); if (cancelled) finish({ success: false, error: "cancelled" }, resolve); else if (code === 0 && responseEvidence) finish({ success: true }, resolve); else if (code === 0) finish({ success: false, error: "provider exited successfully without response evidence" }, resolve); else finish({ success: false, error: providerError ?? `OpenCode exited with code ${code ?? "unknown"}${signal ? ` (${signal})` : ""}` }, resolve); if (sessionId) input.emit("provider.session", { sessionId }); });
       const context = input.task.context?.rendered ? `\n\nUse only this bounded context. Do not assume omitted files are relevant:\n\n${input.task.context.rendered}` : "";
       child.stdin.end(`${input.task.request}${context}\n`, "utf8");
     });

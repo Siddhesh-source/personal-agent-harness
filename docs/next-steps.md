@@ -169,6 +169,8 @@ Instruction precedence/conflict reporting is now available for preparation. Auto
 
 Resume behavior is now explicit rather than silently implied. A future adapter-specific session protocol must prove identity, context continuity, cancellation, and usage accounting before implementation.
 
+Event-shape and session-identity evidence is now separated from completion and resume claims. Provider-specific conformance fixtures remain the next validation step when the installed event schema changes.
+
 Symbol-level context retrieval is now available for explicit manifests. Learned relevance ranking remains deferred until repeated personal history justifies it.
 
 Recent local diff context is now available explicitly; automatic selection and prior-solution retrieval remain deferred.

@@ -122,6 +122,8 @@ Repository instruction resolution now records source precedence, content hashes,
 
 The lifecycle now exposes an explicit non-resumable state for incomplete runs; no provider request is replayed without a verified session protocol.
 
+Malformed provider events are now classified separately, while session IDs are observable evidence only and do not enable continuation.
+
 Context can now retrieve explicit symbols with bounded content, reducing irrelevant file load while preserving source hashes and reasons.
 
 Context can also include a bounded `git:diff` snapshot of current local changes without network or provider use.

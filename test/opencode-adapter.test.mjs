@@ -22,6 +22,7 @@ test("adapter maps nonzero provider exit to failure", async () => {
   const result = await adapter.start({ task: task(dir), signal: new AbortController().signal, emit: () => {} }); assert.equal(result.success, false); assert.match(result.error, /exited with code 7/);
 });
 test("adapter rejects zero exit without response evidence", async () => { const dir = await mkdtemp(join(tmpdir(), "adapter-empty-")); const adapter = new OpenCodeAdapter({ executable: process.execPath, prefixArgs: [fixture], shell: false, environment: { FAKE_PROVIDER_EMPTY: "1" } }); const result = await adapter.start({ task: task(dir), signal: new AbortController().signal, emit: () => {} }); assert.equal(result.success, false); assert.match(result.error, /without response evidence/); });
+test("provider event inspector rejects malformed response shapes", async () => { const { inspectProviderEvent } = await import("../dist/provider-events.js"); assert.equal(inspectProviderEvent({ type: "text" }).valid, false); assert.equal(inspectProviderEvent({ type: "text", part: { text: "ok" }, sessionID: "s1" }).sessionId, "s1"); });
 
 test("adapter terminates a child on cancellation", async () => {
   const dir = await mkdtemp(join(tmpdir(), "adapter-cancel-")); const controller = new AbortController(); const adapter = new OpenCodeAdapter({ executable: process.execPath, prefixArgs: [fixture], shell: false, environment: { FAKE_PROVIDER_DELAY_MS: "5000" } });

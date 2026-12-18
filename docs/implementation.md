@@ -118,6 +118,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 `resume <event-log>` now reports resume availability explicitly and fails closed because no provider session-resume protocol is verified. It never replays a request or invents continuation state.
 
+Provider events now pass a small schema/evidence inspector. Missing types or required text/step payloads emit `provider.event.invalid`; attributable session IDs are emitted separately and never treated as resume capability.
+
 Context items of kind `symbol` may use `path::SymbolName`; the bounded builder extracts that declaration before token budgeting. Missing symbols fail closed instead of silently loading the entire file.
 
 Context items of kind `diff` may use `git:diff` to capture the current local working-tree diff with a 128 KiB command-output bound. The source is local-only and remains hashed/auditable.
