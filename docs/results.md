@@ -114,6 +114,8 @@ Phase G readiness is implemented as a single inspectable decision: ownership, le
 
 Instruction injection and fallback reporting are now explicit CLI operations; no hidden context or model switching was introduced.
 
+Eligibility diagnostics now expose cached-vs-fresh catalog drift, keeping provider inconsistencies visible and local to this account/machine.
+
 Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.
 
 The escalation ledger records explicit alternatives, approval, rollback, constraints, and denial reason. Even an approved request cannot execute until the missing allowance/cost/cancellation/comparative evidence gates are verified.

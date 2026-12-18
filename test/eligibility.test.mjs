@@ -3,7 +3,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { assessEligibility, getEligibility } from "../dist/eligibility.js";
+import { assessEligibility, compareEligibilityEvidence, getEligibility } from "../dist/eligibility.js";
 
 const model = (overrides = {}) => ({ id: "coder-free", providerID: "opencode", enabled: true, status: "active", capabilities: { tools: true, streaming: true }, variants: [{ id: "high" }], cost: [{ input: 0, output: 0 }], limit: { context: 1000, output: 200 }, ...overrides });
 
@@ -11,6 +11,7 @@ test("eligible exact selector requires zero input/output price and declared tool
   const result = assessEligibility("opencode/coder-free#high", [model()], new Date("2026-12-18T00:00:00Z"));
   assert.equal(result.status, "eligible"); assert.equal(result.price.inputZero, true); assert.equal(result.price.outputZero, true); assert.equal(result.capabilities.tools, true);
 });
+test("eligibility diagnostics identify catalog drift", () => { const previous = assessEligibility("opencode/free", [{ providerID: "opencode", id: "free", enabled: true, capabilities: { tools: true }, cost: [{ input: 0, output: 0 }] }]); const current = assessEligibility("opencode/free", [{ providerID: "opencode", id: "free", enabled: false, capabilities: { tools: true }, cost: [{ input: 0, output: 0 }] }]); const result = compareEligibilityEvidence(previous, current); assert.equal(result.changed, true); assert.ok(result.fields.includes("status")); });
 
 test("nonzero, missing, disabled, and unsupported variant entries block", () => {
   assert.equal(assessEligibility("opencode/coder-free", [model({ cost: [{ input: 0, output: 1 }] })]).status, "blocked");

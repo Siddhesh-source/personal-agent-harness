@@ -4,7 +4,7 @@ import { EventLog, compactRunRecord } from "./events.js";
 import { FakeAdapter } from "./fake-adapter.js";
 import { executeFake, loadTask, prepareRun } from "./runner.js";
 import { ValidationError } from "./validation.js";
-import { getEligibility } from "./eligibility.js";
+import { compareEligibilityEvidence, getEligibility } from "./eligibility.js";
 import { OpenCodeAdapter } from "./opencode-adapter.js";
 import { createTaskWorktree, inspectScope } from "./worktree.js";
 import { runVerification } from "./verification.js";
@@ -42,7 +42,7 @@ async function main(): Promise<void> {
   }
   if (command === "eligibility") {
     const selector = args[0]; if (!selector) usage();
-    const result = await getEligibility(selector, { refresh: args.includes("--refresh"), requireOpenSourceLicense: args.includes("--open-source"), cachePath: arg("--cache", args) ?? resolve(".harness", "eligibility.json") });
+    const cachePath = arg("--cache", args) ?? resolve(".harness", "eligibility.json"); const before = args.includes("--diagnose") ? await getEligibility(selector, { cachePath, requireOpenSourceLicense: args.includes("--open-source") }) : null; const result = await getEligibility(selector, { refresh: args.includes("--refresh") || args.includes("--diagnose"), requireOpenSourceLicense: args.includes("--open-source"), cachePath }); if (args.includes("--diagnose")) { console.log(JSON.stringify(compareEligibilityEvidence(before, result), null, 2)); return; }
     console.log(JSON.stringify(result, null, 2)); if (result.status !== "eligible") process.exitCode = 1; return;
   }
   if (command === "context") {
