@@ -55,6 +55,8 @@ Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode pat
 
 Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 
+The next personal iteration adds explicit quota-aware fallback metadata to routing. A routing decision now exposes ordered fallback profiles, and `fallbackSelectors` returns them only for a recognized provider free-limit/HTTP 429 error. It never changes the selected model automatically and never falls back for ordinary provider, task, or policy failures.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

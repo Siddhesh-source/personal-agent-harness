@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { approveEscalation, createEscalationRequest, routeTask } from "../dist/routing.js";
+import { fallbackSelectors, isFreeLimitError } from "../dist/fallback.js";
 
 const profile = (selector, lane = "free", sampleSize = 0, success = 0.0, rank = 1) => ({ schemaVersion: "1.0.0", selector, lane, version: "test", supportedTaskTypes: ["localized_bug", "multi_file_feature", "security_or_test_change"], supportedRisks: ["low", "medium", "high"], defaultRank: rank, evidence: { sampleSize, verifiedSuccessRate: success, medianLatencyMs: 100, source: "test" } });
 const proof = (status = "eligible", quota = "unknown") => ({ status, quota: { status: quota } });
@@ -35,4 +36,9 @@ test("Codex requires explicit approval and preserves free routing", () => {
 test("exhausted quota blocks a route", () => {
   const result = routeTask(request, [profile("opencode/free")], new Map([["opencode/free", proof("eligible", "exhausted")]]));
   assert.equal(result.eligible, false); assert.match(result.uncertainty.join(";"), /exhausted/);
+});
+
+test("quota errors expose ordered free fallbacks without automatic switching", () => {
+  const result = routeTask(request, [profile("opencode/a", "free", 0, 0, 1), profile("opencode/b", "free", 0, 0, 2), profile("opencode/c", "free", 0, 0, 3)], new Map([["opencode/a", proof()], ["opencode/b", proof()], ["opencode/c", proof()]]));
+  assert.equal(result.selector, "opencode/a"); assert.deepEqual(result.fallbacks.map((item) => item.selector), ["opencode/b", "opencode/c"]); assert.equal(isFreeLimitError("provider.free-limit status 429"), true); assert.deepEqual(fallbackSelectors(result, "provider.free-limit"), ["opencode/b", "opencode/c"]); assert.deepEqual(fallbackSelectors(result, "syntax error"), []);
 });

@@ -15,7 +15,7 @@ export interface ModelProfile {
 export interface RoutingRequest { taskType: RoutingTaskType; risk: RoutingRisk; allowCodexEscalation: boolean; approval?: EscalationApproval; }
 export interface EscalationApproval { approved: true; approver: string; at: string; reason: string; }
 export interface EscalationRequest { schemaVersion: "1.0.0"; taskId: string; reason: string; evidence: string[]; createdAt: string; approval: EscalationApproval | null; }
-export interface RoutingDecision { schemaVersion: "1.0.0"; selector: string | null; profile: ModelProfile | null; eligible: boolean; uncertainty: string[]; rationale: string[]; escalation: EscalationRequest | null; }
+export interface RoutingDecision { schemaVersion: "1.0.0"; selector: string | null; profile: ModelProfile | null; fallbacks: ModelProfile[]; eligible: boolean; uncertainty: string[]; rationale: string[]; escalation: EscalationRequest | null; }
 
 export const MINIMUM_EVIDENCE_SAMPLES = 3;
 
@@ -33,7 +33,7 @@ export function routeTask(request: RoutingRequest, profiles: ModelProfile[], eli
   if (request.allowCodexEscalation && request.approval?.approved !== true) uncertainty.push("Codex escalation remains disabled until explicit approval is recorded");
   if (candidates.length === 0) {
     if (profiles.some((profile) => eligibility.get(profile.selector)?.quota?.status === "exhausted")) uncertainty.push("provider quota is exhausted");
-    return { schemaVersion: "1.0.0", selector: null, profile: null, eligible: false, uncertainty, rationale: ["No eligible profile matches the task type, risk, and approval policy"], escalation };
+    return { schemaVersion: "1.0.0", selector: null, profile: null, fallbacks: [], eligible: false, uncertainty, rationale: ["No eligible profile matches the task type, risk, and approval policy"], escalation };
   }
   const measured = candidates.filter((profile) => profile.evidence.sampleSize >= MINIMUM_EVIDENCE_SAMPLES);
   let chosen: ModelProfile;
@@ -47,7 +47,8 @@ export function routeTask(request: RoutingRequest, profiles: ModelProfile[], eli
   }
   const proof = eligibility.get(chosen.selector)!;
   if (proof.quota?.status !== "available") uncertainty.push(proof.quota?.status === "exhausted" ? "provider quota is exhausted" : "provider quota is unknown; route is eligible but capacity is unverified");
-  if (proof.quota?.status === "exhausted") return { schemaVersion: "1.0.0", selector: null, profile: null, eligible: false, uncertainty, rationale, escalation };
+  if (proof.quota?.status === "exhausted") return { schemaVersion: "1.0.0", selector: null, profile: null, fallbacks: [], eligible: false, uncertainty, rationale, escalation };
   rationale.push(`${chosen.lane} lane selected without automatic premium fallback`);
-  return { schemaVersion: "1.0.0", selector: chosen.selector, profile: chosen, eligible: true, uncertainty, rationale, escalation };
+  const fallbacks = candidates.filter((candidate) => candidate.selector !== chosen.selector).sort((a, b) => a.defaultRank - b.defaultRank);
+  return { schemaVersion: "1.0.0", selector: chosen.selector, profile: chosen, fallbacks, eligible: true, uncertainty, rationale, escalation };
 }

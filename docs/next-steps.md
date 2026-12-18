@@ -126,3 +126,7 @@ The phase is successful when the developer can run normal work through the harne
 - What decision do I still need to understand or approve?
 
 If the answer is unknown, the harness should say unknown and preserve the evidence for the next personal iteration.
+
+## Next personal iteration — quota-aware fallback (explicit, not automatic)
+
+The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
