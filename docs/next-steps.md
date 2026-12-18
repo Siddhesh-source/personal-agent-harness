@@ -146,3 +146,5 @@ Developer-understanding slice implemented: consequential concepts can be recorde
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
+
+Containment capability probing is now implemented as the next security increment. It reports locally discoverable prerequisites without upgrading them to enforcement; the remaining work is a disposable bounded proof for any backend that is actually usable.

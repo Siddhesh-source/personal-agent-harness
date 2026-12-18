@@ -189,7 +189,7 @@ Live evidence now shows shell, loopback network, external-directory writes, and 
 
 Still missing:
 
-- OS/process sandboxing that is proven on this Windows machine.
+- OS/process sandboxing that is proven on this Windows machine (a capability probe now reports prerequisites, but no backend is yet proven).
 - Network egress controls beyond the loopback probe.
 - External-directory read/write interception before execution.
 - Dependency installation blocking before execution.

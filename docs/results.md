@@ -92,6 +92,8 @@ No control was proven **enforced**. Observed means the installed provider path a
 
 The first containment implementation is fail-closed for tasks marked `containment.trust = "untrusted"`. This Windows/OpenCode installation reports no proven OS/process sandbox, so untrusted work is blocked before adapter start. Trusted personal tasks remain runnable with the limitation visible. This gate reduces accidental execution of explicitly untrusted work but does not contain trusted processes or create a sandbox.
 
+The provider-free containment capability probe checks `WindowsSandbox.exe` and Docker availability on this Windows machine. It records executable/daemon evidence separately from enforcement; no candidate is treated as a sandbox without a bounded isolation proof.
+
 ## Quota ledger
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.

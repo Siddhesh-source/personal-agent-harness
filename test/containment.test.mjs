@@ -3,7 +3,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { authorizeContainment, containmentStatus } from "../dist/containment.js";
+import { authorizeContainment, containmentStatus, probeContainmentBackends } from "../dist/containment.js";
 
 const task = (trust) => ({ containment: { trust } });
 
@@ -13,4 +13,11 @@ test("trusted personal work remains available while containment limitation is vi
 
 test("untrusted work fails closed without an enforced backend", () => {
   const decision = authorizeContainment(task("untrusted")); assert.equal(decision.allowed, false); assert.match(decision.reason, /requires enforced/);
+});
+
+test("containment probe reports prerequisites without claiming enforcement", async () => {
+  const result = await probeContainmentBackends();
+  assert.equal(result.status.enforced, false);
+  assert.ok(Array.isArray(result.candidates));
+  assert.ok(result.candidates.every((candidate) => typeof candidate.installed === "boolean" && typeof candidate.usable === "boolean"));
 });
