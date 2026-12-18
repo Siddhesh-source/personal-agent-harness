@@ -120,6 +120,8 @@ The OpenCode conformance probe records local interface capabilities without mode
 
 Repository instruction resolution now records source precedence, content hashes, and conflicts. No conflicting source is silently treated as authoritative.
 
+The lifecycle now exposes an explicit non-resumable state for incomplete runs; no provider request is replayed without a verified session protocol.
+
 Context can now retrieve explicit symbols with bounded content, reducing irrelevant file load while preserving source hashes and reasons.
 
 Context can also include a bounded `git:diff` snapshot of current local changes without network or provider use.

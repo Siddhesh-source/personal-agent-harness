@@ -167,6 +167,8 @@ OpenCode interface conformance is now repeatable without a model call. Provider-
 
 Instruction precedence/conflict reporting is now available for preparation. Automatic semantic merging remains deferred; conflicts stay visible for developer resolution.
 
+Resume behavior is now explicit rather than silently implied. A future adapter-specific session protocol must prove identity, context continuity, cancellation, and usage accounting before implementation.
+
 Symbol-level context retrieval is now available for explicit manifests. Learned relevance ranking remains deferred until repeated personal history justifies it.
 
 Recent local diff context is now available explicitly; automatic selection and prior-solution retrieval remain deferred.

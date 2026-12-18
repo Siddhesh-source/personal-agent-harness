@@ -28,7 +28,7 @@ import { appendEscalation, escalationGate, readEscalations } from "./escalation.
 import { probeOpenCodeConformance } from "./conformance.js";
 import { resolveInstructions } from "./instructions.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -157,6 +157,7 @@ async function main(): Promise<void> {
     const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; }
     console.log(JSON.stringify(compactRunRecord(path), null, 2)); return;
   }
+  if (command === "resume") { const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; } const current = compactRunRecord(path); const resumable = !["completed", "failed", "cancelled", "blocked"].includes(current.state); console.log(JSON.stringify({ eventLog: path, state: current.state, resumable: false, reason: resumable ? "adapter session-resume protocol is unavailable; no provider request was replayed" : "terminal run cannot be resumed", networkUsed: false }, null, 2)); process.exitCode = 1; return; }
   if (command === "cancel") {
     const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; }
     const first = readFileSync(path, "utf8").split("\n").find(Boolean); const runId = first ? JSON.parse(first).runId : "unknown"; const log = new EventLog(path); const current = compactRunRecord(path);
