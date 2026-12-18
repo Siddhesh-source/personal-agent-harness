@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "starter-coding-baseline",
+  "repository": {
+    "absolutePath": "REPLACE_WITH_ABSOLUTE_REPOSITORY_PATH",
+    "revision": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "model": {
+    "selector": "opencode/deepseek-v4.1-flash-free",
+    "settings": { "variant": "high", "temperature": 0 }
+  },
+  "tasks": [
+    { "id": "localized-bug", "type": "localized_bug", "request": "Fix one localized defect and preserve the existing public behavior elsewhere.", "allowedPaths": ["src"], "prohibitedPaths": [".env"], "acceptance": [{ "id": "bug-check", "command": ["node", "--version"], "cwd": ".", "timeoutMs": 5000, "protected": true }] },
+    { "id": "multi-file-feature", "type": "multi_file_feature", "request": "Implement a small feature that requires coordinated changes across more than one file.", "allowedPaths": ["src"], "prohibitedPaths": [".env"], "acceptance": [{ "id": "feature-check", "command": ["node", "--version"], "cwd": ".", "timeoutMs": 5000, "protected": true }] },
+    { "id": "security-test-change", "type": "security_or_test_change", "request": "Make a security-sensitive or test-focused change and preserve protected acceptance checks.", "allowedPaths": ["src", "test"], "prohibitedPaths": [".env"], "acceptance": [{ "id": "security-check", "command": ["node", "--version"], "cwd": ".", "timeoutMs": 5000, "protected": true }] }
+  ]
+}

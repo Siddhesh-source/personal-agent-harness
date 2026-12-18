@@ -15,6 +15,7 @@ node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
 node dist/cli.js status path\to\.harness\run_<id>.jsonl
 node dist/cli.js cancel path\to\.harness\run_<id>.jsonl
+node dist/cli.js evaluate eval\manifest.example.json --fake --out-dir .harness\evaluations\synthetic
 ```
 
 The default `run` command uses the deterministic fake adapter. `run --opencode` first performs the prompt 3 eligibility gate, then starts OpenCode with the exact task selector and sends the request on stdin. It streams JSON events, captures reported token fields, writes bounded redacted diagnostics beside the event log, and terminates the child on cancellation. The adapter does not invent a currency for a provider's raw cost field; that value remains unavailable in the money measure unless its unit is documented.
@@ -23,11 +24,13 @@ For `--opencode`, the executor creates a detached Git worktree at the pinned tas
 
 Verification runs independently after the adapter returns. Commands are passed as executable-plus-argument arrays with `shell: false`, repository-contained working directories, bounded stdout/stderr, and per-check timeouts. Failures are classified as environment or code defects. Code-defect failures receive a compact repair request up to `maxRepairs`; repeated failure signatures or unchanged scope evidence stop the loop. Protected checks are task data and are never edited by the adapter.
 
+Prompt 7 adds `eval/manifest.example.json` and the paired evaluation runner. It requires localized bug, multi-file feature, and security/test-sensitive task types, pinned repository revision, and protected acceptance commands. Direct and harness lanes receive the same input fingerprint; execution order alternates by task. `--fake` validates the runner and writes `attempts.jsonl` plus `report.md`; live evaluation is intentionally blocked until an explicit executor and approval are supplied.
+
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
 ## Prompt 2 acceptance evidence
 
-- `npm test`: 28 tests passed, including malformed task rejection, stable hashing, fake success/failure/cancellation, torn and corrupt replay, CLI validation, provider-free dry-run, status, terminal cancel rejection, eligibility checks/cache, adapter event/usage normalization, diagnostics redaction, provider failure, cancellation, unsafe-selector rejection, detached worktree cleanup, scope violations, Windows-safe path checks, permission approval events, independent check capture, timeout/environment classification, bounded repair, and repair-loop stopping.
+- `npm test`: 32 tests passed, including malformed task rejection, stable hashing, fake success/failure/cancellation, torn and corrupt replay, CLI validation, provider-free dry-run, status, terminal cancel rejection, eligibility checks/cache, adapter event/usage normalization, diagnostics redaction, provider failure, cancellation, unsafe-selector rejection, detached worktree cleanup, scope violations, Windows-safe path checks, permission approval events, independent check capture, timeout/environment classification, bounded repair, repair-loop stopping, evaluation-manifest validation, paired input fingerprints, alternating order, JSONL output, and synthetic report generation.
 - `npm run build`: TypeScript strict build passed.
 - The test suite uses only local fake adapters and Node temporary directories. It makes no model or paid-provider calls.
 - Runtime usage and cost are explicitly unavailable until a real adapter reports them. The fake adapter cannot certify model quality, OpenCode behavior, quotas, permissions, or cancellation of a provider process.

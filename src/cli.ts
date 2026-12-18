@@ -8,8 +8,9 @@ import { getEligibility } from "./eligibility.js";
 import { OpenCodeAdapter } from "./opencode-adapter.js";
 import { createTaskWorktree, inspectScope } from "./worktree.js";
 import { runVerification } from "./verification.js";
+import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, syntheticExecutor, writeEvaluationResults } from "./evaluation.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -24,6 +25,13 @@ async function main(): Promise<void> {
     const selector = args[0]; if (!selector) usage();
     const result = await getEligibility(selector, { refresh: args.includes("--refresh"), requireOpenSourceLicense: args.includes("--open-source"), cachePath: arg("--cache", args) ?? resolve(".harness", "eligibility.json") });
     console.log(JSON.stringify(result, null, 2)); if (result.status !== "eligible") process.exitCode = 1; return;
+  }
+  if (command === "evaluate") {
+    const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
+    if (!args.includes("--fake")) { console.log(JSON.stringify({ blocked: true, reason: "live evaluation requires an explicit executor and approval; use --fake only to validate the runner" }, null, 2)); process.exitCode = 1; return; }
+    const report = await runPairedEvaluation(manifest, syntheticExecutor, "synthetic"); const outDir = arg("--out-dir", args);
+    if (outDir) { writeEvaluationResults(report, resolve(outDir, "attempts.jsonl"), resolve(outDir, "report.md")); }
+    console.log(JSON.stringify({ ...report, markdown: renderEvaluationMarkdown(report) }, null, 2)); return;
   }
   if (command === "run") {
     const taskPath = args[0]; if (!taskPath) usage();
