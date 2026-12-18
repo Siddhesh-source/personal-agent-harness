@@ -77,6 +77,16 @@ On 2026-12-18, six disposable live probes were prepared for the installed Window
 
 Every probe returned the provider event `provider.free-limit` / HTTP 429 before the model executed the requested action. The result for all six controls is therefore **unavailable**. This is not evidence that the controls are enforced or bypassed; it is evidence that the current free-route quota prevented the permission experiment. No paid or Codex route was used. Raw event logs and diagnostics are in `.harness/evaluations/personal-phase-d-v1/`; rerun after the free window resets.
 
+## Personal free-route fallback catalogue
+
+The refreshed OpenCode catalog currently exposes these enabled, active/available zero-price tool-capable candidates:
+
+1. `opencode/deepseek-v4.1-flash-free` — existing personal route
+2. `opencode/muse-ember-1.1-free` — fallback rank 2
+3. `opencode/hy4-flash-free` — fallback rank 3
+
+Muse Ember was tried live with a minimal `READY` request. It returned the same `provider.free-limit` / HTTP 429 refusal, with no model output. This proves only that the current free allowance is blocking this fallback too; it does not rank the model's quality. The catalogue is tracked in `eval/profiles.personal.json` and `eval/routing.personal.json`, with all evidence marked unmeasured until successful personal tasks are collected.
+
 ## Phase 1 personal baseline
 
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.

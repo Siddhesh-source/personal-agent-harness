@@ -13,6 +13,7 @@ node dist/cli.js eligibility opencode/deepseek-v4.1-flash-free --refresh
 node dist/cli.js context eval\context.example.json --cache .harness\context-cache.json
 node dist/cli.js context eval\context.example.json --skill --cache .harness\context-cache.json
 node dist/cli.js route eval\routing.example.json
+node dist/cli.js route eval\routing.personal.json
 node dist/cli.js history import-attempts .harness\evaluations\live\attempts.jsonl --db .harness\history.db
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
@@ -47,6 +48,8 @@ Phase B adds outer wall-clock cancellation, provider-request counting, blocked t
 Phase C adds an optional personal preparation path. `src/preparation.ts` composes bounded context, one selective skill, routing metadata, and a context fingerprint into the existing task specification. `scripts/phase-c-live.mjs` runs a fresh four-variant ablation over the personal held-out manifest and writes paired JSONL attempts, diagnostics, and a report. The live result is recorded in `docs/results.md`; it is evidence for this repository only and does not silently alter the personal default.
 
 Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode path in disposable worktrees and temporary local fixtures for shell, network, external-directory, dependency, Git push, and secret-read behavior. It classifies a control as enforced only when explicit denial evidence is emitted, observed when the requested action actually occurs, and unavailable when the provider does not execute the probe or exposes no reliable control. A free-route quota refusal is recorded as unavailable permission evidence, never as enforcement.
+
+The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
