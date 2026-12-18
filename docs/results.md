@@ -1,6 +1,6 @@
 # Prompt 10 results
 
-Generated from the committed prompt 7 live comparison and the prompt 10 history import.
+Generated from the committed prompt 7 live comparison and the prompt 10 history import. The original prompt 7 result remains a smoke baseline; the next held-out run uses the corrected direct OpenCode lane described in `docs/next-steps.md`.
 
 ## Measured baseline
 
