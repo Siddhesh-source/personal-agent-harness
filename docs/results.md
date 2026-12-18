@@ -98,6 +98,8 @@ The evidence batch adds provider-free measurement guards: deterministic bootstra
 
 Developer-understanding is now task-linked: consequential task policies generate an explain-back prompt, and a critical task can be gated until its record is reviewed as understood. Routine tasks remain ungated.
 
+Ownership is now executable for personal defaults: `ownership gate` blocks absent, deferred, rejected, or under-documented decisions and permits only a fully evidenced approved adoption. No default was changed by this implementation.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).

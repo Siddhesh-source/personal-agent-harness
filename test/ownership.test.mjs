@@ -3,7 +3,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { appendOwnershipRecord, readOwnershipRecords, validateOwnershipRecord } from "../dist/ownership.js";
+import { appendOwnershipRecord, ownershipGate, readOwnershipRecords, validateOwnershipRecord } from "../dist/ownership.js";
 
 const record = (overrides = {}) => ({ schemaVersion: "1.0.0", decisionId: "phase-f-context-default", taskId: "phase-f", subject: "personal preparation default", decision: "defer", selected: "context_plus_skill", alternatives: ["baseline", "context_only"], rationale: ["held-out evidence is promising but small"], evidence: ["docs/results.md"], affectedFiles: ["src/preparation.ts"], checks: ["npm test"], approval: { status: "deferred", by: null, at: null }, rollback: "Keep baseline route in eval/profiles.personal.json", unresolvedDebt: ["repeat on more personal tasks"], createdAt: "2026-12-18T00:00:00.000Z", ...overrides });
 
@@ -17,3 +17,4 @@ test("ownership records require explicit adoption approval and preserve rollback
 test("ownership CLI input remains valid JSONL", async () => {
   const dir = await mkdtemp(join(tmpdir(), "harness-ownership-cli-")); const path = join(dir, "record.json"); await writeFile(path, JSON.stringify(record())); const parsed = JSON.parse(await readFile(path, "utf8")); assert.doesNotThrow(() => validateOwnershipRecord(parsed));
 });
+test("ownership gate blocks deferred defaults and permits fully evidenced adoption", async () => { const dir = await mkdtemp(join(tmpdir(), "harness-ownership-gate-")); const path = join(dir, "ownership.jsonl"); appendOwnershipRecord(path, record()); assert.equal(ownershipGate("personal preparation default", path).allowed, false); appendOwnershipRecord(path, record({ decision: "adopt", approval: { status: "approved", by: "developer", at: "2026-12-18T01:00:00.000Z" } })); assert.equal(ownershipGate("personal preparation default", path).allowed, true); });

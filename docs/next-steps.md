@@ -145,6 +145,8 @@ Developer-understanding slice implemented: consequential concepts can be recorde
 
 Explain-back generation and task-level approval gating are now connected. The next personal measurement is interruption cost versus learning benefit on real consequential tasks.
 
+Ownership decisions now have an executable adoption gate; the current personal default remains deferred until its evidence and rollback are explicitly approved.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

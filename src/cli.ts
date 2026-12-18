@@ -13,7 +13,7 @@ import { runLiveEvaluation } from "./live-evaluation.js";
 import { buildContextBundle, contextFingerprint, loadContextManifest } from "./context.js";
 import { routeTask } from "./routing.js";
 import { HistoryStore } from "./history.js";
-import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
+import { appendOwnershipRecord, ownershipGate, readOwnershipRecords } from "./ownership.js";
 import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./quota.js";
 import { appendLearningRecord, approvalGate, buildLearningPrompt, readLearningRecords } from "./learning.js";
 import { authorizeContainment, containmentStatus, probeContainmentBackends, proveContainment } from "./containment.js";
@@ -71,6 +71,7 @@ async function main(): Promise<void> {
     const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "ownership.jsonl");
     if (action === "record") { const recordPath = args[1]; if (!recordPath) usage(); const record = appendOwnershipRecord(path, JSON.parse(readFileSync(recordPath, "utf8"))); console.log(JSON.stringify({ path, decisionId: record.decisionId, decision: record.decision, approval: record.approval }, null, 2)); return; }
     if (action === "list") { console.log(JSON.stringify({ path, records: readOwnershipRecords(path) }, null, 2)); return; }
+    if (action === "gate") { const subject = args[1]; if (!subject) usage(); const result = ownershipGate(subject, path); console.log(JSON.stringify({ path, ...result }, null, 2)); if (!result.allowed) process.exitCode = 1; return; }
     usage();
   }
   if (command === "quota") {
