@@ -12,8 +12,9 @@ import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, 
 import { runLiveEvaluation } from "./live-evaluation.js";
 import { buildContextBundle, contextFingerprint, loadContextManifest } from "./context.js";
 import { routeTask } from "./routing.js";
+import { HistoryStore } from "./history.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -41,6 +42,16 @@ async function main(): Promise<void> {
     const eligibility = new Map(Object.entries(policy.eligibility ?? {}));
     const decision = routeTask(policy.request, policy.profiles, eligibility as any, policy.taskId ?? "cli-route");
     console.log(JSON.stringify(decision, null, 2)); if (!decision.eligible) process.exitCode = 1; return;
+  }
+  if (command === "history") {
+    const action = args[0]; const dbPath = arg("--db", args) ?? resolve(".harness", "history.db"); const store = new HistoryStore(dbPath);
+    try {
+      if (action === "import-attempts") { const result = store.importAttempts(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-events") { const result = store.importEvents(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
+      if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
+      usage();
+    } finally { store.close(); }
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);

@@ -1,0 +1,35 @@
+# Prompt 10 results
+
+Generated from the committed prompt 7 live comparison and the prompt 10 history import.
+
+## Measured baseline
+
+| Lane | Tasks | First-pass success | Final verified success | Elapsed | Repairs | Provider requests |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct | 3 | 3/3 | 3/3 | 33,337 ms | 0 | 3 |
+| Harness | 3 | 3/3 | 3/3 | 60,626 ms | 0 | 3 |
+
+Inputs were fingerprint-equal and run order alternated. The harness added 27,289 ms total, about 82% overhead, on this three-task smoke sample. Correctness was tied, so no winner is claimed. The tasks were intentionally small and do not establish general model quality.
+
+## History verification
+
+`node dist/cli.js history import-attempts .harness/evaluations/live/attempts.jsonl --db .harness/history.db` imported 6 unique attempts. A repeat import reports 0 new rows and 6 duplicates. SQLite summary agrees with JSONL: 3 tasks, 6 successful attempts, 93,963 ms total, 0 repairs, and 6 reported provider requests. Missing usage remains `unavailable` rather than zero in the importer and tests.
+
+## End-to-end trace
+
+The inspectable path is: task manifest -> exact free-route eligibility -> detached worktree -> OpenCode event/diagnostic JSONL -> independent protected checks -> scope inspection -> paired report -> JSONL import -> SQLite summary/task queries. The live artifacts are in `.harness/evaluations/live/`; the database is local and ignored.
+
+## Boundaries and failed cases
+
+- The live sample had no failed task, repair, cancellation, or quota exhaustion, so those paths remain covered by local tests rather than live evidence.
+- OpenCode usage reports request counts and token fields, but raw provider cost has no documented currency; cost is therefore unavailable, not inferred as zero.
+- The OpenCode worktree is not an OS sandbox. Secret, external-directory, network, and shell controls are not represented as stronger than the installed interface permits.
+- Codex escalation is approval-gated and disabled until its supported interface, authentication, cancellation, usage, and subscription constraints are verified.
+- A React dashboard is deferred. The CLI queries (`summary`, `tasks`) cover the current local workflow without adding a second source of truth.
+
+## Prioritized backlog
+
+1. Repeat the paired comparison on larger, held-out tasks and multiple days to estimate variance.
+2. Add live quota/cost evidence if the provider exposes documented fields.
+3. Verify an enforceable OS-level sandbox for untrusted tasks.
+4. Revisit dashboard requirements only after repeated CLI history use justifies it.

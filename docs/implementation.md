@@ -1,4 +1,4 @@
-# Implemented slices through prompt 8
+# Implemented slices through prompt 10
 
 This is the first executable slice. It is deliberately local and provider-free by default.
 
@@ -13,6 +13,9 @@ node dist/cli.js eligibility opencode/deepseek-v4.1-flash-free --refresh
 node dist/cli.js context eval\context.example.json --cache .harness\context-cache.json
 node dist/cli.js context eval\context.example.json --skill --cache .harness\context-cache.json
 node dist/cli.js route eval\routing.example.json
+node dist/cli.js history import-attempts .harness\evaluations\live\attempts.jsonl --db .harness\history.db
+node dist/cli.js history summary --db .harness\history.db
+node dist/cli.js history tasks --db .harness\history.db
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -34,6 +37,8 @@ Prompt 8 adds `src/context.ts`, a bounded context manifest with per-item reasons
 
 Prompt 9 adds versioned model profiles and transparent routing. Only an eligible profile can be selected; evidence below three measured samples falls back to declared default rank and is reported as uncertain. Unknown quota never becomes a success claim. Codex is represented by `DisabledCodexAdapter` and an approval/evidence bundle only; no automatic premium call is possible until its interface, authentication, cancellation, usage, and subscription constraints are verified.
 
+Prompt 10 adds justified local SQLite persistence using Node 22.20.0's `node:sqlite` interface. JSONL attempts and event logs remain the audit source; SQLite is an idempotent query index with raw JSON and provenance retained. The CLI exposes `history import-attempts`, `history import-events`, `history summary`, and `history tasks`. The final measurements, boundaries, deferred dashboard decision, and backlog are in `docs/results.md`.
+
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
 ## Prompt 2 acceptance evidence
@@ -47,3 +52,4 @@ Events are append-only JSONL with a versioned envelope, contiguous sequence numb
 - OS-level isolation remains unavailable for this OpenCode path; the limitation is explicit and is not represented as a successful security control.
 - Prompt 8 context unit tests: bounded rendering, changed-source cache invalidation, traversal rejection, and four-variant ablation accounting.
 - Prompt 9 routing tests: ineligible profiles are rejected, weak evidence falls back transparently, quota uncertainty is surfaced, ties are deterministic, and Codex approval denial leaves the free lane available.
+- Prompt 10 history tests: duplicate imports do not double count, reported and unavailable usage remain distinct, event totals are queryable, and the live six-attempt report agrees with SQLite totals.

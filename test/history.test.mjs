@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { test } from "node:test";
+import { HistoryStore } from "../dist/history.js";
+
+test("history import is idempotent and preserves unavailable usage", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-")); const attempts = join(dir, "attempts.jsonl"); const db = join(dir, "history.db");
+  await writeFile(attempts, `${JSON.stringify({ taskId: "t1", lane: "direct", finalVerifiedSuccess: true, elapsedMs: 10, repairAttempts: 0, providerRequests: { provenance: "unavailable", value: null } })}\n`);
+  const store = new HistoryStore(db); assert.deepEqual(store.importAttempts(attempts), { inserted: 1, duplicates: 0 }); assert.deepEqual(store.importAttempts(attempts), { inserted: 0, duplicates: 1 });
+  const summary = store.summary(); assert.equal(summary.attempts, 1); assert.equal(summary.successful, 1); assert.equal(summary.providerRequests, null); assert.equal(summary.unavailableProviderRequestRows, 1); store.close();
+});
+
+test("history queries task outcomes and event totals", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-events-")); const attempts = join(dir, "attempts.jsonl"); const events = join(dir, "events.jsonl"); const db = join(dir, "history.db");
+  await writeFile(attempts, `${JSON.stringify({ taskId: "t1", lane: "direct", finalVerifiedSuccess: false, elapsedMs: 20, repairAttempts: 1, providerRequests: { provenance: "reported", value: 2 }, failureClass: "code_defect" })}\n`);
+  await writeFile(events, `${JSON.stringify({ schemaVersion: "1.0.0", runId: "r1", sequence: 1, type: "run.started" })}\n${JSON.stringify({ schemaVersion: "1.0.0", runId: "r1", sequence: 2, type: "run.terminal" })}\n`);
+  const store = new HistoryStore(db); store.importAttempts(attempts); assert.equal(store.importEvents(events).inserted, 2); assert.equal(store.byTask()[0].taskId, "t1"); assert.equal(store.summary().repeatedFailures, 1); store.close();
+});
