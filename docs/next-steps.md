@@ -159,6 +159,8 @@ Recurring failure analysis now retains task/model/preparation dimensions. Use it
 
 Phase G is complete: `eval/readiness.example.json` shows the expected personal adoption workflow. Populate it with fresh held-out reports; until then, the correct recommendation remains `hold`.
 
+Personal recommendations are now evidence-shaped but intentionally conservative. Populate repeated held-out observations and a measured post-adoption outcome before treating any candidate as a default.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
