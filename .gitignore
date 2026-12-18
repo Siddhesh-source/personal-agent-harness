@@ -1,0 +1,11 @@
+.gstack/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.log
