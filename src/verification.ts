@@ -44,7 +44,9 @@ function runCheck(repository: string, check: TaskSpec["checks"][number]): Promis
   if (check.command.length === 0 || check.command.some((part) => typeof part !== "string")) return Promise.resolve({ id: check.id, passed: false, exitCode: null, durationMs: 0, stdout: "", stderr: "check command must contain an executable and string arguments", failureClass: "environment", timedOut: false });
   return new Promise((resolveResult) => {
     const started = Date.now(); let stdout = ""; let stderr = ""; let timedOut = false; let settled = false;
-    const child = spawn(check.command[0], check.command.slice(1), { cwd, shell: false, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    const command = process.platform === "win32" && /\.(?:cmd|bat)$/i.test(check.command[0]) ? { file: "cmd.exe", args: ["/d", "/s", "/c", check.command.map((part) => /[\s"]/.test(part) ? `"${part.replaceAll('"', '""')}"` : part).join(" ")] } : { file: check.command[0], args: check.command.slice(1) };
+    let child;
+    try { child = spawn(command.file, command.args, { cwd, shell: false, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] }); } catch (error) { resolveResult({ id: check.id, passed: false, exitCode: null, durationMs: Date.now() - started, stdout, stderr: (error as Error).message, failureClass: "environment", timedOut: false }); return; }
     const finish = (result: CheckResult) => { if (!settled) { settled = true; resolveResult(result); } };
     child.stdout.on("data", (chunk) => { stdout = bounded(stdout, chunk.toString()); }); child.stderr.on("data", (chunk) => { stderr = bounded(stderr, chunk.toString()); });
     const timer = setTimeout(() => { timedOut = true; child.kill(); }, check.timeoutMs);

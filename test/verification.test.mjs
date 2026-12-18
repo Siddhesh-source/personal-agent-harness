@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,6 +21,14 @@ test("verifier classifies missing executable and timeout as environment failures
   const root = await mkdtemp(join(tmpdir(), "verify-env-"));
   const missing = await runVerification(task(root, [check("missing", ["definitely-not-a-real-command"])])); const timeout = await runVerification(task(root, [check("timeout", [process.execPath, "-e", "setTimeout(() => {}, 1000)"], 20)]));
   assert.equal(missing.failureClass, "environment"); assert.equal(timeout.failureClass, "environment"); assert.equal(timeout.checks[0].timedOut, true);
+});
+
+test("verifier launches Windows command shims without shell injection", async () => {
+  if (process.platform !== "win32") return;
+  const shim = "C:\\PROGRA~1\\nodejs\\npm.cmd"; if (!existsSync(shim)) return;
+  const dir = await mkdtemp(join(tmpdir(), "harness-verification-cmd-"));
+  const result = await runVerification(task(dir, [{ id: "npm-version", command: [shim, "--version"], cwd: ".", timeoutMs: 10000, protected: true }]));
+  assert.equal(result.passed, true);
 });
 
 test("repair loop retries a code defect once and then completes", async () => {

@@ -2,13 +2,14 @@
 
 This roadmap follows the scope critique. Every gate requires a live provider check where the provider is involved, a reproducible artifact, and real-world task performance. Local fake tests are necessary but never sufficient for a performance claim.
 
-## Gate 1 — valid direct baseline (current)
+## Gate 1 — valid direct baseline (measured, directional)
 
 - Separate raw OpenCode execution from harness execution while keeping repository revision, model, task text, worktree, and protected checks equivalent.
 - Use held-out coding tasks, not documentation markers.
 - Record first-pass success, final verified success, elapsed time, repairs, invalid changes, provider requests, and unavailable usage.
 - Run the live free route only after a fresh eligibility check. No paid or Codex fallback.
 - Acceptance: a report with at least three real coding tasks, identical input fingerprints, alternating order, and no winner claim when outcomes tie.
+- Result: `docs/results.md` records 3/3 direct versus 2/3 harness, with direct 24,542 ms faster. The sample is too small for a durable routing claim; repeat on larger held-out tasks before changing defaults.
 
 ## Gate 2 — enforce limits
 
