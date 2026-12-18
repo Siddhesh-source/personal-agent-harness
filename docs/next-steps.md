@@ -159,6 +159,8 @@ Recurring failure analysis now retains task/model/preparation dimensions. Use it
 
 Phase G is complete: `eval/readiness.example.json` shows the expected personal adoption workflow. Populate it with fresh held-out reports; until then, the correct recommendation remains `hold`.
 
+The next batch connects instruction injection and fallback report persistence to CLI workflows without making either automatic.
+
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.
 
 Codex escalation requests are now auditable and fail closed even after approval. The next requirement is evidence collection, not enabling execution.

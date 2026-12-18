@@ -112,6 +112,8 @@ Detailed failure history now groups by task type, selector, and preparation vari
 
 Phase G readiness is implemented as a single inspectable decision: ownership, learning, regression, risk, and containment checks are combined with fail-closed semantics. The example configuration is illustrative and does not claim adoption evidence.
 
+Instruction injection and fallback reporting are now explicit CLI operations; no hidden context or model switching was introduced.
+
 Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.
 
 The escalation ledger records explicit alternatives, approval, rollback, constraints, and denial reason. Even an approved request cannot execute until the missing allowance/cost/cancellation/comparative evidence gates are verified.

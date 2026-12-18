@@ -27,8 +27,9 @@ import { probeCodex } from "./codex-probe.js";
 import { appendEscalation, escalationGate, readEscalations } from "./escalation.js";
 import { probeOpenCodeConformance } from "./conformance.js";
 import { resolveInstructions } from "./instructions.js";
+import { appendFallbackReport } from "./fallback-report.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|fallback|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -47,7 +48,7 @@ async function main(): Promise<void> {
   if (command === "context") {
     const manifestPath = args[0]; if (!manifestPath) usage();
     const manifest = loadContextManifest(manifestPath);
-    const bundle = buildContextBundle(manifest, { cachePath: arg("--cache", args), includeSkill: args.includes("--skill") });
+    const bundle = buildContextBundle(manifest, { cachePath: arg("--cache", args), includeSkill: args.includes("--skill"), includeInstructions: args.includes("--instructions") });
     console.log(JSON.stringify({ ...bundle, fingerprint: contextFingerprint(bundle) }, null, 2)); return;
   }
   if (command === "route") {
@@ -121,6 +122,7 @@ async function main(): Promise<void> {
   if (command === "escalation") { const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "escalation.jsonl"); if (action === "record") { const requestPath = args[1]; if (!requestPath) usage(); const request = appendEscalation(path, JSON.parse(readFileSync(requestPath, "utf8"))); console.log(JSON.stringify({ path, requestId: request.requestId, approval: request.approval, executionEnabled: false }, null, 2)); return; } if (action === "list") { console.log(JSON.stringify({ path, requests: readEscalations(path) }, null, 2)); return; } if (action === "gate") { const taskId = args[1]; if (!taskId) usage(); const result = escalationGate(taskId, path); console.log(JSON.stringify({ path, ...result }, null, 2)); process.exitCode = 1; return; } usage(); }
   if (command === "conformance") { if (args[0] !== "opencode") usage(); const report = await probeOpenCodeConformance(); const out = arg("--out", args); if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`, "utf8"); } console.log(JSON.stringify({ ...report, ...(out ? { out } : {}) }, null, 2)); return; }
   if (command === "instructions") { const root = args[0]; if (!root) usage(); const result = resolveInstructions(root); console.log(JSON.stringify(result, null, 2)); if (result.status === "review") process.exitCode = 1; return; }
+  if (command === "fallback") { if (args[0] !== "report" || !args[1] || !args[2]) usage(); const path = arg("--log", args) ?? resolve(".harness", "fallback.jsonl"); const report = appendFallbackReport(path, args[1], JSON.parse(readFileSync(args[2], "utf8")), null); console.log(JSON.stringify({ path, taskId: report.taskId, outcome: report.result.outcome }, null, 2)); return; }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
     if (args.includes("--live")) { const outDir = arg("--out-dir", args) ?? resolve(".harness", "evaluations", `live-${Date.now()}`); const report = await runLiveEvaluation(manifest, outDir); console.log(JSON.stringify({ ...report, outDir }, null, 2)); return; }

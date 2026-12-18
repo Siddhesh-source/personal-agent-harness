@@ -108,6 +108,8 @@ Privacy maintenance is now explicit: `privacy redact <input.jsonl> <output.jsonl
 
 The completed personal-readiness phase adds `readiness <config.json>`, an illustrative aggregate gate over ownership, explain-back learning, regression evidence, changed-path risk, and optional containment. Every check is visible as pass/fail/unknown; adoption is allowed only when all configured checks pass. It never changes routing or defaults.
 
+Context CLI supports `--instructions` for explicit root `AGENTS.md` injection. Fallback results can be persisted with `fallback report <taskId> <result.json> --log <path>`; both paths remain opt-in and auditable.
+
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.
 
 The escalation ledger adds `escalation record`, `escalation list`, and `escalation gate`. Requests require alternatives, zero-additional-spend, rollback, constraints, and explicit approval; the gate still denies execution while allowance, cost, cancellation, and comparative evidence remain unverified.

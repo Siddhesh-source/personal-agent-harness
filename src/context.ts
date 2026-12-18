@@ -55,7 +55,7 @@ export function loadContextManifest(path: string): ContextManifest {
   validateContextManifest(value); return value;
 }
 
-export interface BuildContextOptions { cachePath?: string; includeKinds?: ContextKind[]; includeSkill?: boolean; }
+export interface BuildContextOptions { cachePath?: string; includeKinds?: ContextKind[]; includeSkill?: boolean; includeInstructions?: boolean; }
 export function buildContextBundle(manifest: ContextManifest, options: BuildContextOptions = {}): ContextBundle {
   const root = resolve(manifest.repositoryRoot); const cachePath = resolve(options.cachePath ?? join(root, ".harness", "context-cache.json")); const cache = readCache(cachePath);
   const kinds = new Set(options.includeKinds ?? ["instruction", "file", "symbol", "test", "diff"]);
@@ -75,6 +75,7 @@ export function buildContextBundle(manifest: ContextManifest, options: BuildCont
     const raw = readFileSync(path, "utf8"); const digest = contentHash(raw); const key = relative(root, path).replaceAll("\\", "/"); const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * (skillOnly ? 1 : 0.2)));
     items.push({ id: `skill:${manifest.skill.version}`, kind: "skill", source: key, reason: `selective skill v${manifest.skill.version}; sources: ${manifest.skill.authoritativeSources.join(", ")}`, contentHash: digest, estimatedTokens: estimateTokens(raw.slice(0, budgetTokens * 4)), budgetTokens, content: raw.slice(0, budgetTokens * 4) });
   }
+  if (options.includeInstructions) { const instructionPath = join(root, "AGENTS.md"); if (existsSync(instructionPath)) { const content = readFileSync(instructionPath, "utf8"); const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * 0.15)); items.unshift({ id: "auto:AGENTS.md", kind: "instruction", source: "AGENTS.md", reason: "explicitly enabled repository instruction injection", contentHash: contentHash(content), estimatedTokens: estimateTokens(content.slice(0, budgetTokens * 4)), budgetTokens, content: content.slice(0, budgetTokens * 4) }); } }
   const estimatedTokens = items.reduce((sum, item) => sum + item.estimatedTokens, 0); if (estimatedTokens > manifest.budgetTokens) throw new Error(`context budget exceeded: ${estimatedTokens} > ${manifest.budgetTokens} tokens`);
   mkdirSync(dirname(cachePath), { recursive: true }); writeFileSync(cachePath, JSON.stringify(cache, null, 2), "utf8");
   const rendered = items.map((item) => `## ${item.kind}: ${item.source}\nReason: ${item.reason}\nContent hash: ${item.contentHash}\n\n${item.content}`).join("\n\n");
