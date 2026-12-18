@@ -159,6 +159,8 @@ Recurring failure analysis now retains task/model/preparation dimensions. Use it
 
 Phase G is complete: `eval/readiness.example.json` shows the expected personal adoption workflow. Populate it with fresh held-out reports; until then, the correct recommendation remains `hold`.
 
+Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.
+
 Personal recommendations are now evidence-shaped but intentionally conservative. Populate repeated held-out observations and a measured post-adoption outcome before treating any candidate as a default.
 
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)

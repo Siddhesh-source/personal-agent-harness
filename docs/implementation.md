@@ -108,6 +108,8 @@ Privacy maintenance is now explicit: `privacy redact <input.jsonl> <output.jsonl
 
 The completed personal-readiness phase adds `readiness <config.json>`, an illustrative aggregate gate over ownership, explain-back learning, regression evidence, changed-path risk, and optional containment. Every check is visible as pass/fail/unknown; adoption is allowed only when all configured checks pass. It never changes routing or defaults.
 
+`codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

@@ -112,6 +112,8 @@ Detailed failure history now groups by task type, selector, and preparation vari
 
 Phase G readiness is implemented as a single inspectable decision: ownership, learning, regression, risk, and containment checks are combined with fail-closed semantics. The example configuration is illustrative and does not claim adoption evidence.
 
+Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.
+
 Recommendation output now includes uncertainty, expected benefit, and post-adoption measurement status. Current outputs remain non-adoptable until the personal sample and ownership gates pass.
 
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.

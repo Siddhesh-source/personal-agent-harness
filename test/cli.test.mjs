@@ -68,3 +68,5 @@ test("CLI local inference status is provider-free", () => {
 test("CLI local benchmark measures an explicit bounded command", async () => {
   const root = await mkdtemp(join(tmpdir(), "local-benchmark-")); const config = join(root, "benchmark.json"); const { writeFile } = await import("node:fs/promises"); await writeFile(config, JSON.stringify({ schemaVersion: "1.0.0", name: "node-version", command: [process.execPath, "--version"], iterations: 2, timeoutMs: 5000, expectedOutput: "v\\d+" })); const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "local", "benchmark", config], { encoding: "utf8" }); const report = JSON.parse(output); assert.equal(report.networkUsed, false); assert.equal(report.summary.usable, true); assert.equal(report.summary.passed, 2);
 });
+
+test("CLI codex status never enables premium execution", () => { const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "codex", "status"], { encoding: "utf8" }); const result = JSON.parse(output); assert.equal(result.networkUsed, false); assert.equal(result.escalationEnabled, false); });
