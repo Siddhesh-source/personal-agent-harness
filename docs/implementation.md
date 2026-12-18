@@ -98,6 +98,8 @@ Privacy maintenance is now explicit: `privacy redact <input.jsonl> <output.jsonl
 
 `history effectiveness` joins existing preparation observations with routing metadata by task. It reports descriptive success rate, elapsed/preparation totals, selector, and uncertainty while labeling the result `descriptive_not_causal`; it does not claim that a context, skill, or route caused an outcome.
 
+`evidence guard <baseline.json> <candidate.json>` is the automation form of the regression gate. It exits nonzero when verified success drops beyond tolerance or invalid-change rate increases, so later personal changes can be blocked in scripts without silently changing defaults.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

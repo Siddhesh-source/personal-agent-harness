@@ -255,7 +255,7 @@ The React dashboard remains intentionally deferred. It is not missing by acciden
 - No controlled comparison of context budgets, task briefs, prompt formats, or model variants exists beyond Phase C's four preparation variants.
 - No formal stopping rule is implemented for adopting a route or skill.
 - A minimum personal-evidence gate now blocks automatic adoption recommendations, but route/skill-specific stopping rules remain.
-- No regression gate prevents a later change from reducing verified personal performance.
+- Regression gate now prevents a later change from reducing verified personal performance when run through `evidence guard`; it remains opt-in for update scripts.
 
 ## 11. Developer understanding and learning leftovers
 

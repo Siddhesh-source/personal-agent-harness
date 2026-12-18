@@ -104,6 +104,8 @@ History privacy is now measurable: redaction counts credential-like fields and p
 
 History now answers which preparation variant and selector co-occurred with verified outcomes for each task, with explicit uncertainty and a non-causal evidence label. It is an inspection aid, not an optimizer.
 
+Regression protection is now executable: `evidence guard` returns a nonzero exit on a verified-success regression or increased invalid changes. No default is changed automatically.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).

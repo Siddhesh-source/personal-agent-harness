@@ -99,7 +99,7 @@ async function main(): Promise<void> {
   if (command === "evidence") {
     const action = args[0];
     if (action === "bootstrap") { console.log(JSON.stringify(bootstrapProportion(Number(args[1]), Number(args[2])), null, 2)); return; }
-    if (action === "regression") { const baselinePath = args[1]; const candidatePath = args[2]; if (!baselinePath || !candidatePath) usage(); console.log(JSON.stringify(regressionGate(JSON.parse(readFileSync(baselinePath, "utf8")), JSON.parse(readFileSync(candidatePath, "utf8"))), null, 2)); return; }
+    if (action === "regression" || action === "guard") { const baselinePath = args[1]; const candidatePath = args[2]; if (!baselinePath || !candidatePath) usage(); const result = regressionGate(JSON.parse(readFileSync(baselinePath, "utf8")), JSON.parse(readFileSync(candidatePath, "utf8"))); console.log(JSON.stringify(result, null, 2)); if (action === "guard" && result.blocked) process.exitCode = 1; return; }
     if (action === "stop") { const paths = args.slice(1); if (!paths.length) usage(); console.log(JSON.stringify(adoptionStoppingRule(paths.map((path) => JSON.parse(readFileSync(path, "utf8")))), null, 2)); return; }
     usage();
   }

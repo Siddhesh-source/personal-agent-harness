@@ -151,6 +151,8 @@ History retention and redaction are now available as non-destructive local opera
 
 The concrete cross-table effectiveness query is now available. Repeat it across held-out windows before considering any context, skill, or route change for adoption.
 
+The regression gate is now automation-enforceable through `evidence guard`; integrate it into any personal update script before adopting a new route, skill, or preparation variant.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
