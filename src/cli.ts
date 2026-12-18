@@ -7,6 +7,7 @@ import { ValidationError } from "./validation.js";
 import { getEligibility } from "./eligibility.js";
 import { OpenCodeAdapter } from "./opencode-adapter.js";
 import { createTaskWorktree, inspectScope } from "./worktree.js";
+import { runVerification } from "./verification.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -41,7 +42,8 @@ async function main(): Promise<void> {
     }
     let record;
     try {
-      record = await executeFake(executionTask, new EventLog(logPath), adapter, controller.signal, prepared.runId, worktree ? () => inspectScope(worktree!.path, worktree!.revision, task.scope) : undefined);
+      const eventLog = new EventLog(logPath);
+      record = await executeFake(executionTask, eventLog, adapter, controller.signal, prepared.runId, worktree ? () => inspectScope(worktree!.path, worktree!.revision, task.scope) : undefined, () => runVerification(executionTask, (type, data) => eventLog.append(type, prepared.runId, data)));
     } finally {
       if (worktree) await worktree.cleanup();
     }

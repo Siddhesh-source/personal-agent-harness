@@ -1,4 +1,4 @@
-# Prompt 2 implementation
+# Implemented slices through prompt 6
 
 This is the first executable slice. It is deliberately local and provider-free by default.
 
@@ -21,11 +21,13 @@ The default `run` command uses the deterministic fake adapter. `run --opencode` 
 
 For `--opencode`, the executor creates a detached Git worktree at the pinned task revision, runs the adapter there, compares tracked and untracked changes against the base revision, and removes only that generated worktree in a `finally` cleanup. Prohibited paths always override allowed paths. Permission decisions use the task policy: secrets are denied, shell/network/dependency/external-directory/Git actions follow their explicit policy, and approval requests are recorded as events. Git worktrees protect the user's checkout from agent edits but are not an OS sandbox; this Windows setup has no additional command sandbox wired into OpenCode yet.
 
+Verification runs independently after the adapter returns. Commands are passed as executable-plus-argument arrays with `shell: false`, repository-contained working directories, bounded stdout/stderr, and per-check timeouts. Failures are classified as environment or code defects. Code-defect failures receive a compact repair request up to `maxRepairs`; repeated failure signatures or unchanged scope evidence stop the loop. Protected checks are task data and are never edited by the adapter.
+
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
 ## Prompt 2 acceptance evidence
 
-- `npm test`: 24 tests passed, including malformed task rejection, stable hashing, fake success/failure/cancellation, torn and corrupt replay, CLI validation, provider-free dry-run, status, terminal cancel rejection, eligibility checks/cache, adapter event/usage normalization, diagnostics redaction, provider failure, cancellation, unsafe-selector rejection, detached worktree cleanup, scope violations, Windows-safe path checks, and permission approval events.
+- `npm test`: 28 tests passed, including malformed task rejection, stable hashing, fake success/failure/cancellation, torn and corrupt replay, CLI validation, provider-free dry-run, status, terminal cancel rejection, eligibility checks/cache, adapter event/usage normalization, diagnostics redaction, provider failure, cancellation, unsafe-selector rejection, detached worktree cleanup, scope violations, Windows-safe path checks, permission approval events, independent check capture, timeout/environment classification, bounded repair, and repair-loop stopping.
 - `npm run build`: TypeScript strict build passed.
 - The test suite uses only local fake adapters and Node temporary directories. It makes no model or paid-provider calls.
 - Runtime usage and cost are explicitly unavailable until a real adapter reports them. The fake adapter cannot certify model quality, OpenCode behavior, quotas, permissions, or cancellation of a provider process.

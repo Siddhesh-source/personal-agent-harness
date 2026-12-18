@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import type { AgentAdapter, RunRecord, TaskSpec } from "./types.js";
 import { EventLog, replayEvents } from "./events.js";
 import { hashValue, validateTaskSpec } from "./validation.js";
+import type { VerificationResult } from "./verification.js";
+import { verificationSignature } from "./verification.js";
 
 const unavailable = <U extends string>(unit: U, reason: string) => ({ provenance: "unavailable" as const, value: null, unit, reason });
 
@@ -24,14 +26,15 @@ export function prepareRun(task: TaskSpec, runId = `run_${randomUUID()}`): RunRe
   };
 }
 
-export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentAdapter, signal: AbortSignal, runId = `run_${randomUUID()}`, verifyScope?: () => Promise<{ passed: boolean; violations?: string[] }> | { passed: boolean; violations?: string[] }): Promise<RunRecord> {
+export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentAdapter, signal: AbortSignal, runId = `run_${randomUUID()}`, verifyScope?: () => Promise<{ passed: boolean; violations?: string[] }> | { passed: boolean; violations?: string[] }, verify?: () => Promise<VerificationResult>): Promise<RunRecord> {
   const record = prepareRun(task, runId);
   log.append("run.prepared", runId, { taskId: task.taskId, taskSpecHash: record.taskSpecHash });
   record.state = "running"; record.startedAt = new Date().toISOString(); record.attempts = 1; record.agent = { name: adapter.name, version: adapter.version, adapterVersion: adapter.adapterVersion };
   log.append("run.started", runId, { agent: record.agent });
   const started = Date.now();
   try {
-    const result = await adapter.start({ task, signal, emit: (type, data) => log.append(type, runId, data) });
+    let currentTask = task;
+    let result = await adapter.start({ task: currentTask, signal, emit: (type, data) => log.append(type, runId, data) });
     if (result.usage) {
       if (result.usage.requests !== undefined) record.usage.providerRequests = { provenance: "reported", value: result.usage.requests, unit: "requests", source: adapter.name };
       if (result.usage.inputTokens !== undefined) record.usage.inputTokens = { provenance: "reported", value: result.usage.inputTokens, unit: "tokens", source: adapter.name };
@@ -44,19 +47,38 @@ export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentA
     if (signal.aborted || result.error === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);
     if (!result.success) return finish(record, log, "failed", result.error ?? "adapter failed", Date.now() - started);
     record.state = "verifying"; log.append("run.state", runId, { state: "verifying" });
-    if (verifyScope) {
-      const scope = await verifyScope(); record.scopePassed = scope.passed; log.append("scope.checked", runId, scope);
-      if (!scope.passed) return finish(record, log, "failed", `scope violation: ${(scope.violations ?? []).join("; ")}`, Date.now() - started);
-    } else record.scopePassed = true;
-    return finish(record, log, "completed", null, Date.now() - started);
+    const seenFailures = new Set<string>(); let previousDiff: string | undefined;
+    for (;;) {
+      const verification = verify ? await verify() : { passed: true, checks: [], failureClass: null, summary: "verification not configured" };
+      record.checks = verification.checks.map((check) => ({ id: check.id, exitCode: check.exitCode, durationMs: check.durationMs, passed: check.passed }));
+      if (!verification.passed) {
+        const signature = verificationSignature(verification); const currentDiff = verifyScope ? JSON.stringify(await verifyScope()) : undefined;
+        if (seenFailures.has(signature)) return finish(record, log, "failed", "repeated verification failure", Date.now() - started, verification.failureClass ?? "code_defect");
+        seenFailures.add(signature);
+        if (previousDiff !== undefined && currentDiff === previousDiff) return finish(record, log, "failed", "verification failure with unchanged diff", Date.now() - started, verification.failureClass ?? "code_defect");
+        previousDiff = currentDiff;
+        if (verification.failureClass === "environment" || record.repairAttempts >= task.limits.maxRepairs) return finish(record, log, "failed", verification.summary, Date.now() - started, verification.failureClass ?? "code_defect");
+        record.state = "repairing"; record.repairAttempts += 1; record.attempts += 1; log.append("repair.started", runId, { attempt: record.repairAttempts, failure: verification.summary });
+        currentTask = { ...task, request: `${task.request}\n\nIndependent verification failed. Repair only the implementation and preserve protected checks.\n${verification.summary}` };
+        result = await adapter.start({ task: currentTask, signal, emit: (type, data) => log.append(type, runId, data) });
+        if (signal.aborted || result.error === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);
+        if (!result.success) return finish(record, log, "failed", result.error ?? "repair adapter failed", Date.now() - started, "provider_or_tool");
+        record.state = "verifying"; log.append("run.state", runId, { state: "verifying" }); continue;
+      }
+      if (verifyScope) {
+        const scope = await verifyScope(); record.scopePassed = scope.passed; log.append("scope.checked", runId, scope);
+        if (!scope.passed) return finish(record, log, "failed", `scope violation: ${(scope.violations ?? []).join("; ")}`, Date.now() - started, "policy");
+      } else record.scopePassed = true;
+      return finish(record, log, "completed", null, Date.now() - started);
+    }
   } catch (error) {
     if (signal.aborted || (error as Error).message === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);
     return finish(record, log, "failed", (error as Error).message, Date.now() - started);
   }
 }
 
-function finish(record: RunRecord, log: EventLog, outcome: "completed" | "failed" | "cancelled", error: string | null, elapsed: number): RunRecord {
-  record.state = outcome; record.outcome = outcome; record.endedAt = new Date().toISOString(); record.error = error; record.failureClass = outcome === "failed" ? "provider_or_tool" : null; record.usage.elapsed = { provenance: "reported", value: elapsed, unit: "ms", source: "harness" };
+function finish(record: RunRecord, log: EventLog, outcome: "completed" | "failed" | "cancelled", error: string | null, elapsed: number, failureClass?: RunRecord["failureClass"]): RunRecord {
+  record.state = outcome; record.outcome = outcome; record.endedAt = new Date().toISOString(); record.error = error; record.failureClass = outcome === "failed" ? (failureClass ?? "provider_or_tool") : null; record.usage.elapsed = { provenance: "reported", value: elapsed, unit: "ms", source: "harness" };
   log.append("run.terminal", record.runId, { outcome, error, elapsedMs: elapsed });
   return record;
 }
