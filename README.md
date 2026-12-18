@@ -15,4 +15,6 @@ Prompt 1 is complete as an environment audit and contract draft. Prompt 2 provid
 
 The personal next phase is tracked in [docs/next-steps.md](docs/next-steps.md). Every provider-facing change requires a live free-route check and every retained optimization must work on this developer's real task history.
 
+The additive scope ledger is [docs/scope-leftovers.md](docs/scope-leftovers.md); it lists unfinished, blocked, unmeasured, and intentionally deferred requirements from the original project scope without removing any existing goal.
+
 Phase 1 has a five-task personal baseline: Direct OpenCode verified 4/5 tasks in 166,220 ms; the Harness verified 5/5 in 168,005 ms. This is local evidence for this setup only.
