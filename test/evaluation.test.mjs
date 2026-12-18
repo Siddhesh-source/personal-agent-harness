@@ -18,7 +18,7 @@ test("manifest requires the three representative task types and protected checks
 
 test("paired evaluation alternates order and fingerprints identical inputs", async () => {
   const value = manifest(await mkdtemp(join(tmpdir(), "eval-paired-"))); const report = await runPairedEvaluation(value, async (_task, lane) => ({ firstPassSuccess: lane === "direct", finalVerifiedSuccess: true, elapsedMs: lane === "direct" ? 10 : 20, repairAttempts: lane === "harness" ? 1 : 0, providerRequests: { provenance: "reported", value: 1 }, invalidChanges: [], failureClass: null }));
-  assert.equal(report.sampleSize, 3); assert.deepEqual(report.order.map((entry) => entry.first), ["direct", "harness", "direct"]); assert.equal(report.pairedInputsEqual, true); assert.equal(report.summary.comparison, "measured"); assert.equal(report.summary.winner, "undetermined");
+  assert.equal(report.sampleSize, 3); assert.deepEqual(report.order.map((entry) => entry.first), ["direct", "harness", "direct"]); assert.equal(report.pairedInputsEqual, true); assert.equal(report.summary.comparison, "measured"); assert.equal(report.summary.winner, "undetermined"); assert.equal(report.summary.evidence.sufficientForPersonalAdoption, false); assert.match(report.summary.evidence.reason, /difference|five/);
 });
 
 test("synthetic evaluation writes JSONL and a report without claiming a winner", async () => {
