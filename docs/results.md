@@ -122,6 +122,8 @@ Fallback plans now surface cached eligibility separately from quota cooldowns; s
 
 Fallback approval is now a separate checkpoint artifact containing approver, inheritance, bounds, and rollback; no model execution is implied.
 
+The combined fallback dry-run reports policy, plan, eligibility cache, cooldowns, and execution-disabled status in one inspectable result.
+
 Eligibility diagnostics now expose cached-vs-fresh catalog drift, keeping provider inconsistencies visible and local to this account/machine.
 
 Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.

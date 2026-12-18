@@ -169,6 +169,8 @@ Cached eligibility is now visible in fallback plans; refresh it before any contr
 
 Fallback approval checkpoints are now explicit and auditable; a future executor integration must consume the artifact and preserve its bounds.
 
+Fallback dry-run now provides the complete local preflight. Live execution remains a separate, explicitly approved action after quota reset.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.

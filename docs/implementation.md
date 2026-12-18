@@ -120,6 +120,8 @@ The planner also reads the optional local eligibility cache (`--eligibility`) an
 
 Approved checkpoints can be converted to the executor's `FallbackPolicy` shape programmatically; conversion does not execute a sequence or bypass quota/eligibility gates.
 
+`fallback dry-run <manifest.json> <approval.json>` combines validation, approval policy, cached eligibility, and quota cooldowns into one provider-free pre-execution report.
+
 `eligibility <selector> --diagnose` compares cached evidence with a forced fresh catalog result and reports drift in status, pricing, capabilities, enablement, or reasons. It does not silently promote fresh evidence into a quality or quota claim.
 
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.
