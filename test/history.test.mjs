@@ -18,3 +18,9 @@ test("history queries task outcomes and event totals", async () => {
   await writeFile(events, `${JSON.stringify({ schemaVersion: "1.0.0", runId: "r1", sequence: 1, type: "run.started" })}\n${JSON.stringify({ schemaVersion: "1.0.0", runId: "r1", sequence: 2, type: "run.terminal" })}\n`);
   const store = new HistoryStore(db); store.importAttempts(attempts); assert.equal(store.importEvents(events).inserted, 2); assert.equal(store.byTask()[0].taskId, "t1"); assert.equal(store.summary().repeatedFailures, 1); store.close();
 });
+
+test("history imports live ablation attempt shape", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-live-")); const attempts = join(dir, "attempts.jsonl"); const db = join(dir, "history.db");
+  await writeFile(attempts, `${JSON.stringify({ taskId: "t1", variant: "context_only", success: true, elapsedMs: 25, providerRequests: 1, providerRequestsProvenance: "reported" })}\n`);
+  const store = new HistoryStore(db); assert.deepEqual(store.importAttempts(attempts), { inserted: 1, duplicates: 0 }); const summary = store.summary(); assert.equal(summary.successful, 1); assert.equal(summary.providerRequests, 1); assert.equal(store.byTask()[0].lane, "context_only"); store.close();
+});

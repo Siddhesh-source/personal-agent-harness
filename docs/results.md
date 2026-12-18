@@ -58,6 +58,19 @@ The live probe `node scripts/phase-b-live.mjs` refreshed eligibility for `openco
 
 The outer runner counts each adapter start as one provider request, blocks a repair before a second start when the personal request limit is one, and records a compact failure bundle. The provider's own inner request/quota control remains unavailable and is not represented as enforced.
 
+## Phase C personal preparation ablation
+
+On 2026-12-18, the live evaluator ran 20 fresh calls across the same five paired personal tasks and four preparation variants. The route was `opencode/deepseek-v4.1-flash-free`; eligibility was refreshed before execution. All variants used the independent harness verification and scope checks. Preparation time is reported separately.
+
+| Variant | Verified tasks | Total elapsed | Preparation | Invalid changes |
+|---|---:|---:|---:|---:|
+| baseline | 4/5 | 318,020 ms | 1 ms | 0 |
+| context-only | 5/5 | 245,781 ms | 19 ms | 0 |
+| skill-only | 5/5 | 218,129 ms | 11 ms | 0 |
+| context-plus-skill | 5/5 | 146,380 ms | 18 ms | 0 |
+
+The baseline failure was classified as a provider/tool failure; the other variants completed all five tasks. This is a local ablation result, not evidence that any preparation variant is generally better. The harness does not auto-adopt a variant. Raw attempts and diagnostics are in `.harness/evaluations/personal-phase-c-v1/`; the SQLite index is imported separately and remains local.
+
 ## Phase 1 personal baseline
 
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.

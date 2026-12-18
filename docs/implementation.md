@@ -17,6 +17,7 @@ node dist/cli.js history import-attempts .harness\evaluations\live\attempts.json
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
 node scripts/phase-b-live.mjs
+node scripts/phase-c-live.mjs
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -41,6 +42,8 @@ Prompt 9 adds versioned model profiles and transparent routing. Only an eligible
 Prompt 10 adds justified local SQLite persistence using Node 22.20.0's `node:sqlite` interface. JSONL attempts and event logs remain the audit source; SQLite is an idempotent query index with raw JSON and provenance retained. The CLI exposes `history import-attempts`, `history import-events`, `history summary`, and `history tasks`. The final measurements, boundaries, deferred dashboard decision, and backlog are in `docs/results.md`.
 
 Phase B adds outer wall-clock cancellation, provider-request counting, blocked terminal outcomes for exhausted request limits, compact failure bundles, and Windows-safe live process probes. The provider's inner quota remains unavailable, so the outer runner is the enforceable boundary.
+
+Phase C adds an optional personal preparation path. `src/preparation.ts` composes bounded context, one selective skill, routing metadata, and a context fingerprint into the existing task specification. `scripts/phase-c-live.mjs` runs a fresh four-variant ablation over the personal held-out manifest and writes paired JSONL attempts, diagnostics, and a report. The live result is recorded in `docs/results.md`; it is evidence for this repository only and does not silently alter the personal default.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 

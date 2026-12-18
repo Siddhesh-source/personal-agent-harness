@@ -25,7 +25,7 @@ async function runDirectOpenCode(task: TaskSpec, worktree: Awaited<ReturnType<ty
   return { firstPassSuccess: success, finalVerifiedSuccess: success, elapsedMs: Date.now() - started, repairAttempts: 0, providerRequests: usage, invalidChanges: violations, failureClass: success ? null : verification.failureClass ?? "policy" };
 }
 
-function taskSpec(manifest: EvaluationManifest, task: EvaluationTask, repository: { absolutePath: string; revision: string }, maxRepairs: number): TaskSpec {
+export function taskSpec(manifest: EvaluationManifest, task: EvaluationTask, repository: { absolutePath: string; revision: string }, maxRepairs: number): TaskSpec {
   return { schemaVersion: "1.0.0", taskId: `eval-${task.id}`, repository, request: task.request, scope: { allowedPaths: task.allowedPaths, prohibitedPaths: task.prohibitedPaths }, model: { selector: manifest.model.selector, requireOpenSourceLicense: false, allowPremiumEscalation: false }, limits: { wallClockMs: 120_000, maxRepairs, maxProviderRequests: 2, requireHardRequestLimit: false }, checks: task.acceptance, policy: { zeroAdditionalSpend: true, network: "deny", shell: "ask", externalDirectory: "deny", dependencyInstall: "deny", gitPush: "deny", secretFiles: "deny" } };
 }
 

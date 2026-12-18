@@ -56,6 +56,7 @@ export interface BuildContextOptions { cachePath?: string; includeKinds?: Contex
 export function buildContextBundle(manifest: ContextManifest, options: BuildContextOptions = {}): ContextBundle {
   const root = resolve(manifest.repositoryRoot); const cachePath = resolve(options.cachePath ?? join(root, ".harness", "context-cache.json")); const cache = readCache(cachePath);
   const kinds = new Set(options.includeKinds ?? ["instruction", "file", "symbol", "test", "diff"]);
+  const skillOnly = options.includeSkill === true && kinds.size === 1 && kinds.has("skill");
   const items: ContextItem[] = [];
   for (const spec of manifest.items) {
     if (!kinds.has(spec.kind) || (spec.kind === "skill" && !options.includeSkill)) continue;
@@ -63,12 +64,12 @@ export function buildContextBundle(manifest: ContextManifest, options: BuildCont
     const raw = readFileSync(path, "utf8"); const digest = contentHash(raw); const key = relative(root, path).replaceAll("\\", "/"); const cached = cache.entries[key];
     const entry = cached?.contentHash === digest ? cached : { source: key, contentHash: digest, content: raw, estimatedTokens: estimateTokens(raw), updatedAt: new Date().toISOString() };
     cache.entries[key] = entry;
-    const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * spec.budgetShare)); const content = entry.content.slice(0, budgetTokens * 4);
+    const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * spec.budgetShare * (options.includeSkill && !skillOnly ? 0.8 : 1))); const content = entry.content.slice(0, budgetTokens * 4);
     items.push({ id: spec.id, kind: spec.kind, source: key, reason: spec.reason, contentHash: entry.contentHash, estimatedTokens: estimateTokens(content), budgetTokens, content });
   }
   if (options.includeSkill && manifest.skill) {
     const path = safeSource(root, manifest.skill.source); if (!existsSync(path)) throw new Error(`skill source not found: ${manifest.skill.source}`);
-    const raw = readFileSync(path, "utf8"); const digest = contentHash(raw); const key = relative(root, path).replaceAll("\\", "/"); const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * 0.2));
+    const raw = readFileSync(path, "utf8"); const digest = contentHash(raw); const key = relative(root, path).replaceAll("\\", "/"); const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * (skillOnly ? 1 : 0.2)));
     items.push({ id: `skill:${manifest.skill.version}`, kind: "skill", source: key, reason: `selective skill v${manifest.skill.version}; sources: ${manifest.skill.authoritativeSources.join(", ")}`, contentHash: digest, estimatedTokens: estimateTokens(raw.slice(0, budgetTokens * 4)), budgetTokens, content: raw.slice(0, budgetTokens * 4) });
   }
   const estimatedTokens = items.reduce((sum, item) => sum + item.estimatedTokens, 0); if (estimatedTokens > manifest.budgetTokens) throw new Error(`context budget exceeded: ${estimatedTokens} > ${manifest.budgetTokens} tokens`);

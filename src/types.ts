@@ -34,6 +34,7 @@ export interface TaskSpec {
     secretFiles: "deny";
   };
   context?: ContextBundle;
+  preparation?: { variant: "baseline" | "context_only" | "skill_only" | "context_plus_skill"; contextFingerprint: string | null; routingSelector: string; routingUncertainty: string[] };
 }
 
 export interface ContextItem {

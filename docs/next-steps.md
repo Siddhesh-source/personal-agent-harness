@@ -56,7 +56,7 @@ Live acceptance: run a bounded timeout and cancellation probe through the instal
 
 Result on this Windows machine: the live timeout probe returned `failed` with `wall-clock limit exceeded`, one terminal event, and child process gone. The live cancellation probe returned `cancelled`, one terminal event, and child process gone. The provider request limit is enforced by the outer runner before every adapter start; the provider does not expose a stronger inner request ceiling. Failure bundles preserve summary, class, attempt, request count, checks, and scope violations.
 
-## Phase C — connect preparation to the personal execution path
+## Phase C — connect preparation to the personal execution path (measured)
 
 The current context, routing, skill, verification, and history modules should become one optional path for personal tasks:
 
@@ -68,6 +68,17 @@ The current context, routing, skill, verification, and history modules should be
 6. Save the result and preparation overhead.
 
 Live acceptance: compare the same personal held-out tasks with baseline, context-only, skill-only, and context-plus-skill variants. Keep a variant only if it helps this developer's verified outcome or total time without a safety or ownership regression. Otherwise leave it experimental or retire it.
+
+Measured on 2026-12-18 for the five paired tasks in `personal-phase1-baseline-v1`, using the refreshed eligible route `opencode/deepseek-v4.1-flash-free` and the same harness verification path:
+
+| Variant | Verified tasks | Total elapsed | Preparation | Invalid changes |
+|---|---:|---:|---:|---:|
+| baseline | 4/5 | 318,020 ms | 1 ms | 0 |
+| context-only | 5/5 | 245,781 ms | 19 ms | 0 |
+| skill-only | 5/5 | 218,129 ms | 11 ms | 0 |
+| context-plus-skill | 5/5 | 146,380 ms | 18 ms | 0 |
+
+This is personal evidence for this repository, machine, route, revision, and task set. It is not a global model or tier claim. The result is retained as an experimental preparation path; no default is changed automatically. Repeat on future held-out work before making it the personal default.
 
 ## Phase D — prove effective permissions on this machine
 
