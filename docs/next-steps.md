@@ -163,6 +163,8 @@ Codex interface discovery is now separated from Codex execution. Keep premium es
 
 Codex escalation requests are now auditable and fail closed even after approval. The next requirement is evidence collection, not enabling execution.
 
+OpenCode interface conformance is now repeatable without a model call. Provider-version drift should rerun this probe before changing accepted event or capability assumptions.
+
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
 Fallback policy and cross-process quota reservation controls are now implemented for explicit callers. A persisted task-level fallback report remains the next fallback-specific evidence task.

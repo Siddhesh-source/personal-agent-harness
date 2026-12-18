@@ -112,6 +112,8 @@ The completed personal-readiness phase adds `readiness <config.json>`, an illust
 
 The escalation ledger adds `escalation record`, `escalation list`, and `escalation gate`. Requests require alternatives, zero-additional-spend, rollback, constraints, and explicit approval; the gate still denies execution while allowance, cost, cancellation, and comparative evidence remain unverified.
 
+`conformance opencode` probes only local version/help output and emits a versioned adapter-conformance report. Start, model selection, and JSON formatting are observed from help; cancellation, resume, usage provenance, and approval loops remain explicitly unavailable until controlled execution evidence exists.
+
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
 Fallback hardening now supports an explicit approval/inheritance policy and a selector-scoped quota reservation lock. Invalid or unapproved fallback policy blocks the opt-in sequence; the default run path still never switches models automatically.

@@ -116,6 +116,8 @@ Codex status probing records only local interface/login evidence and help capabi
 
 The escalation ledger records explicit alternatives, approval, rollback, constraints, and denial reason. Even an approved request cannot execute until the missing allowance/cost/cancellation/comparative evidence gates are verified.
 
+The OpenCode conformance probe records local interface capabilities without model execution; unavailable cancellation/resume/usage/approval behavior remains unclaimed.
+
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
 Explicit fallback callers can now require approval, declare context/skill inheritance, bound repairs/temperature, and reserve a selector slot across processes. No automatic fallback was enabled.

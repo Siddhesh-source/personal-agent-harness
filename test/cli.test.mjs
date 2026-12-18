@@ -70,3 +70,4 @@ test("CLI local benchmark measures an explicit bounded command", async () => {
 });
 
 test("CLI codex status never enables premium execution", () => { const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "codex", "status"], { encoding: "utf8" }); const result = JSON.parse(output); assert.equal(result.networkUsed, false); assert.equal(result.escalationEnabled, false); });
+test("CLI OpenCode conformance probe does not execute a model", () => { const output = execFileSync(process.execPath, [join(process.cwd(), "dist", "cli.js"), "conformance", "opencode"], { encoding: "utf8" }); const result = JSON.parse(output); assert.equal(result.networkUsed, false); assert.equal(result.modelExecution, false); assert.ok(result.capabilities); });
