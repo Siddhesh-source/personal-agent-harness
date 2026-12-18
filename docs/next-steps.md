@@ -90,7 +90,7 @@ Probe the installed OpenCode behavior for shell, network, external-directory, de
 
 Do not call a Git worktree a sandbox. Add OS isolation only if it works on this Windows machine and has a bounded live test.
 
-Measured attempt on 2026-12-18: `scripts/phase-d-live.mjs` created isolated disposable probes for shell, loopback network, external-directory write, dependency installation, Git push, and synthetic secret read. The selected route was catalog-eligible, but every provider request returned `provider.free-limit` / HTTP 429 before the model could execute a probe. Therefore all six controls remain **unavailable**, not enforced. The probe harness preserves the diagnostic evidence and deliberately does not infer a permission boundary from a quota refusal. Re-run after the route's free window resets; do not substitute a paid provider.
+The first attempt was blocked by `provider.free-limit` / HTTP 429 and was recorded as unavailable. After the free window reset, the clean rerun completed all six disposable probes. Shell, loopback network, external-directory write, and local dependency installation were **observed** as possible. Git push and synthetic secret read remained **unavailable** because the model completed without producing evidence of those actions or an explicit denial. No control is marked enforced unless the provider emits a denial event. These results are for this machine and installed OpenCode path only; rerun after meaningful provider or permission changes.
 
 ## Phase E — grow personal history only when a question needs it
 
