@@ -139,6 +139,8 @@ History expansion batch implemented: preparation observations and routing decisi
 
 Recurring failure query implemented: imported attempts can now be grouped by task, lane, and failure class with repair counts. This supports the personal question “which failures repeat?” without claiming causes beyond the recorded evidence.
 
+Repeated-evaluation guard implemented: reports now include elapsed variance and explicitly state whether the sample is sufficient for personal adoption. Small or tied samples remain non-adoptable.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

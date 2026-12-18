@@ -248,11 +248,13 @@ The React dashboard remains intentionally deferred. It is not missing by acciden
 - No multi-day or cross-window quota-normalized comparison exists.
 - No randomized task ordering beyond the existing paired evaluator is used for all future phases.
 - No confidence intervals, bootstrap estimates, or variance summaries are generated.
+- Elapsed-time standard deviation and a minimum-task adoption gate are now generated; confidence intervals and bootstrap estimates remain.
 - No quality rubric for code maintainability, security, or developer understanding is scored consistently.
 - No measurement of total free-tier consumption across failed and blocked calls beyond reported requests.
 - Provider raw cost has no documented currency and remains unavailable.
 - No controlled comparison of context budgets, task briefs, prompt formats, or model variants exists beyond Phase C's four preparation variants.
 - No formal stopping rule is implemented for adopting a route or skill.
+- A minimum personal-evidence gate now blocks automatic adoption recommendations, but route/skill-specific stopping rules remain.
 - No regression gate prevents a later change from reducing verified personal performance.
 
 ## 11. Developer understanding and learning leftovers

@@ -76,6 +76,8 @@ History expansion now indexes Phase C preparation observations and routing decis
 
 The `history failures` query groups recorded failure classes by task and lane, including occurrences, unsuccessful attempts, repair attempts, and latest evidence time. It is intentionally derived from imported attempts rather than a second failure log.
 
+Evaluation reports now include per-lane elapsed-time standard deviation and a personal adoption evidence gate. The gate remains false for synthetic runs, fewer than five personal tasks, tied verified outcomes, or any invalid changes; it is an evidence guard, not an automatic model decision.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
