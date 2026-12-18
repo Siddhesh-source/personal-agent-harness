@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, openSync, closeSync, unlinkSync } from "node:fs";
 import { dirname } from "node:path";
 
 export interface QuotaEntry { selector: string; observedAt: string; blockedUntil: string | null; retryAfterMs: number | null; reason: string; source: string; }
@@ -10,3 +10,4 @@ export function parseRetryAfterMs(value: unknown): number | null { if (value && 
 export function isQuotaLimit(value: unknown): boolean { const text = typeof value === "string" ? value : JSON.stringify(value); return /(provider\.free-limit|free usage limit|FreeUsageLimitError|HTTP.?429|status.?429)/i.test(text); }
 export function recordQuotaLimit(path: string, selector: string, error: unknown, now = new Date(), source = "provider"): QuotaEntry | null { if (!isQuotaLimit(error)) return null; const retryAfterMs = parseRetryAfterMs(error); const entry: QuotaEntry = { selector, observedAt: now.toISOString(), blockedUntil: retryAfterMs === null ? null : new Date(now.getTime() + retryAfterMs).toISOString(), retryAfterMs, reason: typeof error === "string" ? error : JSON.stringify(error), source }; const ledger = loadQuotaLedger(path); ledger.entries[selector] = entry; save(path, ledger); return entry; }
 export function quotaStatus(path: string, selector: string, now = new Date()): { entry: QuotaEntry | null; coolingDown: boolean; remainingMs: number } { const entry = loadQuotaLedger(path).entries[selector] ?? null; const remainingMs = entry?.blockedUntil ? Math.max(0, new Date(entry.blockedUntil).getTime() - now.getTime()) : 0; return { entry, coolingDown: remainingMs > 0, remainingMs }; }
+export function withQuotaReservation<T>(path: string, selector: string, work: () => T): T { const lock = `${path}.${selector.replace(/[^A-Za-z0-9_.-]/g, "_")}.lock`; let fd: number; try { fd = openSync(lock, "wx"); } catch { throw new Error("quota reservation already held by another process"); } try { return work(); } finally { closeSync(fd); try { unlinkSync(lock); } catch { /* stale cleanup is explicit */ } } }

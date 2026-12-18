@@ -165,6 +165,10 @@ Codex escalation requests are now auditable and fail closed even after approval.
 
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
+Fallback policy and cross-process quota reservation controls are now implemented for explicit callers. A persisted task-level fallback report remains the next fallback-specific evidence task.
+
+Task-level fallback reports are now available; use them to measure fallback behavior before considering any default integration.
+
 Personal recommendations are now evidence-shaped but intentionally conservative. Populate repeated held-out observations and a measured post-adoption outcome before treating any candidate as a default.
 
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)

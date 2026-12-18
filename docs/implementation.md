@@ -114,6 +114,10 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
+Fallback hardening now supports an explicit approval/inheritance policy and a selector-scoped quota reservation lock. Invalid or unapproved fallback policy blocks the opt-in sequence; the default run path still never switches models automatically.
+
+Opt-in fallback callers can persist a task-level JSONL report containing policy, ordered attempts, skipped cooldowns, failures, selected model, and terminal outcome.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

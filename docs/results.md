@@ -118,6 +118,10 @@ The escalation ledger records explicit alternatives, approval, rollback, constra
 
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
+Explicit fallback callers can now require approval, declare context/skill inheritance, bound repairs/temperature, and reserve a selector slot across processes. No automatic fallback was enabled.
+
+Fallback sequences can now persist an ordered task-level report; this is audit evidence only and does not imply a fallback quality ranking.
+
 Recommendation output now includes uncertainty, expected benefit, and post-adoption measurement status. Current outputs remain non-adoptable until the personal sample and ownership gates pass.
 
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
