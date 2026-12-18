@@ -96,6 +96,8 @@ The provider-free containment capability probe checks `WindowsSandbox.exe` and D
 
 The evidence batch adds provider-free measurement guards: deterministic bootstrap intervals, a correctness/maintainability/security/understanding rubric, a candidate-vs-baseline regression gate, and a two-window stopping rule. These are personal decision aids, not model-quality claims.
 
+Developer-understanding is now task-linked: consequential task policies generate an explain-back prompt, and a critical task can be gated until its record is reviewed as understood. Routine tasks remain ungated.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).

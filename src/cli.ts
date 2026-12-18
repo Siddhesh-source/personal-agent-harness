@@ -15,7 +15,7 @@ import { routeTask } from "./routing.js";
 import { HistoryStore } from "./history.js";
 import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
 import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./quota.js";
-import { appendLearningRecord, readLearningRecords } from "./learning.js";
+import { appendLearningRecord, approvalGate, buildLearningPrompt, readLearningRecords } from "./learning.js";
 import { authorizeContainment, containmentStatus, probeContainmentBackends, proveContainment } from "./containment.js";
 import { adoptionStoppingRule, bootstrapProportion, regressionGate } from "./evidence.js";
 import { localInferenceStatus } from "./local-inference.js";
@@ -84,6 +84,8 @@ async function main(): Promise<void> {
     const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "learning.jsonl");
     if (action === "record") { const recordPath = args[1]; if (!recordPath) usage(); const record = appendLearningRecord(path, JSON.parse(readFileSync(recordPath, "utf8"))); console.log(JSON.stringify({ path, recordId: record.recordId, assessment: record.assessment, critical: record.critical }, null, 2)); return; }
     if (action === "list") { console.log(JSON.stringify({ path, records: readLearningRecords(path) }, null, 2)); return; }
+    if (action === "prompt") { const taskPath = args[1]; if (!taskPath) usage(); const task = loadTask(taskPath); console.log(JSON.stringify(buildLearningPrompt(task), null, 2)); return; }
+    if (action === "gate") { const taskId = args[1]; if (!taskId) usage(); const result = approvalGate(taskId, path); console.log(JSON.stringify({ path, ...result }, null, 2)); if (!result.allowed) process.exitCode = 1; return; }
     usage();
   }
   if (command === "containment") {

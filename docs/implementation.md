@@ -90,6 +90,8 @@ Evaluation reports now include per-lane elapsed-time standard deviation and a pe
 
 The learning ledger adds explain-back records for consequential concepts. Critical records cannot be marked understood without a reviewer; unresolved critical understanding remains non-approvable. Routine work does not require a learning record.
 
+`learning prompt <task.json>` now derives a risk-aware explain-back prompt from the task policy, containment, and request. `learning gate <taskId>` blocks adoption when critical records are absent or not reviewed as understood; this is opt-in evidence for consequential work and does not interrupt routine tasks.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

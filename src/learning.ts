@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import type { TaskSpec } from "./types.js";
 
 export type LearningAssessment = "unassessed" | "understood" | "needs_review" | "blocked";
 export interface LearningRecord { schemaVersion: "1.0.0"; recordId: string; taskId: string; concept: string; prompt: string; response: string; critical: boolean; assessment: LearningAssessment; reviewer: string | null; createdAt: string; evidence: string[]; }
@@ -8,3 +9,6 @@ export function validateLearningRecord(value: unknown): LearningRecord { if (!va
 export function canApproveCritical(record: LearningRecord): boolean { return !record.critical || record.assessment === "understood"; }
 export function appendLearningRecord(path: string, value: unknown): LearningRecord { const record = validateLearningRecord(value); mkdirSync(dirname(path), { recursive: true }); appendFileSync(path, `${JSON.stringify(record)}\n`, "utf8"); return record; }
 export function readLearningRecords(path: string): LearningRecord[] { if (!existsSync(path)) return []; return readFileSync(path, "utf8").split(/\r?\n/).filter(Boolean).map((line) => validateLearningRecord(JSON.parse(line))); }
+export function learningRequired(task: TaskSpec): boolean { return task.containment?.trust === "untrusted" || task.policy.network !== "deny" || task.policy.shell !== "deny" || task.policy.dependencyInstall !== "deny" || task.policy.gitPush !== "deny" || task.request.toLowerCase().includes("security") || task.request.toLowerCase().includes("credential"); }
+export function buildLearningPrompt(task: TaskSpec): { required: boolean; critical: boolean; concept: string; prompt: string } { const required = learningRequired(task); const critical = required; const concept = required ? "task safety, scope, and rollback" : "task intent and verification"; const prompt = `Before adopting task ${task.taskId}, explain: (1) what changed or will change, (2) why the protected checks establish correctness, (3) what security or permission boundary matters, and (4) the exact rollback path. State any uncertainty explicitly.`; return { required, critical, concept, prompt }; }
+export function approvalGate(taskId: string, path: string): { allowed: boolean; reason: string; records: LearningRecord[] } { const records = readLearningRecords(path).filter((record) => record.taskId === taskId && record.critical); if (!records.length) return { allowed: false, reason: "no critical explain-back record exists", records }; if (records.some((record) => !canApproveCritical(record))) return { allowed: false, reason: "critical explain-back remains unresolved or unreviewed", records }; return { allowed: true, reason: "all critical explain-back records are reviewed as understood", records }; }

@@ -143,6 +143,8 @@ Repeated-evaluation guard implemented: reports now include elapsed variance and 
 
 Developer-understanding slice implemented: consequential concepts can be recorded with an explain-back response, evidence, assessment, reviewer, and criticality. Critical items remain blocked until reviewed as understood.
 
+Explain-back generation and task-level approval gating are now connected. The next personal measurement is interruption cost versus learning benefit on real consequential tasks.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
