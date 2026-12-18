@@ -24,3 +24,9 @@ test("history imports live ablation attempt shape", async () => {
   await writeFile(attempts, `${JSON.stringify({ taskId: "t1", variant: "context_only", success: true, elapsedMs: 25, providerRequests: 1, providerRequestsProvenance: "reported" })}\n`);
   const store = new HistoryStore(db); assert.deepEqual(store.importAttempts(attempts), { inserted: 1, duplicates: 0 }); const summary = store.summary(); assert.equal(summary.successful, 1); assert.equal(summary.providerRequests, 1); assert.equal(store.byTask()[0].lane, "context_only"); store.close();
 });
+
+test("history indexes permission probe evidence for the personal security question", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-permissions-")); const report = join(dir, "report.json"); const db = join(dir, "history.db");
+  await writeFile(report, JSON.stringify({ selector: "opencode/test-free", results: [{ control: "shell", classification: "observed", evidence: { outcome: "completed", providerLimit: false } }, { control: "secret-read", classification: "unavailable", evidence: { outcome: "completed", providerLimit: false } }] }));
+  const store = new HistoryStore(db); assert.deepEqual(store.importPermissions(report), { inserted: 2, duplicates: 0 }); assert.deepEqual(store.importPermissions(report), { inserted: 0, duplicates: 2 }); const rows = store.permissions(); assert.equal(rows.length, 2); assert.equal(rows.find((row) => row.control === "shell").classification, "observed"); store.close();
+});

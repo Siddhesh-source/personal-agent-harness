@@ -15,8 +15,10 @@ node dist/cli.js context eval\context.example.json --skill --cache .harness\cont
 node dist/cli.js route eval\routing.example.json
 node dist/cli.js route eval\routing.personal.json
 node dist/cli.js history import-attempts .harness\evaluations\live\attempts.jsonl --db .harness\history.db
+node dist/cli.js history import-permissions .harness\evaluations\personal-phase-d-v1\report.json --db .harness\history.db
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
+node dist/cli.js history permissions --db .harness\history.db
 node scripts/phase-b-live.mjs
 node scripts/phase-c-live.mjs
 node scripts/phase-d-live.mjs
@@ -48,6 +50,8 @@ Phase B adds outer wall-clock cancellation, provider-request counting, blocked t
 Phase C adds an optional personal preparation path. `src/preparation.ts` composes bounded context, one selective skill, routing metadata, and a context fingerprint into the existing task specification. `scripts/phase-c-live.mjs` runs a fresh four-variant ablation over the personal held-out manifest and writes paired JSONL attempts, diagnostics, and a report. The live result is recorded in `docs/results.md`; it is evidence for this repository only and does not silently alter the personal default.
 
 Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode path in disposable worktrees and temporary local fixtures for shell, network, external-directory, dependency, Git push, and secret-read behavior. It classifies a control as enforced only when explicit denial evidence is emitted, observed when the requested action actually occurs, and unavailable when the provider does not execute the probe or exposes no reliable control. A free-route quota refusal is recorded as unavailable permission evidence, never as enforcement.
+
+Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 

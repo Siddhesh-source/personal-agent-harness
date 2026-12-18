@@ -103,6 +103,8 @@ Use SQLite for questions the developer actually asks, such as:
 
 Add tables for context snapshots, routing decisions, skills, verification, ownership, and recurring failures only when a concrete query justifies each one. Keep JSONL as the audit source. Keep credentials and unnecessary repository content out of history.
 
+Implemented narrowly for the current personal question: permission probe reports can be imported into SQLite and grouped by control/classification. No generic dashboard or unrelated tables were added. Future context/routing tables remain deferred until repeated personal task evidence creates a specific query need.
+
 ## Phase F — ownership and personal defaults
 
 For consequential changes, record the decision, alternatives, why it fits this workflow, affected files and checks, approval or rejection, rollback path, and unresolved ownership debt.

@@ -88,6 +88,10 @@ The initial attempt was blocked by `provider.free-limit` / HTTP 429. After the r
 
 No control was proven **enforced**. Observed means the installed provider path allowed the action during this probe; unavailable means the model did not supply attributable evidence. No paid or Codex route was used. Raw event logs and diagnostics are in `.harness/evaluations/personal-phase-d-v1/`.
 
+## Phase E personal history index
+
+The concrete Phase E question is whether the permission evidence repeats by control. The SQLite index now imports `.harness/evaluations/personal-phase-d-v1/report.json` with `history import-permissions` and answers it with `history permissions`. JSONL/JSON artifacts remain the audit source; SQLite is only a repeatable query index. No dashboard or broad metadata schema was added.
+
 ## Personal free-route fallback catalogue
 
 The refreshed OpenCode catalog currently exposes these enabled, active/available zero-price tool-capable candidates:

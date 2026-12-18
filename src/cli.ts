@@ -48,8 +48,10 @@ async function main(): Promise<void> {
     try {
       if (action === "import-attempts") { const result = store.importAttempts(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-events") { const result = store.importEvents(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-permissions") { const result = store.importPermissions(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
       if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
+      if (action === "permissions") { console.log(JSON.stringify({ dbPath, permissions: store.permissions() }, null, 2)); return; }
       usage();
     } finally { store.close(); }
   }
