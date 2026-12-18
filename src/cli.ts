@@ -1,0 +1,41 @@
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { EventLog, compactRunRecord } from "./events.js";
+import { FakeAdapter } from "./fake-adapter.js";
+import { executeFake, loadTask, prepareRun } from "./runner.js";
+import { ValidationError } from "./validation.js";
+
+function usage(): never { console.error("Usage: harness <validate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
+function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
+
+async function main(): Promise<void> {
+  const [command, ...args] = process.argv.slice(2);
+  if (!command) usage();
+  if (command === "validate") {
+    const taskPath = args[0]; if (!taskPath) usage();
+    const task = loadTask(taskPath); console.log(JSON.stringify({ valid: true, taskId: task.taskId }, null, 2)); return;
+  }
+  if (command === "run") {
+    const taskPath = args[0]; if (!taskPath) usage();
+    const task = loadTask(taskPath); const prepared = prepareRun(task); const logPath = arg("--events", args) ?? eventPath(taskPath, prepared.runId);
+    if (args.includes("--dry-run")) { console.log(JSON.stringify({ dryRun: true, runId: prepared.runId, taskId: task.taskId, model: task.model.selector, limits: task.limits, policy: task.policy, checks: task.checks.map((check) => check.id), events: logPath }, null, 2)); return; }
+    mkdirSync(dirname(logPath), { recursive: true }); const controller = new AbortController();
+    const onSignal = () => controller.abort(); process.once("SIGINT", onSignal);
+    const record = await executeFake(task, new EventLog(logPath), new FakeAdapter("success"), controller.signal, prepared.runId);
+    process.removeListener("SIGINT", onSignal); console.log(JSON.stringify({ ...record, events: logPath }, null, 2)); if (record.outcome !== "completed") process.exitCode = 1; return;
+  }
+  if (command === "status") {
+    const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; }
+    console.log(JSON.stringify(compactRunRecord(path), null, 2)); return;
+  }
+  if (command === "cancel") {
+    const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; }
+    const first = readFileSync(path, "utf8").split("\n").find(Boolean); const runId = first ? JSON.parse(first).runId : "unknown"; const log = new EventLog(path); const current = compactRunRecord(path);
+    if (["completed", "failed", "cancelled", "blocked"].includes(current.state)) { console.error(`run already terminal: ${current.state}`); process.exitCode = 1; return; }
+    log.append("run.terminal", runId, { outcome: "cancelled", error: "cancel requested", elapsedMs: null }); console.log(JSON.stringify({ runId, outcome: "cancelled" }, null, 2)); return;
+  }
+  usage();
+}
+
+main().catch((error) => { if (error instanceof ValidationError) { console.error(error.message); process.exitCode = 1; } else { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; } });

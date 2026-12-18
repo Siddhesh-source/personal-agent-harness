@@ -1,0 +1,17 @@
+{
+  "name": "personal-agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first, measurable coding agent harness",
+  "engines": { "node": ">=22.20.0" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "start": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -9,5 +9,6 @@ This repository currently contains the project specification and an implementati
 - [Ten sequential build prompts](prompt.md)
 - [Prompt 1 feasibility audit](docs/feasibility.md)
 - [Version 1 task and run contracts](docs/contracts.md)
+- [Prompt 2 implementation](docs/implementation.md)
 
-Prompt 1 is complete as an environment audit and contract draft. Continue with prompt 2. Each prompt has an observable acceptance gate and uses the previous prompt's committed result as its input. Model availability, pricing, quotas, and tool support must be checked in the environment where the harness will run.
+Prompt 1 is complete as an environment audit and contract draft. Prompt 2 now provides the local CLI and fake adapter core. Continue with prompt 3. Each prompt has an observable acceptance gate and uses the previous prompt's committed result as its input. Model availability, pricing, quotas, and tool support must be checked in the environment where the harness will run.

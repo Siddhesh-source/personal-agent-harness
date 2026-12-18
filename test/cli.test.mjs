@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const root = process.cwd();
+const cli = join(root, "dist", "cli.js");
+async function taskFile() {
+  const dir = await mkdtemp(join(tmpdir(), "harness-cli-"));
+  const file = join(dir, "task.json");
+  await writeFile(file, JSON.stringify({
+    schemaVersion: "1.0.0", taskId: "cli-task", repository: { absolutePath: dir, revision: "0123456789abcdef0123456789abcdef01234567" }, request: "run a fake task", scope: { allowedPaths: ["src"], prohibitedPaths: [".env"] }, model: { selector: "opencode/deepseek-v4.1-flash-free", requireOpenSourceLicense: false, allowPremiumEscalation: false }, limits: { wallClockMs: 1000, maxRepairs: 0, maxProviderRequests: null, requireHardRequestLimit: false }, checks: [], policy: { zeroAdditionalSpend: true, network: "deny", shell: "ask", externalDirectory: "deny", dependencyInstall: "deny", gitPush: "deny", secretFiles: "deny" }
+  }));
+  return { dir, file };
+}
+
+test("CLI validate and dry-run are provider-free", async () => {
+  const { file } = await taskFile();
+  const valid = execFileSync(process.execPath, [cli, "validate", file], { encoding: "utf8" });
+  assert.match(valid, /"valid": true/);
+  const dry = execFileSync(process.execPath, [cli, "run", file, "--dry-run"], { encoding: "utf8" });
+  assert.match(dry, /"dryRun": true/);
+  assert.match(dry, /opencode\/deepseek-v4\.1-flash-free/);
+});
+
+test("CLI run, status, and cancel expose terminal state", async () => {
+  const { file } = await taskFile();
+  const output = execFileSync(process.execPath, [cli, "run", file], { encoding: "utf8" });
+  const result = JSON.parse(output);
+  assert.equal(result.outcome, "completed");
+  const status = JSON.parse(execFileSync(process.execPath, [cli, "status", result.events], { encoding: "utf8" }));
+  assert.equal(status.state, "completed");
+  const cancel = spawnSync(process.execPath, [cli, "cancel", result.events], { encoding: "utf8" });
+  assert.notEqual(cancel.status, 0);
+  assert.match(cancel.stderr, /already terminal/);
+});
+
+test("CLI rejects malformed input with a nonzero exit", async () => {
+  const { dir } = await taskFile();
+  const bad = join(dir, "bad.json");
+  await writeFile(bad, JSON.stringify({ schemaVersion: "1.0.0" }));
+  const result = spawnSync(process.execPath, [cli, "validate", bad], { encoding: "utf8" });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Task validation failed/);
+});
