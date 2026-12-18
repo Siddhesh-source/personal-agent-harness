@@ -43,6 +43,7 @@ test("context rejects traversal and does not load skills by default", async () =
   const bundle = buildContextBundle({ schemaVersion: "1.0.0", repositoryRoot: root, budgetTokens: 100, items: [], skill: { source: "skills/one.md", version: "1.0.0", authoritativeSources: ["https://example.test"] } }, { cachePath: join(root, "cache.json") });
   assert.equal(bundle.items.length, 0);
 });
+test("context retrieves a bounded symbol instead of the whole file", async () => { const root = await mkdtemp(join(tmpdir(), "context-symbol-")); const source = join(root, "module.ts"); await writeFile(source, "export function target() { return 1; }\nexport function other() { return 2; }\n"); const manifest = { schemaVersion: "1.0.0", repositoryRoot: root, budgetTokens: 100, items: [{ id: "target", kind: "symbol", source: "module.ts::target", reason: "target declaration", budgetShare: 1 }] }; const bundle = buildContextBundle(manifest); assert.match(bundle.items[0].content, /target/); assert.doesNotMatch(bundle.items[0].content, /other/); });
 
 test("ablation accounts for all four variants and preparation cost", async () => {
   const root = await fixture();

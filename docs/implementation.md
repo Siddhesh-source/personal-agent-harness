@@ -116,6 +116,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 `instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
 
+Context items of kind `symbol` may use `path::SymbolName`; the bounded builder extracts that declaration before token budgeting. Missing symbols fail closed instead of silently loading the entire file.
+
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
 Evaluation attempts now accept reviewer-scored quality fields for correctness, maintainability, security, and understanding. Lane summaries expose reviewed count and mean quality score; absent reviews remain `unknown`.

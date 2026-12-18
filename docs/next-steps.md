@@ -167,6 +167,8 @@ OpenCode interface conformance is now repeatable without a model call. Provider-
 
 Instruction precedence/conflict reporting is now available for preparation. Automatic semantic merging remains deferred; conflicts stay visible for developer resolution.
 
+Symbol-level context retrieval is now available for explicit manifests. Learned relevance ranking remains deferred until repeated personal history justifies it.
+
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
 Quality scoring is now part of evaluation evidence. Apply it to held-out personal tasks and keep unreviewed rows unknown rather than treating verification success as a maintainability or learning score.

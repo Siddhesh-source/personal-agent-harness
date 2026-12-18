@@ -45,6 +45,8 @@ function safeSource(root: string, source: string): string {
   return path;
 }
 function requireSeparator(): string { return process.platform === "win32" ? "\\" : "/"; }
+function sourceParts(source: string): { path: string; symbol: string | null } { const marker = source.indexOf("::"); return marker < 0 ? { path: source, symbol: null } : { path: source.slice(0, marker), symbol: source.slice(marker + 2) || null }; }
+function selectSymbol(content: string, symbol: string | null): string { if (!symbol) return content; const lines = content.split(/\r?\n/); const start = lines.findIndex((line) => new RegExp(`\\b(class|interface|type|function|const)\\s+${symbol}\\b`).test(line)); if (start < 0) throw new Error(`context symbol not found: ${symbol}`); let depth = 0; let seenBrace = false; const selected: string[] = []; for (let index = start; index < lines.length; index++) { const line = lines[index]; selected.push(line); for (const char of line) { if (char === "{") { depth++; seenBrace = true; } if (char === "}") depth--; } if (seenBrace && depth <= 0) break; if (!seenBrace && index > start) break; } return selected.join("\n"); }
 
 export function loadContextManifest(path: string): ContextManifest {
   if (!existsSync(path)) throw new Error(`context manifest not found: ${path}`);
@@ -60,8 +62,8 @@ export function buildContextBundle(manifest: ContextManifest, options: BuildCont
   const items: ContextItem[] = [];
   for (const spec of manifest.items) {
     if (!kinds.has(spec.kind) || (spec.kind === "skill" && !options.includeSkill)) continue;
-    const path = safeSource(root, spec.source); if (!existsSync(path)) throw new Error(`context source not found: ${spec.source}`);
-    const raw = readFileSync(path, "utf8"); const digest = contentHash(raw); const key = relative(root, path).replaceAll("\\", "/"); const cached = cache.entries[key];
+    const parts = sourceParts(spec.source); const path = safeSource(root, parts.path); if (!existsSync(path)) throw new Error(`context source not found: ${spec.source}`);
+    const raw = selectSymbol(readFileSync(path, "utf8"), parts.symbol); const digest = contentHash(raw); const key = `${relative(root, path).replaceAll("\\", "/")}${parts.symbol ? `::${parts.symbol}` : ""}`; const cached = cache.entries[key];
     const entry = cached?.contentHash === digest ? cached : { source: key, contentHash: digest, content: raw, estimatedTokens: estimateTokens(raw), updatedAt: new Date().toISOString() };
     cache.entries[key] = entry;
     const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * spec.budgetShare * (options.includeSkill && !skillOnly ? 0.8 : 1))); const content = entry.content.slice(0, budgetTokens * 4);

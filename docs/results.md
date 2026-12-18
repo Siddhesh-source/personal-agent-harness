@@ -120,6 +120,8 @@ The OpenCode conformance probe records local interface capabilities without mode
 
 Repository instruction resolution now records source precedence, content hashes, and conflicts. No conflicting source is silently treated as authoritative.
 
+Context can now retrieve explicit symbols with bounded content, reducing irrelevant file load while preserving source hashes and reasons.
+
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
 Evaluation reports now preserve optional reviewer quality scores across correctness, maintainability, security, and understanding; no score is inferred when review evidence is absent.
