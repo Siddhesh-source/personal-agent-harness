@@ -167,6 +167,8 @@ OpenCode interface conformance is now repeatable without a model call. Provider-
 
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
+Quality scoring is now part of evaluation evidence. Apply it to held-out personal tasks and keep unreviewed rows unknown rather than treating verification success as a maintainability or learning score.
+
 Fallback policy and cross-process quota reservation controls are now implemented for explicit callers. A persisted task-level fallback report remains the next fallback-specific evidence task.
 
 Task-level fallback reports are now available; use them to measure fallback behavior before considering any default integration.

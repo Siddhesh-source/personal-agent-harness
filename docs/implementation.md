@@ -116,6 +116,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
+Evaluation attempts now accept reviewer-scored quality fields for correctness, maintainability, security, and understanding. Lane summaries expose reviewed count and mean quality score; absent reviews remain `unknown`.
+
 Fallback hardening now supports an explicit approval/inheritance policy and a selector-scoped quota reservation lock. Invalid or unapproved fallback policy blocks the opt-in sequence; the default run path still never switches models automatically.
 
 Opt-in fallback callers can persist a task-level JSONL report containing policy, ordered attempts, skipped cooldowns, failures, selected model, and terminal outcome.

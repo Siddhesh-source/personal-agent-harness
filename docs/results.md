@@ -120,6 +120,8 @@ The OpenCode conformance probe records local interface capabilities without mode
 
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
+Evaluation reports now preserve optional reviewer quality scores across correctness, maintainability, security, and understanding; no score is inferred when review evidence is absent.
+
 Explicit fallback callers can now require approval, declare context/skill inheritance, bound repairs/temperature, and reserve a selector slot across processes. No automatic fallback was enabled.
 
 Fallback sequences can now persist an ordered task-level report; this is audit evidence only and does not imply a fallback quality ranking.
