@@ -1,0 +1,19 @@
+{
+  "taskId": "example-route",
+  "request": { "taskType": "localized_bug", "risk": "medium", "allowCodexEscalation": false },
+  "profiles": [
+    {
+      "schemaVersion": "1.0.0",
+      "selector": "opencode/deepseek-v4.1-flash-free",
+      "lane": "free",
+      "version": "catalog-selected",
+      "supportedTaskTypes": ["localized_bug", "multi_file_feature", "security_or_test_change"],
+      "supportedRisks": ["low", "medium", "high"],
+      "defaultRank": 1,
+      "evidence": { "sampleSize": 0, "verifiedSuccessRate": 0, "medianLatencyMs": null, "source": "no prompt 9 historical runs yet" }
+    }
+  ],
+  "eligibility": {
+    "opencode/deepseek-v4.1-flash-free": { "status": "eligible", "quota": { "status": "unknown" } }
+  }
+}

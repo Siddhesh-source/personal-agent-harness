@@ -11,8 +11,9 @@ import { runVerification } from "./verification.js";
 import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, syntheticExecutor, writeEvaluationResults } from "./evaluation.js";
 import { runLiveEvaluation } from "./live-evaluation.js";
 import { buildContextBundle, contextFingerprint, loadContextManifest } from "./context.js";
+import { routeTask } from "./routing.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -33,6 +34,13 @@ async function main(): Promise<void> {
     const manifest = loadContextManifest(manifestPath);
     const bundle = buildContextBundle(manifest, { cachePath: arg("--cache", args), includeSkill: args.includes("--skill") });
     console.log(JSON.stringify({ ...bundle, fingerprint: contextFingerprint(bundle) }, null, 2)); return;
+  }
+  if (command === "route") {
+    const policyPath = args[0]; if (!policyPath) usage();
+    const policy = JSON.parse(readFileSync(policyPath, "utf8"));
+    const eligibility = new Map(Object.entries(policy.eligibility ?? {}));
+    const decision = routeTask(policy.request, policy.profiles, eligibility as any, policy.taskId ?? "cli-route");
+    console.log(JSON.stringify(decision, null, 2)); if (!decision.eligible) process.exitCode = 1; return;
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);

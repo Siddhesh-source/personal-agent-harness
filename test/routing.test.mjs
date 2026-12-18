@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { approveEscalation, createEscalationRequest, routeTask } from "../dist/routing.js";
+
+const profile = (selector, lane = "free", sampleSize = 0, success = 0.0, rank = 1) => ({ schemaVersion: "1.0.0", selector, lane, version: "test", supportedTaskTypes: ["localized_bug", "multi_file_feature", "security_or_test_change"], supportedRisks: ["low", "medium", "high"], defaultRank: rank, evidence: { sampleSize, verifiedSuccessRate: success, medianLatencyMs: 100, source: "test" } });
+const proof = (status = "eligible", quota = "unknown") => ({ status, quota: { status: quota } });
+const request = { taskType: "localized_bug", risk: "low", allowCodexEscalation: false };
+
+test("routing rejects an ineligible profile", () => {
+  const result = routeTask(request, [profile("opencode/free")], new Map([["opencode/free", proof("blocked")]]));
+  assert.equal(result.eligible, false); assert.equal(result.selector, null);
+});
+
+test("weak evidence chooses default and reports uncertainty", () => {
+  const result = routeTask(request, [profile("opencode/free", "free", 1, 1, 1)], new Map([["opencode/free", proof()]]));
+  assert.equal(result.selector, "opencode/free"); assert.match(result.uncertainty.join(";"), /threshold/); assert.match(result.uncertainty.join(";"), /quota/);
+});
+
+test("measured evidence ties resolve by latency then rank", () => {
+  const result = routeTask(request, [profile("opencode/a", "free", 3, 0.9, 2), profile("opencode/b", "free", 3, 0.9, 1)], new Map([["opencode/a", proof()], ["opencode/b", proof()]]));
+  assert.equal(result.selector, "opencode/b");
+});
+
+test("Codex requires explicit approval and preserves free routing", () => {
+  const codex = profile("codex/default", "codex", 20, 1, 0); const free = profile("opencode/free");
+  const denied = routeTask({ ...request, allowCodexEscalation: true }, [codex, free], new Map([["codex/default", proof()], ["opencode/free", proof()]]), "task-1");
+  assert.equal(denied.selector, "opencode/free"); assert.match(denied.uncertainty.join(";"), /approval/);
+  const requestBundle = createEscalationRequest("task-1", "high risk", ["verified failure"]);
+  assert.throws(() => approveEscalation(requestBundle, { approved: true, approver: "", at: new Date().toISOString(), reason: "x" }), /approver/);
+  const approved = approveEscalation(requestBundle, { approved: true, approver: "developer", at: new Date().toISOString(), reason: "explicit test approval" });
+  const allowed = routeTask({ ...request, allowCodexEscalation: true, approval: approved.approval }, [codex, free], new Map([["codex/default", proof()], ["opencode/free", proof()]]), "task-1");
+  assert.equal(allowed.selector, "codex/default");
+});
+
+test("exhausted quota blocks a route", () => {
+  const result = routeTask(request, [profile("opencode/free")], new Map([["opencode/free", proof("eligible", "exhausted")]]));
+  assert.equal(result.eligible, false); assert.match(result.uncertainty.join(";"), /exhausted/);
+});

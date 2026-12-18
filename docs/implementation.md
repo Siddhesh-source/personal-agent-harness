@@ -12,6 +12,7 @@ node dist/cli.js validate path\to\task.json
 node dist/cli.js eligibility opencode/deepseek-v4.1-flash-free --refresh
 node dist/cli.js context eval\context.example.json --cache .harness\context-cache.json
 node dist/cli.js context eval\context.example.json --skill --cache .harness\context-cache.json
+node dist/cli.js route eval\routing.example.json
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -31,6 +32,8 @@ Prompt 7 adds `eval/manifest.example.json` and the paired evaluation runner. It 
 
 Prompt 8 adds `src/context.ts`, a bounded context manifest with per-item reasons, SHA-256 content hashes, token estimates, budget shares, and a local cache that refreshes changed sources. OpenCode receives only the rendered bundle when a task includes `context`; the full repository and full skill library are never loaded by default. `skills/context-budget/SKILL.md` is the one selective experimental skill, versioned with authoritative Node.js and TypeScript sources. `src/ablation.ts` runs baseline, context-only, skill-only, and context-plus-skill variants while recording preparation cost, provider consumption provenance, sample size, and outcomes. It deliberately makes no improvement claim without held-out comparative evidence.
 
+Prompt 9 adds versioned model profiles and transparent routing. Only an eligible profile can be selected; evidence below three measured samples falls back to declared default rank and is reported as uncertain. Unknown quota never becomes a success claim. Codex is represented by `DisabledCodexAdapter` and an approval/evidence bundle only; no automatic premium call is possible until its interface, authentication, cancellation, usage, and subscription constraints are verified.
+
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 
 ## Prompt 2 acceptance evidence
@@ -43,3 +46,4 @@ Events are append-only JSONL with a versioned envelope, contiguous sequence numb
 - The live adapter smoke request is run separately because it sends one small request to the currently eligible limited-time free route; it is not part of the repeatable test suite.
 - OS-level isolation remains unavailable for this OpenCode path; the limitation is explicit and is not represented as a successful security control.
 - Prompt 8 context unit tests: bounded rendering, changed-source cache invalidation, traversal rejection, and four-variant ablation accounting.
+- Prompt 9 routing tests: ineligible profiles are rejected, weak evidence falls back transparently, quota uncertainty is surfaced, ties are deterministic, and Codex approval denial leaves the free lane available.
