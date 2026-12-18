@@ -171,6 +171,8 @@ Fallback approval checkpoints are now explicit and auditable; a future executor 
 
 Fallback dry-run now provides the complete local preflight. Live execution remains a separate, explicitly approved action after quota reset.
 
+Fallback outcomes are now indexed for later personal comparison; no quality conclusion is valid until fresh completed reports exist.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.

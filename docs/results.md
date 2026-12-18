@@ -124,6 +124,8 @@ Fallback approval is now a separate checkpoint artifact containing approver, inh
 
 The combined fallback dry-run reports policy, plan, eligibility cache, cooldowns, and execution-disabled status in one inspectable result.
 
+Fallback reports are now queryable in the local history index without replacing their raw audit files.
+
 Eligibility diagnostics now expose cached-vs-fresh catalog drift, keeping provider inconsistencies visible and local to this account/machine.
 
 Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.
