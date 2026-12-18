@@ -209,7 +209,7 @@ The worktree remains a change-isolation mechanism, not a security sandbox. No cu
 - The harness cannot prove tests were meaningful, complete, or non-flaky.
 - No lint, formatter, dependency audit, secret scan, license scan, or static security analyzer is automatically selected by risk.
 - A changed-content preflight now detects secret-like paths/assignments, dependency manifests/lockfiles, and protected-check hash drift; automatic risk-based selection and broader analyzers remain.
-- No semantic diff review or architecture-regression check exists.
+- A deterministic changed-path architecture/semantic risk classifier now exists; AST-aware semantic diff and architecture regression checks remain deferred.
 - Repair prompts are bounded but not versioned as a separate artifact.
 - Repair success, repeated failures, and failure signatures are not yet queryable by task type/model/context.
 - No automatic distinction between a provider returning a successful exit code with an incomplete response and a valid completion beyond event parsing.

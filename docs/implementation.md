@@ -100,6 +100,8 @@ Privacy maintenance is now explicit: `privacy redact <input.jsonl> <output.jsonl
 
 `evidence guard <baseline.json> <candidate.json>` is the automation form of the regression gate. It exits nonzero when verified success drops beyond tolerance or invalid-change rate increases, so later personal changes can be blocked in scripts without silently changing defaults.
 
+`risk <paths...>` classifies changed paths as low, review, or high risk. Dependency/compiler, security/policy, persistence, public-interface, and test changes receive explicit required checks; high-risk results exit nonzero for review but do not pretend that path names prove a semantic defect.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.

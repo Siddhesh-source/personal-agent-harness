@@ -106,6 +106,8 @@ History now answers which preparation variant and selector co-occurred with veri
 
 Regression protection is now executable: `evidence guard` returns a nonzero exit on a verified-success regression or increased invalid changes. No default is changed automatically.
 
+Changed-path risk review now identifies dependency, security, persistence, public-interface, and test-sensitive files with required checks. It is a review signal, not proof of a semantic regression.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).

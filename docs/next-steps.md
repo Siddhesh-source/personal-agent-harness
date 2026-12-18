@@ -153,6 +153,8 @@ The concrete cross-table effectiveness query is now available. Repeat it across 
 
 The regression gate is now automation-enforceable through `evidence guard`; integrate it into any personal update script before adopting a new route, skill, or preparation variant.
 
+Architecture and semantic-change risk classification is now available as a deterministic pre-review step. AST-aware semantic diff checks remain deferred until personal failures show path heuristics are insufficient.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.
