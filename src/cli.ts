@@ -6,6 +6,7 @@ import { executeFake, loadTask, prepareRun } from "./runner.js";
 import { ValidationError } from "./validation.js";
 import { getEligibility } from "./eligibility.js";
 import { OpenCodeAdapter } from "./opencode-adapter.js";
+import { createTaskWorktree, inspectScope } from "./worktree.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -30,11 +31,20 @@ async function main(): Promise<void> {
     mkdirSync(dirname(logPath), { recursive: true }); const controller = new AbortController();
     const onSignal = () => controller.abort(); process.once("SIGINT", onSignal);
     const adapter = args.includes("--opencode") ? new OpenCodeAdapter({ diagnosticPath: `${logPath}.diagnostic.jsonl` }) : new FakeAdapter("success");
+    let worktree: Awaited<ReturnType<typeof createTaskWorktree>> | undefined;
+    let executionTask = task;
     if (args.includes("--opencode")) {
       const eligibility = await getEligibility(task.model.selector, { requireOpenSourceLicense: task.model.requireOpenSourceLicense, cachePath: resolve(".harness", "eligibility.json") });
       if (eligibility.status !== "eligible") { console.log(JSON.stringify({ blocked: true, reasons: eligibility.reasons, eligibility }, null, 2)); process.exitCode = 1; return; }
+      worktree = await createTaskWorktree(task);
+      executionTask = { ...task, repository: { ...task.repository, absolutePath: worktree.path, revision: worktree.revision } };
     }
-    const record = await executeFake(task, new EventLog(logPath), adapter, controller.signal, prepared.runId);
+    let record;
+    try {
+      record = await executeFake(executionTask, new EventLog(logPath), adapter, controller.signal, prepared.runId, worktree ? () => inspectScope(worktree!.path, worktree!.revision, task.scope) : undefined);
+    } finally {
+      if (worktree) await worktree.cleanup();
+    }
     process.removeListener("SIGINT", onSignal); console.log(JSON.stringify({ ...record, events: logPath }, null, 2)); if (record.outcome !== "completed") process.exitCode = 1; return;
   }
   if (command === "status") {

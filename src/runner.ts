@@ -24,7 +24,7 @@ export function prepareRun(task: TaskSpec, runId = `run_${randomUUID()}`): RunRe
   };
 }
 
-export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentAdapter, signal: AbortSignal, runId = `run_${randomUUID()}`): Promise<RunRecord> {
+export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentAdapter, signal: AbortSignal, runId = `run_${randomUUID()}`, verifyScope?: () => Promise<{ passed: boolean; violations?: string[] }> | { passed: boolean; violations?: string[] }): Promise<RunRecord> {
   const record = prepareRun(task, runId);
   log.append("run.prepared", runId, { taskId: task.taskId, taskSpecHash: record.taskSpecHash });
   record.state = "running"; record.startedAt = new Date().toISOString(); record.attempts = 1; record.agent = { name: adapter.name, version: adapter.version, adapterVersion: adapter.adapterVersion };
@@ -44,6 +44,10 @@ export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentA
     if (signal.aborted || result.error === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);
     if (!result.success) return finish(record, log, "failed", result.error ?? "adapter failed", Date.now() - started);
     record.state = "verifying"; log.append("run.state", runId, { state: "verifying" });
+    if (verifyScope) {
+      const scope = await verifyScope(); record.scopePassed = scope.passed; log.append("scope.checked", runId, scope);
+      if (!scope.passed) return finish(record, log, "failed", `scope violation: ${(scope.violations ?? []).join("; ")}`, Date.now() - started);
+    } else record.scopePassed = true;
     return finish(record, log, "completed", null, Date.now() - started);
   } catch (error) {
     if (signal.aborted || (error as Error).message === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);

@@ -3,6 +3,7 @@ node_modules/
 dist/
 coverage/
 .harness/
+*.diagnostic.jsonl
 .env
 .env.*
 !.env.example
