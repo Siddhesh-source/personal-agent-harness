@@ -7,5 +7,7 @@ This repository currently contains the project specification and an implementati
 - [Project specification](personal-agent-harness.md)
 - [Architecture critique and prioritized improvements](project-review-and-improvements.md)
 - [Ten sequential build prompts](prompt.md)
+- [Prompt 1 feasibility audit](docs/feasibility.md)
+- [Version 1 task and run contracts](docs/contracts.md)
 
-Start with prompt 1. Each prompt has an observable acceptance gate and uses the previous prompt's committed result as its input. Model availability, pricing, quotas, and tool support must be checked in the environment where the harness will run.
+Prompt 1 is complete as an environment audit and contract draft. Continue with prompt 2. Each prompt has an observable acceptance gate and uses the previous prompt's committed result as its input. Model availability, pricing, quotas, and tool support must be checked in the environment where the harness will run.
