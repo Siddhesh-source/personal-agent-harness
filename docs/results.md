@@ -122,6 +122,8 @@ Repository instruction resolution now records source precedence, content hashes,
 
 Context can now retrieve explicit symbols with bounded content, reducing irrelevant file load while preserving source hashes and reasons.
 
+Context can also include a bounded `git:diff` snapshot of current local changes without network or provider use.
+
 OpenCode success now requires attributable response evidence; exit code 0 alone cannot produce a completed run.
 
 Evaluation reports now preserve optional reviewer quality scores across correctness, maintainability, security, and understanding; no score is inferred when review evidence is absent.

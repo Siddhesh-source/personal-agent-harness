@@ -118,6 +118,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 Context items of kind `symbol` may use `path::SymbolName`; the bounded builder extracts that declaration before token budgeting. Missing symbols fail closed instead of silently loading the entire file.
 
+Context items of kind `diff` may use `git:diff` to capture the current local working-tree diff with a 128 KiB command-output bound. The source is local-only and remains hashed/auditable.
+
 The OpenCode adapter now requires response evidence (`text`, `message`, `assistant`, or `step_finish`) before treating exit code 0 as success. A clean process exit with no response is recorded as provider/tool failure.
 
 Evaluation attempts now accept reviewer-scored quality fields for correctness, maintainability, security, and understanding. Lane summaries expose reviewed count and mean quality score; absent reviews remain `unknown`.

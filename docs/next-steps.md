@@ -169,6 +169,8 @@ Instruction precedence/conflict reporting is now available for preparation. Auto
 
 Symbol-level context retrieval is now available for explicit manifests. Learned relevance ranking remains deferred until repeated personal history justifies it.
 
+Recent local diff context is now available explicitly; automatic selection and prior-solution retrieval remain deferred.
+
 Executor completion integrity is now fail-closed for empty successful exits. Continue collecting provider-specific response-shape evidence before widening accepted event types.
 
 Quality scoring is now part of evaluation evidence. Apply it to held-out personal tasks and keep unreviewed rows unknown rather than treating verification success as a maintainability or learning score.

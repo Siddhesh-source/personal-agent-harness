@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import { hashValue } from "./validation.js";
 import type { ContextBundle, ContextItem } from "./types.js";
 
@@ -62,8 +63,8 @@ export function buildContextBundle(manifest: ContextManifest, options: BuildCont
   const items: ContextItem[] = [];
   for (const spec of manifest.items) {
     if (!kinds.has(spec.kind) || (spec.kind === "skill" && !options.includeSkill)) continue;
-    const parts = sourceParts(spec.source); const path = safeSource(root, parts.path); if (!existsSync(path)) throw new Error(`context source not found: ${spec.source}`);
-    const raw = selectSymbol(readFileSync(path, "utf8"), parts.symbol); const digest = contentHash(raw); const key = `${relative(root, path).replaceAll("\\", "/")}${parts.symbol ? `::${parts.symbol}` : ""}`; const cached = cache.entries[key];
+    const parts = sourceParts(spec.source); const isDiff = parts.path === "git:diff"; const path = isDiff ? root : safeSource(root, parts.path); if (!isDiff && !existsSync(path)) throw new Error(`context source not found: ${spec.source}`);
+    let raw: string; if (isDiff) { raw = execFileSync("git", ["diff", "--no-ext-diff", "--no-color", "-U3"], { cwd: root, timeout: 5000, maxBuffer: 128 * 1024, encoding: "utf8" }); } else raw = selectSymbol(readFileSync(path, "utf8"), parts.symbol); const digest = contentHash(raw); const key = isDiff ? "git:diff" : `${relative(root, path).replaceAll("\\", "/")}${parts.symbol ? `::${parts.symbol}` : ""}`; const cached = cache.entries[key];
     const entry = cached?.contentHash === digest ? cached : { source: key, contentHash: digest, content: raw, estimatedTokens: estimateTokens(raw), updatedAt: new Date().toISOString() };
     cache.entries[key] = entry;
     const budgetTokens = Math.max(1, Math.floor(manifest.budgetTokens * spec.budgetShare * (options.includeSkill && !skillOnly ? 0.8 : 1))); const content = entry.content.slice(0, budgetTokens * 4);
