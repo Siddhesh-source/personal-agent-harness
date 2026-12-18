@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "node-runtime-smoke",
+  "command": ["node", "--version"],
+  "iterations": 3,
+  "timeoutMs": 5000,
+  "expectedOutput": "^v\\d+"
+}

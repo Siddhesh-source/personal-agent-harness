@@ -98,6 +98,8 @@ The evidence batch adds provider-free measurement guards: deterministic bootstra
 
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
+The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).
+
 ## Quota ledger
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.

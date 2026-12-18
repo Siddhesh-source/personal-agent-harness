@@ -70,6 +70,8 @@ The evidence batch adds deterministic bootstrap intervals (`evidence bootstrap`)
 
 The local-inference probe (`local status`) reports CPU, memory, architecture, and already-installed Ollama/llama.cpp/llamafile runtimes. It is provider-free and network-free; it does not download weights or claim model fit until a measured serving benchmark exists.
 
+`local benchmark <config.json>` now measures an explicit local executable with direct argument boundaries, bounded timeout/output, repeated runs, expected-output validation, mean latency, and p95 latency. The benchmark reports `usable: false` on any failed iteration and never downloads or selects a model.
+
 Phase E adds a narrow SQLite index for the concrete personal security question raised by Phase D. `history import-permissions` imports the permission report without replacing JSONL/JSON audit artifacts, and `history permissions` groups observations by control and classification. It intentionally does not add a dashboard or generic metadata tables.
 
 The next personal iteration adds explicit quota-aware fallback metadata to routing. A routing decision now exposes ordered fallback profiles, and `fallbackSelectors` returns them only for a recognized provider free-limit/HTTP 429 error. It never changes the selected model automatically and never falls back for ordinary provider, task, or policy failures.

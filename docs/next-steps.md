@@ -152,3 +152,5 @@ Containment capability probing and a bounded Docker proof are now implemented. O
 The personal evidence batch now provides deterministic bootstrap uncertainty, quality rubric scoring, regression blocking, and minimum-task/minimum-window stopping rules. Use these reports before changing a personal default; no recommendation is valid until the gates pass.
 
 Local inference feasibility is now probeable without network access. The current machine still needs a measured model-fit/serving benchmark before adding any local profile or fallback.
+
+The local benchmark runner is now available for that next measurement. Supply an already-installed runtime command only; keep model-fit, cancellation, memory use, and quality acceptance as separate measured gates.
