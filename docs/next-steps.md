@@ -155,6 +155,8 @@ The regression gate is now automation-enforceable through `evidence guard`; inte
 
 Architecture and semantic-change risk classification is now available as a deterministic pre-review step. AST-aware semantic diff checks remain deferred until personal failures show path heuristics are insufficient.
 
+Recurring failure analysis now retains task/model/preparation dimensions. Use it on repeated personal evidence before changing prompts, skills, or routing.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

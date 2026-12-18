@@ -108,6 +108,8 @@ Regression protection is now executable: `evidence guard` returns a nonzero exit
 
 Changed-path risk review now identifies dependency, security, persistence, public-interface, and test-sensitive files with required checks. It is a review signal, not proof of a semantic regression.
 
+Detailed failure history now groups by task type, selector, and preparation variant while retaining unknown provenance explicitly. This supports personal debugging without claiming a causal model.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).
