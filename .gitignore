@@ -4,6 +4,7 @@ dist/
 coverage/
 .harness/
 *.diagnostic.jsonl
+eval/*.local.json
 .env
 .env.*
 !.env.example

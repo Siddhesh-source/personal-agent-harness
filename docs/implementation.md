@@ -16,6 +16,7 @@ node dist/cli.js run path\to\task.json --opencode
 node dist/cli.js status path\to\.harness\run_<id>.jsonl
 node dist/cli.js cancel path\to\.harness\run_<id>.jsonl
 node dist/cli.js evaluate eval\manifest.example.json --fake --out-dir .harness\evaluations\synthetic
+node dist/cli.js evaluate eval\live-manifest.local.json --live --out-dir .harness\evaluations\live
 ```
 
 The default `run` command uses the deterministic fake adapter. `run --opencode` first performs the prompt 3 eligibility gate, then starts OpenCode with the exact task selector and sends the request on stdin. It streams JSON events, captures reported token fields, writes bounded redacted diagnostics beside the event log, and terminates the child on cancellation. The adapter does not invent a currency for a provider's raw cost field; that value remains unavailable in the money measure unless its unit is documented.
@@ -24,7 +25,7 @@ For `--opencode`, the executor creates a detached Git worktree at the pinned tas
 
 Verification runs independently after the adapter returns. Commands are passed as executable-plus-argument arrays with `shell: false`, repository-contained working directories, bounded stdout/stderr, and per-check timeouts. Failures are classified as environment or code defects. Code-defect failures receive a compact repair request up to `maxRepairs`; repeated failure signatures or unchanged scope evidence stop the loop. Protected checks are task data and are never edited by the adapter.
 
-Prompt 7 adds `eval/manifest.example.json` and the paired evaluation runner. It requires localized bug, multi-file feature, and security/test-sensitive task types, pinned repository revision, and protected acceptance commands. Direct and harness lanes receive the same input fingerprint; execution order alternates by task. `--fake` validates the runner and writes `attempts.jsonl` plus `report.md`; live evaluation is intentionally blocked until an explicit executor and approval are supplied.
+Prompt 7 adds `eval/manifest.example.json` and the paired evaluation runner. It requires localized bug, multi-file feature, and security/test-sensitive task types, pinned repository revision, and protected acceptance commands. Direct and harness lanes receive the same input fingerprint; execution order alternates by task. `--fake` validates the runner and writes `attempts.jsonl` plus `report.md`. `--live` uses only the currently eligible zero-price OpenCode route, gives each lane a clean worktree, runs acceptance checks independently, and writes the same artifacts locally. It fails closed if eligibility is not current and never invokes a paid fallback.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 

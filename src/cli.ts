@@ -9,6 +9,7 @@ import { OpenCodeAdapter } from "./opencode-adapter.js";
 import { createTaskWorktree, inspectScope } from "./worktree.js";
 import { runVerification } from "./verification.js";
 import { loadEvaluationManifest, renderEvaluationMarkdown, runPairedEvaluation, syntheticExecutor, writeEvaluationResults } from "./evaluation.js";
+import { runLiveEvaluation } from "./live-evaluation.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -28,6 +29,7 @@ async function main(): Promise<void> {
   }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
+    if (args.includes("--live")) { const outDir = arg("--out-dir", args) ?? resolve(".harness", "evaluations", `live-${Date.now()}`); const report = await runLiveEvaluation(manifest, outDir); console.log(JSON.stringify({ ...report, outDir }, null, 2)); return; }
     if (!args.includes("--fake")) { console.log(JSON.stringify({ blocked: true, reason: "live evaluation requires an explicit executor and approval; use --fake only to validate the runner" }, null, 2)); process.exitCode = 1; return; }
     const report = await runPairedEvaluation(manifest, syntheticExecutor, "synthetic"); const outDir = arg("--out-dir", args);
     if (outDir) { writeEvaluationResults(report, resolve(outDir, "attempts.jsonl"), resolve(outDir, "report.md")); }
