@@ -167,6 +167,8 @@ Fallback planning is now provider-free and cooldown-aware. The next live step is
 
 Cached eligibility is now visible in fallback plans; refresh it before any controlled live comparison.
 
+Fallback approval checkpoints are now explicit and auditable; a future executor integration must consume the artifact and preserve its bounds.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.

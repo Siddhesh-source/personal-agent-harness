@@ -116,6 +116,8 @@ Context CLI supports `--instructions` for explicit root `AGENTS.md` injection. F
 
 The planner also reads the optional local eligibility cache (`--eligibility`) and distinguishes cached `eligible`, `blocked`, and `unknown` evidence. It never refreshes the provider during planning.
 
+`fallback approve <manifest> <taskId> --by <developer> --rollback <text>` writes a bounded approval checkpoint with explicit inheritance, temperature, repair, and rollback fields. It is evidence for an opt-in caller, not automatic permission to execute.
+
 `eligibility <selector> --diagnose` compares cached evidence with a forced fresh catalog result and reports drift in status, pricing, capabilities, enablement, or reasons. It does not silently promote fresh evidence into a quality or quota claim.
 
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.
