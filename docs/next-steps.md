@@ -135,6 +135,8 @@ Explicit fallback executor slice implemented: candidates are attempted in declar
 
 Verification-hardening batch implemented: changed-content preflight scans for secret-like paths/assignments, dependency manifest changes, and protected-check definition drift. Secret/protected-check findings fail preflight; dependency changes are reported for review.
 
+History expansion batch implemented: preparation observations and routing decisions can be imported and queried locally. Context contents are not copied into the index; only fingerprints, variants, outcomes, selectors, fallback order, uncertainty, and rationale are retained.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

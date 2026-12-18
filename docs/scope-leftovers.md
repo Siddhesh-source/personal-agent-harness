@@ -226,7 +226,8 @@ Implemented history surfaces:
 Still missing from the original scope:
 
 - Context snapshots and item-level hashes in SQLite.
-- Routing decisions and fallback attempts in SQLite.
+- Routing decisions and fallback attempts in SQLite. Routing decision indexing is now implemented; fallback-attempt outcome history remains.
+- Preparation variant outcomes and context fingerprints are now indexed; full context snapshots remain intentionally excluded.
 - Skill versions, applicability, and outcomes in SQLite.
 - Verification command results and failure signatures in SQLite.
 - Repair-loop records linked to task and model.

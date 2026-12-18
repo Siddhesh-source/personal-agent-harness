@@ -52,9 +52,13 @@ async function main(): Promise<void> {
       if (action === "import-attempts") { const result = store.importAttempts(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-events") { const result = store.importEvents(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-permissions") { const result = store.importPermissions(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-preparation") { const result = store.importPreparation(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-routing") { const result = store.importRouting(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
       if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
       if (action === "permissions") { console.log(JSON.stringify({ dbPath, permissions: store.permissions() }, null, 2)); return; }
+      if (action === "preparation") { console.log(JSON.stringify({ dbPath, preparation: store.preparation() }, null, 2)); return; }
+      if (action === "routing") { console.log(JSON.stringify({ dbPath, routing: store.routing() }, null, 2)); return; }
       usage();
     } finally { store.close(); }
   }

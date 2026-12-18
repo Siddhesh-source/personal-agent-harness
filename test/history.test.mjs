@@ -30,3 +30,9 @@ test("history indexes permission probe evidence for the personal security questi
   await writeFile(report, JSON.stringify({ selector: "opencode/test-free", results: [{ control: "shell", classification: "observed", evidence: { outcome: "completed", providerLimit: false } }, { control: "secret-read", classification: "unavailable", evidence: { outcome: "completed", providerLimit: false } }] }));
   const store = new HistoryStore(db); assert.deepEqual(store.importPermissions(report), { inserted: 2, duplicates: 0 }); assert.deepEqual(store.importPermissions(report), { inserted: 0, duplicates: 2 }); const rows = store.permissions(); assert.equal(rows.length, 2); assert.equal(rows.find((row) => row.control === "shell").classification, "observed"); store.close();
 });
+
+test("history indexes preparation variants and routing decisions", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-routing-")); const prep = join(dir, "attempts.jsonl"); const route = join(dir, "route.json"); const db = join(dir, "history.db");
+  await writeFile(prep, `${JSON.stringify({ taskId: "t1", variant: "context_plus_skill", success: true, elapsedMs: 20, preparationMs: 3, contextFingerprint: "abc" })}\n`); await writeFile(route, JSON.stringify({ taskId: "t1", selector: "opencode/free", fallbacks: ["opencode/second"], uncertainty: ["quota unknown"], rationale: ["default rank"] }));
+  const store = new HistoryStore(db); assert.deepEqual(store.importPreparation(prep), { inserted: 1, duplicates: 0 }); assert.deepEqual(store.importRouting(route), { inserted: 1, duplicates: 0 }); assert.equal(store.preparation()[0].variant, "context_plus_skill"); assert.equal(store.routing()[0].selector, "opencode/free"); store.close();
+});

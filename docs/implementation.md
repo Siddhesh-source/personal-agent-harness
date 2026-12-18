@@ -16,9 +16,13 @@ node dist/cli.js route eval\routing.example.json
 node dist/cli.js route eval\routing.personal.json
 node dist/cli.js history import-attempts .harness\evaluations\live\attempts.jsonl --db .harness\history.db
 node dist/cli.js history import-permissions .harness\evaluations\personal-phase-d-v1\report.json --db .harness\history.db
+node dist/cli.js history import-preparation .harness\evaluations\personal-phase-c-v1\attempts.jsonl --db .harness\history.db
+node dist/cli.js history import-routing .harness\routing-decision.json --db .harness\history.db
 node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
 node dist/cli.js history permissions --db .harness\history.db
+node dist/cli.js history preparation --db .harness\history.db
+node dist/cli.js history routing --db .harness\history.db
 node dist/cli.js ownership record eval\ownership.phase-f.json --log .harness\ownership.jsonl
 node dist/cli.js ownership list --log .harness\ownership.jsonl
 node dist/cli.js quota status opencode/deepseek-v4.1-flash-free --ledger .harness\quota.json
@@ -66,6 +70,8 @@ The quota ledger adds cooldown persistence. Provider free-limit/429 errors are r
 The explicit fallback sequence in `src/fallback-executor.ts` is opt-in infrastructure: it skips ineligible or cooling-down candidates, retries only after recognized free-limit failures, and stops on ordinary errors. The default run path does not silently invoke it.
 
 The verification-hardening batch adds `src/preflight.ts`: changed-content scanning identifies secret-like paths/assignments, dependency manifests/lockfiles, and protected-check definition drift via a stable hash. Findings remain explicit; secret/protected-check findings fail the preflight report, while dependency changes are surfaced for review rather than silently rejected.
+
+History expansion now indexes Phase C preparation observations and routing decisions without copying context contents. The new queries answer which preparation variant ran for a task, its success/elapsed/preparation totals, and which selector/fallback/uncertainty rationale was recorded.
 
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
