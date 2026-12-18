@@ -124,6 +124,8 @@ The lifecycle now exposes an explicit non-resumable state for incomplete runs; n
 
 Malformed provider events are now classified separately, while session IDs are observable evidence only and do not enable continuation.
 
+Adapter-conformance reports now have a local JSON artifact and SQLite index, allowing version/capability drift to be inspected without model execution.
+
 Context can now retrieve explicit symbols with bounded content, reducing irrelevant file load while preserving source hashes and reasons.
 
 Context can also include a bounded `git:diff` snapshot of current local changes without network or provider use.

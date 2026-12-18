@@ -120,6 +120,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 Provider events now pass a small schema/evidence inspector. Missing types or required text/step payloads emit `provider.event.invalid`; attributable session IDs are emitted separately and never treated as resume capability.
 
+Conformance reports can be persisted with `conformance opencode --out <path>`, imported via `history import-conformance`, and queried with `history conformance`. Raw JSON remains authoritative; SQLite stores a deduplicated query index.
+
 Context items of kind `symbol` may use `path::SymbolName`; the bounded builder extracts that declaration before token budgeting. Missing symbols fail closed instead of silently loading the entire file.
 
 Context items of kind `diff` may use `git:diff` to capture the current local working-tree diff with a 128 KiB command-output bound. The source is local-only and remains hashed/auditable.

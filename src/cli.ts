@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { EventLog, compactRunRecord } from "./events.js";
 import { FakeAdapter } from "./fake-adapter.js";
@@ -65,11 +65,13 @@ async function main(): Promise<void> {
       if (action === "import-permissions") { const result = store.importPermissions(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-preparation") { const result = store.importPreparation(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-routing") { const result = store.importRouting(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-conformance") { const result = store.importConformance(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
       if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
       if (action === "permissions") { console.log(JSON.stringify({ dbPath, permissions: store.permissions() }, null, 2)); return; }
       if (action === "preparation") { console.log(JSON.stringify({ dbPath, preparation: store.preparation() }, null, 2)); return; }
       if (action === "routing") { console.log(JSON.stringify({ dbPath, routing: store.routing() }, null, 2)); return; }
+      if (action === "conformance") { console.log(JSON.stringify({ dbPath, conformance: store.conformance() }, null, 2)); return; }
       if (action === "failures") { console.log(JSON.stringify({ dbPath, failures: store.failures() }, null, 2)); return; }
       if (action === "failures-detailed") { console.log(JSON.stringify({ dbPath, failures: store.failuresDetailed() }, null, 2)); return; }
       if (action === "effectiveness") { console.log(JSON.stringify({ dbPath, effectiveness: store.effectiveness() }, null, 2)); return; }
@@ -117,7 +119,7 @@ async function main(): Promise<void> {
   if (command === "readiness") { const configPath = args[0]; if (!configPath) usage(); const result = evaluateReadiness(JSON.parse(readFileSync(configPath, "utf8"))); console.log(JSON.stringify(result, null, 2)); if (!result.allowed) process.exitCode = 1; return; }
   if (command === "codex") { if (args[0] !== "status") usage(); console.log(JSON.stringify(await probeCodex(), null, 2)); return; }
   if (command === "escalation") { const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "escalation.jsonl"); if (action === "record") { const requestPath = args[1]; if (!requestPath) usage(); const request = appendEscalation(path, JSON.parse(readFileSync(requestPath, "utf8"))); console.log(JSON.stringify({ path, requestId: request.requestId, approval: request.approval, executionEnabled: false }, null, 2)); return; } if (action === "list") { console.log(JSON.stringify({ path, requests: readEscalations(path) }, null, 2)); return; } if (action === "gate") { const taskId = args[1]; if (!taskId) usage(); const result = escalationGate(taskId, path); console.log(JSON.stringify({ path, ...result }, null, 2)); process.exitCode = 1; return; } usage(); }
-  if (command === "conformance") { if (args[0] !== "opencode") usage(); console.log(JSON.stringify(await probeOpenCodeConformance(), null, 2)); return; }
+  if (command === "conformance") { if (args[0] !== "opencode") usage(); const report = await probeOpenCodeConformance(); const out = arg("--out", args); if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`, "utf8"); } console.log(JSON.stringify({ ...report, ...(out ? { out } : {}) }, null, 2)); return; }
   if (command === "instructions") { const root = args[0]; if (!root) usage(); const result = resolveInstructions(root); console.log(JSON.stringify(result, null, 2)); if (result.status === "review") process.exitCode = 1; return; }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
