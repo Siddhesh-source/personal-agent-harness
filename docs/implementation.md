@@ -124,6 +124,8 @@ Approved checkpoints can be converted to the executor's `FallbackPolicy` shape p
 
 Fallback JSONL reports can be imported with `history import-fallback` and queried with `history fallback`; SQLite indexes task, outcome, selected selector, and attempt count while raw JSONL remains authoritative.
 
+`history fallback-summary` groups those reports by selected selector and exposes completed/failed/blocked counts, average attempts, and a descriptive success rate. It is personal history only and never recommends adoption without held-out comparison.
+
 `eligibility <selector> --diagnose` compares cached evidence with a forced fresh catalog result and reports drift in status, pricing, capabilities, enablement, or reasons. It does not silently promote fresh evidence into a quality or quota claim.
 
 `codex status` performs a provider-free interface probe for the local Codex executable, login-state text, and supported help flags. It never runs a model request and always reports `escalationEnabled: false`; cost, allowance, cancellation, and model behavior remain unverified.

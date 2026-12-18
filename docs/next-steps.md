@@ -173,6 +173,8 @@ Fallback dry-run now provides the complete local preflight. Live execution remai
 
 Fallback outcomes are now indexed for later personal comparison; no quality conclusion is valid until fresh completed reports exist.
 
+Fallback history now has a conservative selector summary for repeated personal observations; it remains descriptive and non-adoptive until held-out comparison evidence exists.
+
 Eligibility drift diagnostics are now available; rerun them after provider/account changes before trusting a cached route.
 
 Codex interface discovery is now separated from Codex execution. Keep premium escalation disabled until allowance, cost, cancellation, and comparative personal evidence are explicitly verified.

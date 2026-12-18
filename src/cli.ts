@@ -77,6 +77,7 @@ async function main(): Promise<void> {
       if (action === "routing") { console.log(JSON.stringify({ dbPath, routing: store.routing() }, null, 2)); return; }
       if (action === "conformance") { console.log(JSON.stringify({ dbPath, conformance: store.conformance() }, null, 2)); return; }
       if (action === "fallback") { console.log(JSON.stringify({ dbPath, fallback: store.fallback() }, null, 2)); return; }
+      if (action === "fallback-summary") { console.log(JSON.stringify({ dbPath, fallbackSummary: store.fallbackSummary() }, null, 2)); return; }
       if (action === "failures") { console.log(JSON.stringify({ dbPath, failures: store.failures() }, null, 2)); return; }
       if (action === "failures-detailed") { console.log(JSON.stringify({ dbPath, failures: store.failuresDetailed() }, null, 2)); return; }
       if (action === "effectiveness") { console.log(JSON.stringify({ dbPath, effectiveness: store.effectiveness() }, null, 2)); return; }

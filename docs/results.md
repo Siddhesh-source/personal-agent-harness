@@ -126,6 +126,8 @@ The combined fallback dry-run reports policy, plan, eligibility cache, cooldowns
 
 Fallback reports are now queryable in the local history index without replacing their raw audit files.
 
+The fallback summary groups indexed reports by selected selector, but labels the result descriptive-only and keeps automatic adoption disabled.
+
 Eligibility diagnostics now expose cached-vs-fresh catalog drift, keeping provider inconsistencies visible and local to this account/machine.
 
 Codex status probing records only local interface/login evidence and help capabilities. No Codex model call or paid escalation was made; escalation remains disabled.
