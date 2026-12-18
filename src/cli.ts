@@ -59,6 +59,7 @@ async function main(): Promise<void> {
       if (action === "permissions") { console.log(JSON.stringify({ dbPath, permissions: store.permissions() }, null, 2)); return; }
       if (action === "preparation") { console.log(JSON.stringify({ dbPath, preparation: store.preparation() }, null, 2)); return; }
       if (action === "routing") { console.log(JSON.stringify({ dbPath, routing: store.routing() }, null, 2)); return; }
+      if (action === "failures") { console.log(JSON.stringify({ dbPath, failures: store.failures() }, null, 2)); return; }
       usage();
     } finally { store.close(); }
   }

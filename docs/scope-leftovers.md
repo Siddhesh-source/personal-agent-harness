@@ -232,6 +232,7 @@ Still missing from the original scope:
 - Verification command results and failure signatures in SQLite.
 - Repair-loop records linked to task and model.
 - Recurring failure queries.
+- Recurring failure queries are now available from imported attempts; richer causal analysis and cross-table repair histories remain.
 - Unresolved ownership debt queries.
 - Personal review-time and rejection metrics.
 - Cross-table query answering “which context/skill/route helped this task?”

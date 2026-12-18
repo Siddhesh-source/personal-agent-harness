@@ -137,6 +137,8 @@ Verification-hardening batch implemented: changed-content preflight scans for se
 
 History expansion batch implemented: preparation observations and routing decisions can be imported and queried locally. Context contents are not copied into the index; only fingerprints, variants, outcomes, selectors, fallback order, uncertainty, and rationale are retained.
 
+Recurring failure query implemented: imported attempts can now be grouped by task, lane, and failure class with repair counts. This supports the personal question “which failures repeat?” without claiming causes beyond the recorded evidence.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

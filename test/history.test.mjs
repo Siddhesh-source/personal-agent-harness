@@ -36,3 +36,9 @@ test("history indexes preparation variants and routing decisions", async () => {
   await writeFile(prep, `${JSON.stringify({ taskId: "t1", variant: "context_plus_skill", success: true, elapsedMs: 20, preparationMs: 3, contextFingerprint: "abc" })}\n`); await writeFile(route, JSON.stringify({ taskId: "t1", selector: "opencode/free", fallbacks: ["opencode/second"], uncertainty: ["quota unknown"], rationale: ["default rank"] }));
   const store = new HistoryStore(db); assert.deepEqual(store.importPreparation(prep), { inserted: 1, duplicates: 0 }); assert.deepEqual(store.importRouting(route), { inserted: 1, duplicates: 0 }); assert.equal(store.preparation()[0].variant, "context_plus_skill"); assert.equal(store.routing()[0].selector, "opencode/free"); store.close();
 });
+
+test("history groups recurring failures by task and lane", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-history-failures-")); const attempts = join(dir, "attempts.jsonl"); const db = join(dir, "history.db");
+  await writeFile(attempts, `${JSON.stringify({ taskId: "t1", lane: "harness", finalVerifiedSuccess: false, elapsedMs: 20, repairAttempts: 1, failureClass: "provider_or_tool" })}\n${JSON.stringify({ taskId: "t1", lane: "harness", finalVerifiedSuccess: false, elapsedMs: 30, repairAttempts: 0, failureClass: "provider_or_tool" })}\n`);
+  const store = new HistoryStore(db); store.importAttempts(attempts); const failures = store.failures(); assert.equal(failures.length, 1); assert.equal(failures[0].occurrences, 2); assert.equal(failures[0].repairAttempts, 1); store.close();
+});

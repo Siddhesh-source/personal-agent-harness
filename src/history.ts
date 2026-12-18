@@ -24,5 +24,6 @@ export class HistoryStore {
   permissions(): unknown[] { return this.db.prepare("SELECT control, classification, COUNT(*) AS observations, SUM(provider_limit) AS providerLimit, MAX(imported_at) AS latestImportedAt FROM permission_probes GROUP BY control, classification ORDER BY control, classification").all(); }
   preparation(): unknown[] { return this.db.prepare("SELECT task_id AS taskId, variant, COUNT(*) AS observations, SUM(success) AS successes, SUM(elapsed_ms) AS elapsedMs, SUM(preparation_ms) AS preparationMs FROM preparation_observations GROUP BY task_id, variant ORDER BY task_id, variant").all(); }
   routing(): unknown[] { return this.db.prepare("SELECT task_id AS taskId, selector, fallback_selectors AS fallbacks, uncertainty, rationale, imported_at AS importedAt FROM routing_decisions ORDER BY imported_at").all(); }
+  failures(): unknown[] { return this.db.prepare("SELECT task_id AS taskId, lane, failure_class AS failureClass, COUNT(*) AS occurrences, SUM(CASE WHEN final_verified_success = 0 THEN 1 ELSE 0 END) AS unsuccessful, SUM(repair_attempts) AS repairAttempts, MAX(imported_at) AS latestImportedAt FROM evaluation_attempts WHERE failure_class IS NOT NULL GROUP BY task_id, lane, failure_class ORDER BY occurrences DESC, task_id, lane").all(); }
   close(): void { this.db.close(); }
 }
