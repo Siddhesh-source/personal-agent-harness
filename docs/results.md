@@ -100,6 +100,8 @@ Developer-understanding is now task-linked: consequential task policies generate
 
 Ownership is now executable for personal defaults: `ownership gate` blocks absent, deferred, rejected, or under-documented decisions and permits only a fully evidenced approved adoption. No default was changed by this implementation.
 
+History privacy is now measurable: redaction counts credential-like fields and pruning reports removed timestamped records without modifying the source audit file. No network or provider call is involved.
+
 The local-inference status probe reports machine capacity and installed runtimes without downloading models or using the network. Runtime presence is only a prerequisite; no local model is added until memory fit, throughput, cancellation, and verification are measured.
 
 The bounded local benchmark runner records repeated latency, p95, output-match, timeout, and failure evidence for an explicitly supplied executable. It does not infer model quality or zero network use beyond the harness contract (`networkUsed: false` means the benchmark itself makes no network call).

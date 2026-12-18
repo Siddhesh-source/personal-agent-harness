@@ -147,6 +147,8 @@ Explain-back generation and task-level approval gating are now connected. The ne
 
 Ownership decisions now have an executable adoption gate; the current personal default remains deferred until its evidence and rollback are explicitly approved.
 
+History retention and redaction are now available as non-destructive local operations. The remaining privacy work is a personal retention schedule and review of which fields are genuinely needed for future queries.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

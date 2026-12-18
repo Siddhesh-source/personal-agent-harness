@@ -94,6 +94,8 @@ The learning ledger adds explain-back records for consequential concepts. Critic
 
 `ownership gate <subject> --log <path>` now requires the latest matching decision to be an explicitly approved adoption with evidence, rationale, affected files, protected checks, rollback, and unresolved-debt fields. Deferred or rejected decisions cannot silently alter personal defaults.
 
+Privacy maintenance is now explicit: `privacy redact <input.jsonl> <output.jsonl>` recursively redacts credential-like keys, and `privacy prune <input.jsonl> <output.jsonl> <days>` removes old timestamped records. Both write a separate output file, preserve the source, and make no network calls.
+
 The personal fallback catalogue is in `eval/profiles.personal.json` and the runnable route policy is in `eval/routing.personal.json`. Rank 1 remains DeepSeek, rank 2 is Muse Ember, and rank 3 is HY4 Flash. These are fallback orderings for this developer, not quality claims; all three currently pass the live zero-price/tool eligibility gate, while quota remains unknown. Refresh eligibility before using the route file.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
