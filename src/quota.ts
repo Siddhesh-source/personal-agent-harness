@@ -1,0 +1,12 @@
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+
+export interface QuotaEntry { selector: string; observedAt: string; blockedUntil: string | null; retryAfterMs: number | null; reason: string; source: string; }
+export interface QuotaLedger { schemaVersion: "1.0.0"; entries: Record<string, QuotaEntry>; }
+function empty(): QuotaLedger { return { schemaVersion: "1.0.0", entries: {} }; }
+export function loadQuotaLedger(path: string): QuotaLedger { if (!existsSync(path)) return empty(); try { const value = JSON.parse(readFileSync(path, "utf8")) as QuotaLedger; return value.schemaVersion === "1.0.0" && value.entries ? value : empty(); } catch { return empty(); } }
+function save(path: string, ledger: QuotaLedger): void { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, `${JSON.stringify(ledger, null, 2)}\n`, "utf8"); }
+export function parseRetryAfterMs(value: unknown): number | null { if (value && typeof value === "object" && typeof (value as any).retryAfterMs === "number") return Math.max(0, Math.floor((value as any).retryAfterMs)); const text = typeof value === "string" ? value : JSON.stringify(value); const match = text.match(/retryAfterMs[^0-9]*(\d+)/i); return match ? Number(match[1]) : null; }
+export function isQuotaLimit(value: unknown): boolean { const text = typeof value === "string" ? value : JSON.stringify(value); return /(provider\.free-limit|free usage limit|FreeUsageLimitError|HTTP.?429|status.?429)/i.test(text); }
+export function recordQuotaLimit(path: string, selector: string, error: unknown, now = new Date(), source = "provider"): QuotaEntry | null { if (!isQuotaLimit(error)) return null; const retryAfterMs = parseRetryAfterMs(error); const entry: QuotaEntry = { selector, observedAt: now.toISOString(), blockedUntil: retryAfterMs === null ? null : new Date(now.getTime() + retryAfterMs).toISOString(), retryAfterMs, reason: typeof error === "string" ? error : JSON.stringify(error), source }; const ledger = loadQuotaLedger(path); ledger.entries[selector] = entry; save(path, ledger); return entry; }
+export function quotaStatus(path: string, selector: string, now = new Date()): { entry: QuotaEntry | null; coolingDown: boolean; remainingMs: number } { const entry = loadQuotaLedger(path).entries[selector] ?? null; const remainingMs = entry?.blockedUntil ? Math.max(0, new Date(entry.blockedUntil).getTime() - now.getTime()) : 0; return { entry, coolingDown: remainingMs > 0, remainingMs }; }

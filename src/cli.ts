@@ -14,9 +14,10 @@ import { buildContextBundle, contextFingerprint, loadContextManifest } from "./c
 import { routeTask } from "./routing.js";
 import { HistoryStore } from "./history.js";
 import { appendOwnershipRecord, readOwnershipRecords } from "./ownership.js";
+import { isQuotaLimit, loadQuotaLedger, quotaStatus, recordQuotaLimit } from "./quota.js";
 import { authorizeContainment, containmentStatus } from "./containment.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|evaluate|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -63,6 +64,13 @@ async function main(): Promise<void> {
     if (action === "list") { console.log(JSON.stringify({ path, records: readOwnershipRecords(path) }, null, 2)); return; }
     usage();
   }
+  if (command === "quota") {
+    const action = args[0]; const path = arg("--ledger", args) ?? resolve(".harness", "quota.json"); const selector = args[1]; if (!selector) usage();
+    if (action === "record") { const error = args.slice(2).join(" "); const entry = recordQuotaLimit(path, selector, error, new Date(), "cli"); console.log(JSON.stringify({ path, recorded: entry !== null, entry }, null, 2)); return; }
+    if (action === "status") { console.log(JSON.stringify({ path, ...quotaStatus(path, selector) }, null, 2)); return; }
+    if (action === "list") { console.log(JSON.stringify({ path, ledger: loadQuotaLedger(path) }, null, 2)); return; }
+    usage();
+  }
   if (command === "evaluate") {
     const manifestPath = args[0]; if (!manifestPath) usage(); const manifest = loadEvaluationManifest(manifestPath);
     if (args.includes("--live")) { const outDir = arg("--out-dir", args) ?? resolve(".harness", "evaluations", `live-${Date.now()}`); const report = await runLiveEvaluation(manifest, outDir); console.log(JSON.stringify({ ...report, outDir }, null, 2)); return; }
@@ -82,6 +90,7 @@ async function main(): Promise<void> {
     let executionTask = task;
     if (args.includes("--opencode")) {
       const containment = authorizeContainment(task); if (!containment.allowed) { console.log(JSON.stringify({ blocked: true, reason: containment.reason, containment }, null, 2)); process.exitCode = 1; return; }
+      const quota = quotaStatus(resolve(".harness", "quota.json"), task.model.selector); if (quota.coolingDown) { console.log(JSON.stringify({ blocked: true, reason: "provider quota cooldown active", quota }, null, 2)); process.exitCode = 1; return; }
       const eligibility = await getEligibility(task.model.selector, { requireOpenSourceLicense: task.model.requireOpenSourceLicense, cachePath: resolve(".harness", "eligibility.json") });
       if (eligibility.status !== "eligible") { console.log(JSON.stringify({ blocked: true, reasons: eligibility.reasons, eligibility }, null, 2)); process.exitCode = 1; return; }
       worktree = await createTaskWorktree(task);
@@ -94,7 +103,7 @@ async function main(): Promise<void> {
     } finally {
       if (worktree) await worktree.cleanup();
     }
-    process.removeListener("SIGINT", onSignal); console.log(JSON.stringify({ ...record, events: logPath }, null, 2)); if (record.outcome !== "completed") process.exitCode = 1; return;
+    process.removeListener("SIGINT", onSignal); if (isQuotaLimit(record.error)) recordQuotaLimit(resolve(".harness", "quota.json"), task.model.selector, record.error, new Date(), "run"); console.log(JSON.stringify({ ...record, events: logPath }, null, 2)); if (record.outcome !== "completed") process.exitCode = 1; return;
   }
   if (command === "status") {
     const path = args[0]; if (!path) usage(); if (!existsSync(path)) { console.error(`event log not found: ${path}`); process.exitCode = 1; return; }

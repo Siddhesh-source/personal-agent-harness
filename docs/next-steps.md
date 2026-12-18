@@ -129,6 +129,8 @@ If the answer is unknown, the harness should say unknown and preserve the eviden
 
 First containment slice implemented: `containment.trust` distinguishes `trusted_personal` from `untrusted`. Trusted personal runs remain available with the limitation exposed; untrusted tasks fail closed before adapter start because this machine has no proven OS/process sandbox. The backend is still unavailable, so this is a safety gate, not a sandbox claim.
 
+Quota ledger slice implemented: provider free-limit/429 responses can be persisted locally with a selector-specific cooldown. `run --opencode` refuses another call during a known cooldown; it does not guess a cooldown when `retryAfterMs` is absent and does not silently switch models.
+
 ## Next personal iteration — quota-aware fallback (explicit, not automatic)
 
 The next implementation slice exposes ordered fallback candidates and recognizes provider free-limit/429 failures. It does not silently switch models: a caller must explicitly opt into trying the recorded fallback selectors, and non-quota failures never trigger fallback. Live fallback quality remains unmeasured until a fresh free window permits controlled personal tasks.

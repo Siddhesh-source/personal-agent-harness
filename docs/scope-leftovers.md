@@ -55,6 +55,8 @@ Remaining:
 
 Acceptance addition: persist `provider.free-limit`, `retryAfterMs`, selector, account/project evidence, and a cooldown deadline; block further live attempts until the deadline unless the developer explicitly overrides.
 
+Status update: the selector-specific local quota ledger and pre-run cooldown gate are now implemented. It still cannot infer provider capacity when no retry duration is supplied, and it does not replace explicit fallback approval.
+
 ### Maximum practical free-model performance
 
 Implemented partially:
