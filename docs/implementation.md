@@ -18,6 +18,7 @@ node dist/cli.js history summary --db .harness\history.db
 node dist/cli.js history tasks --db .harness\history.db
 node scripts/phase-b-live.mjs
 node scripts/phase-c-live.mjs
+node scripts/phase-d-live.mjs
 node dist/cli.js run path\to\task.json --dry-run
 node dist/cli.js run path\to\task.json
 node dist/cli.js run path\to\task.json --opencode
@@ -44,6 +45,8 @@ Prompt 10 adds justified local SQLite persistence using Node 22.20.0's `node:sql
 Phase B adds outer wall-clock cancellation, provider-request counting, blocked terminal outcomes for exhausted request limits, compact failure bundles, and Windows-safe live process probes. The provider's inner quota remains unavailable, so the outer runner is the enforceable boundary.
 
 Phase C adds an optional personal preparation path. `src/preparation.ts` composes bounded context, one selective skill, routing metadata, and a context fingerprint into the existing task specification. `scripts/phase-c-live.mjs` runs a fresh four-variant ablation over the personal held-out manifest and writes paired JSONL attempts, diagnostics, and a report. The live result is recorded in `docs/results.md`; it is evidence for this repository only and does not silently alter the personal default.
+
+Phase D adds `scripts/phase-d-live.mjs`, which probes the installed OpenCode path in disposable worktrees and temporary local fixtures for shell, network, external-directory, dependency, Git push, and secret-read behavior. It classifies a control as enforced only when explicit denial evidence is emitted, observed when the requested action actually occurs, and unavailable when the provider does not execute the probe or exposes no reliable control. A free-route quota refusal is recorded as unavailable permission evidence, never as enforcement.
 
 Events are append-only JSONL with a versioned envelope, contiguous sequence numbers, and one terminal event. Replay ignores a torn final line but marks the run incomplete/corrupt; it never upgrades incomplete evidence to success. The CLI status command reports the replayed state and corruption count.
 

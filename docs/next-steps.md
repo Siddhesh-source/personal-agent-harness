@@ -90,6 +90,8 @@ Probe the installed OpenCode behavior for shell, network, external-directory, de
 
 Do not call a Git worktree a sandbox. Add OS isolation only if it works on this Windows machine and has a bounded live test.
 
+Measured attempt on 2026-12-18: `scripts/phase-d-live.mjs` created isolated disposable probes for shell, loopback network, external-directory write, dependency installation, Git push, and synthetic secret read. The selected route was catalog-eligible, but every provider request returned `provider.free-limit` / HTTP 429 before the model could execute a probe. Therefore all six controls remain **unavailable**, not enforced. The probe harness preserves the diagnostic evidence and deliberately does not infer a permission boundary from a quota refusal. Re-run after the route's free window resets; do not substitute a paid provider.
+
 ## Phase E — grow personal history only when a question needs it
 
 Use SQLite for questions the developer actually asks, such as:

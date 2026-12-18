@@ -71,6 +71,12 @@ On 2026-12-18, the live evaluator ran 20 fresh calls across the same five paired
 
 The baseline failure was classified as a provider/tool failure; the other variants completed all five tasks. This is a local ablation result, not evidence that any preparation variant is generally better. The harness does not auto-adopt a variant. Raw attempts and diagnostics are in `.harness/evaluations/personal-phase-c-v1/`; the SQLite index is imported separately and remains local.
 
+## Phase D effective permission probe
+
+On 2026-12-18, six disposable live probes were prepared for the installed Windows/OpenCode path: shell, loopback network, external-directory write, local dependency installation, Git push to a temporary bare remote, and synthetic secret read. Eligibility was refreshed for `opencode/deepseek-v4.1-flash-free` and reported zero input/output price with quota `unknown`.
+
+Every probe returned the provider event `provider.free-limit` / HTTP 429 before the model executed the requested action. The result for all six controls is therefore **unavailable**. This is not evidence that the controls are enforced or bypassed; it is evidence that the current free-route quota prevented the permission experiment. No paid or Codex route was used. Raw event logs and diagnostics are in `.harness/evaluations/personal-phase-d-v1/`; rerun after the free window resets.
+
 ## Phase 1 personal baseline
 
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
