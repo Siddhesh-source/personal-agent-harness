@@ -5,6 +5,7 @@ import { FakeAdapter } from "./fake-adapter.js";
 import { executeFake, loadTask, prepareRun } from "./runner.js";
 import { ValidationError } from "./validation.js";
 import { getEligibility } from "./eligibility.js";
+import { OpenCodeAdapter } from "./opencode-adapter.js";
 
 function usage(): never { console.error("Usage: harness <validate|eligibility|run|status|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -28,7 +29,12 @@ async function main(): Promise<void> {
     if (args.includes("--dry-run")) { console.log(JSON.stringify({ dryRun: true, runId: prepared.runId, taskId: task.taskId, model: task.model.selector, limits: task.limits, policy: task.policy, checks: task.checks.map((check) => check.id), events: logPath }, null, 2)); return; }
     mkdirSync(dirname(logPath), { recursive: true }); const controller = new AbortController();
     const onSignal = () => controller.abort(); process.once("SIGINT", onSignal);
-    const record = await executeFake(task, new EventLog(logPath), new FakeAdapter("success"), controller.signal, prepared.runId);
+    const adapter = args.includes("--opencode") ? new OpenCodeAdapter({ diagnosticPath: `${logPath}.diagnostic.jsonl` }) : new FakeAdapter("success");
+    if (args.includes("--opencode")) {
+      const eligibility = await getEligibility(task.model.selector, { requireOpenSourceLicense: task.model.requireOpenSourceLicense, cachePath: resolve(".harness", "eligibility.json") });
+      if (eligibility.status !== "eligible") { console.log(JSON.stringify({ blocked: true, reasons: eligibility.reasons, eligibility }, null, 2)); process.exitCode = 1; return; }
+    }
+    const record = await executeFake(task, new EventLog(logPath), adapter, controller.signal, prepared.runId);
     process.removeListener("SIGINT", onSignal); console.log(JSON.stringify({ ...record, events: logPath }, null, 2)); if (record.outcome !== "completed") process.exitCode = 1; return;
   }
   if (command === "status") {

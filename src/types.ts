@@ -96,5 +96,21 @@ export interface AgentAdapter {
   readonly name: string;
   readonly version: string;
   readonly adapterVersion: string;
-  start(input: { task: TaskSpec; signal: AbortSignal; emit: (type: string, data: unknown) => void }): Promise<{ success: boolean; error?: string }>;
+  start(input: { task: TaskSpec; signal: AbortSignal; emit: (type: string, data: unknown) => void }): Promise<AdapterResult>;
+}
+
+export interface AdapterUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  reasoningTokens?: number;
+  cacheReadTokens?: number;
+  cacheWriteTokens?: number;
+  requests?: number;
+  rawCost?: number;
+}
+
+export interface AdapterResult {
+  success: boolean;
+  error?: string;
+  usage?: AdapterUsage;
 }

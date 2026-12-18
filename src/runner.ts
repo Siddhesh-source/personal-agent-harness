@@ -32,6 +32,15 @@ export async function executeFake(task: TaskSpec, log: EventLog, adapter: AgentA
   const started = Date.now();
   try {
     const result = await adapter.start({ task, signal, emit: (type, data) => log.append(type, runId, data) });
+    if (result.usage) {
+      if (result.usage.requests !== undefined) record.usage.providerRequests = { provenance: "reported", value: result.usage.requests, unit: "requests", source: adapter.name };
+      if (result.usage.inputTokens !== undefined) record.usage.inputTokens = { provenance: "reported", value: result.usage.inputTokens, unit: "tokens", source: adapter.name };
+      if (result.usage.outputTokens !== undefined) record.usage.outputTokens = { provenance: "reported", value: result.usage.outputTokens, unit: "tokens", source: adapter.name };
+      if (result.usage.reasoningTokens !== undefined) record.usage.reasoningTokens = { provenance: "reported", value: result.usage.reasoningTokens, unit: "tokens", source: adapter.name };
+      if (result.usage.cacheReadTokens !== undefined) record.usage.cacheReadTokens = { provenance: "reported", value: result.usage.cacheReadTokens, unit: "tokens", source: adapter.name };
+      if (result.usage.cacheWriteTokens !== undefined) record.usage.cacheWriteTokens = { provenance: "reported", value: result.usage.cacheWriteTokens, unit: "tokens", source: adapter.name };
+      if (result.usage.rawCost !== undefined) record.usage.additionalCost = unavailable("microUSD", `provider reported raw cost ${result.usage.rawCost} without a currency/unit`);
+    }
     if (signal.aborted || result.error === "cancelled") return finish(record, log, "cancelled", "cancelled", Date.now() - started);
     if (!result.success) return finish(record, log, "failed", result.error ?? "adapter failed", Date.now() - started);
     record.state = "verifying"; log.append("run.state", runId, { state: "verifying" });
