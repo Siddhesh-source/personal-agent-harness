@@ -242,3 +242,9 @@ Completion operations are now implemented in the core CLI: workflow dry-run, per
 The next phase closes the analytics gap without introducing a dashboard or copying repository source into SQLite. Imported envelopes now index verification checks, repair lifecycle events, context fingerprints, instruction status, and skill IDs. New commands are `history run <runId>`, `history health`, and maintenance schema verification now includes the lineage tables. Re-importing an existing envelope backfills missing lineage idempotently, so schema upgrades do not strand older personal evidence.
 
 Acceptance evidence: `npm test` passes 122/122; the captured OpenCode envelope was re-imported into the upgraded schema, `history run` returned its protected check/context/evidence links, and `history health` reported zero orphan links. This remains personal evidence only; no recommendation or default routing change is automatic.
+
+## Next phase completed — verification integrity and review evidence
+
+`verify plan <task.json>` now discovers the repository's declared `npm test` check, retains task-authored protected checks, adds bounded high-risk review checkpoints, and reports missing checks as explicit unknowns. It never executes commands or models. `review record`/`review list` persist explicit developer review decisions, duration, findings, and rollback text as local JSONL. Rejection requires findings; approval never changes routing automatically.
+
+Acceptance evidence: `npm test` passes 125/125. A live provider-free plan against the personal workflow task classified `src/security.ts` as high risk, surfaced the protected check and repository test, and preserved the required semantic/security review as unknown. The provider-free doctor check remained green for trusted personal work and made no model call.

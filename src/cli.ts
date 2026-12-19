@@ -37,6 +37,8 @@ import { renderPersonalReport } from "./personal-report.js";
 import { evaluateAdoption } from "./adoption.js";
 import { verifyHistoryDatabase, importAllEvidence } from "./maintenance.js";
 import { executeWorkflow, planWorkflow } from "./workflow.js";
+import { discoverVerificationPlan } from "./verification-plan.js";
+import { appendReview, readReviews } from "./review.js";
 
 function usage(): never { console.error("Usage: harness <validate|doctor|preflight|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|fallback|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
@@ -59,6 +61,8 @@ async function main(): Promise<void> {
   if (command === "maintenance" && args[0] === "import-all" && args[1]) { const result = importAllEvidence(resolve(args[1]), arg("--db", args) ?? resolve(".harness", "history.db")); console.log(JSON.stringify(result, null, 2)); if (result.rejected > 0) process.exitCode = 1; return; }
   if (command === "maintenance" && (args[0] === "redact" || args[0] === "prune")) { const input = args[1]; const output = args[2]; if (!input || !output) usage(); const result = args[0] === "redact" ? redactJsonl(input, output) : pruneJsonl(input, output, Number(args[3])); console.log(JSON.stringify(result, null, 2)); return; }
   if (command === "maintenance" && args[0] === "doctor") { const db = arg("--db", args) ?? resolve(".harness", "history.db"); const result = verifyHistoryDatabase(db); console.log(JSON.stringify({ database: result, retention: { explicit: true, destructiveDeletion: false }, networkUsed: false, modelExecution: false }, null, 2)); if (!result.valid) process.exitCode = 1; return; }
+  if (command === "verify" && args[0] === "plan" && args[1]) { const task = loadTask(args[1]); const paths = args.filter((value) => value !== "--paths" && !value.startsWith("--") && value !== args[1]).length ? args.slice(2).filter((value) => !value.startsWith("--")) : task.scope.allowedPaths; console.log(JSON.stringify(discoverVerificationPlan(task, paths), null, 2)); return; }
+  if (command === "review") { const action = args[0]; const path = arg("--log", args) ?? resolve(".harness", "reviews.jsonl"); if (action === "record" && args[1]) { const record = appendReview(path, JSON.parse(readFileSync(args[1], "utf8"))); console.log(JSON.stringify({ path, ...record }, null, 2)); return; } if (action === "list") { console.log(JSON.stringify({ path, reviews: readReviews(path) }, null, 2)); return; } usage(); }
   if (command === "eligibility") {
     const selector = args[0]; if (!selector) usage();
     const cachePath = arg("--cache", args) ?? resolve(".harness", "eligibility.json"); const before = args.includes("--diagnose") ? await getEligibility(selector, { cachePath, requireOpenSourceLicense: args.includes("--open-source") }) : null; const result = await getEligibility(selector, { refresh: args.includes("--refresh") || args.includes("--diagnose"), requireOpenSourceLicense: args.includes("--open-source"), cachePath }); if (args.includes("--diagnose")) { console.log(JSON.stringify(compareEligibilityEvidence(before, result), null, 2)); return; }

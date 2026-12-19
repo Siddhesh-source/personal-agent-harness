@@ -224,6 +224,10 @@ This is personal evidence for this repository, account, installed route, and tes
 
 The imported run history now answers “what exactly was verified and prepared for this run?” without retaining task source content. `run_verification_checks`, `run_repairs`, and `run_context` are populated from the envelope and append-only event evidence. `history run` exposes the lineage bundle; `history health` reports orphan links, unavailable request accounting, and terminal-failure counts. Existing envelopes are safely backfilled on duplicate import.
 
+## Verification integrity phase (2026-12-19)
+
+The harness now produces a provider-free verification plan from task checks, repository scripts, and changed-path risk. High-risk changes surface an explicit review checkpoint and remain unknown until a developer reviews them. Review decisions are append-only JSONL records with reviewer, duration, findings, and rollback text; rejected reviews cannot be recorded without findings. No command in this phase executes a model, changes defaults, or treats a discovered check as proof of semantic correctness.
+
 ## Muse Ember held-out window (2026-12-19)
 
 The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.
