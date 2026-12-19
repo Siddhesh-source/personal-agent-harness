@@ -44,7 +44,7 @@ async function main(): Promise<void> {
     const taskPath = args[0]; if (!taskPath) usage();
     const task = loadTask(taskPath); console.log(JSON.stringify({ valid: true, taskId: task.taskId }, null, 2)); return;
   }
-  if (command === "doctor") { const report = await runDoctor({ root: args[0] ?? ".", fallbackManifest: arg("--fallback-manifest", args), approval: arg("--approval", args), historyDb: arg("--db", args) }); console.log(JSON.stringify(report, null, 2)); if (report.recommendation === "hold_for_review") process.exitCode = 1; return; }
+  if (command === "doctor") { const report = await runDoctor({ root: args[0] ?? ".", fallbackManifest: arg("--fallback-manifest", args), approval: arg("--approval", args), historyDb: arg("--db", args), evaluationReport: arg("--evaluation", args) }); console.log(JSON.stringify(report, null, 2)); if (report.recommendation === "hold_for_review") process.exitCode = 1; return; }
   if (command === "eligibility") {
     const selector = args[0]; if (!selector) usage();
     const cachePath = arg("--cache", args) ?? resolve(".harness", "eligibility.json"); const before = args.includes("--diagnose") ? await getEligibility(selector, { cachePath, requireOpenSourceLicense: args.includes("--open-source") }) : null; const result = await getEligibility(selector, { refresh: args.includes("--refresh") || args.includes("--diagnose"), requireOpenSourceLicense: args.includes("--open-source"), cachePath }); if (args.includes("--diagnose")) { console.log(JSON.stringify(compareEligibilityEvidence(before, result), null, 2)); return; }
@@ -72,6 +72,7 @@ async function main(): Promise<void> {
       if (action === "import-preparation") { const result = store.importPreparation(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-routing") { const result = store.importRouting(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-conformance") { const result = store.importConformance(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
+      if (action === "import-evaluation") { const result = store.importEvaluation(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-fallback") { const result = store.importFallback(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
       if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
@@ -79,6 +80,7 @@ async function main(): Promise<void> {
       if (action === "preparation") { console.log(JSON.stringify({ dbPath, preparation: store.preparation() }, null, 2)); return; }
       if (action === "routing") { console.log(JSON.stringify({ dbPath, routing: store.routing() }, null, 2)); return; }
       if (action === "conformance") { console.log(JSON.stringify({ dbPath, conformance: store.conformance() }, null, 2)); return; }
+      if (action === "evaluations") { console.log(JSON.stringify({ dbPath, evaluations: store.evaluations() }, null, 2)); return; }
       if (action === "fallback") { console.log(JSON.stringify({ dbPath, fallback: store.fallback() }, null, 2)); return; }
       if (action === "fallback-summary") { console.log(JSON.stringify({ dbPath, fallbackSummary: store.fallbackSummary() }, null, 2)); return; }
       if (action === "failures") { console.log(JSON.stringify({ dbPath, failures: store.failures() }, null, 2)); return; }

@@ -226,3 +226,5 @@ Large phase scope: personal fallback comparison operations. Live evaluation now 
 The comparison output now carries deterministic bootstrap intervals for verified-success rates, so future held-out runs can show uncertainty instead of only raw percentages.
 
 Completion phase: the `doctor` command now composes the local readiness surfaces into one provider-free operator report. It is the final preflight for this personal harness; remaining work is evidence collection and optional deferred products, not automatic optimization.
+
+Evaluation reports are now first-class history artifacts. The complete personal loop is live-run JSON → history import/query → doctor review; adoption still requires fresh held-out evidence.

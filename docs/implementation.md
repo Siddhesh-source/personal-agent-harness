@@ -142,6 +142,8 @@ Each candidate comparison now includes deterministic bootstrap 95% intervals for
 
 `doctor <root>` is the completion-phase operator check. It composes instruction precedence, OpenCode conformance, local-runtime feasibility, containment capability/proof, Codex interface status, history summary, and optional fallback-manifest/approval validation. It is provider-free, never executes a model, and recommends trusted personal work only when local instructions are clear and OpenCode is installed.
 
+Evaluation JSON reports can now be imported with `history import-evaluation` and queried with `history evaluations`. The history index stores only summary metrics and the raw report, preserving provenance without copying task context.
+
 `instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
 
 `resume <event-log>` now reports resume availability explicitly and fails closed because no provider session-resume protocol is verified. It never replays a request or invents continuation state.
