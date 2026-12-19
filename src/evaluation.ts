@@ -50,7 +50,7 @@ export async function runPairedEvaluation(manifest: EvaluationManifest, executor
 }
 
 export function writeEvaluationResults(report: EvaluationReport, jsonlPath: string, markdownPath: string): void {
-  mkdirSync(dirname(jsonlPath), { recursive: true }); writeFileSync(jsonlPath, `${report.attempts.map((attempt) => JSON.stringify(attempt)).join("\n")}\n`, "utf8"); writeFileSync(markdownPath, renderEvaluationMarkdown(report), "utf8");
+  mkdirSync(dirname(jsonlPath), { recursive: true }); writeFileSync(jsonlPath, `${report.attempts.map((attempt) => JSON.stringify(attempt)).join("\n")}\n`, "utf8"); writeFileSync(markdownPath, renderEvaluationMarkdown(report), "utf8"); writeFileSync(markdownPath.replace(/\.md$/i, ".json"), `${JSON.stringify(report, null, 2)}\n`, "utf8");
 }
 
 export function renderEvaluationMarkdown(report: EvaluationReport): string {

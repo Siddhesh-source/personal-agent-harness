@@ -220,3 +220,5 @@ The personal evidence batch now provides deterministic bootstrap uncertainty, qu
 Local inference feasibility is now probeable without network access. The current machine still needs a measured model-fit/serving benchmark before adding any local profile or fallback.
 
 The local benchmark runner is now available for that next measurement. Supply an already-installed runtime command only; keep model-fit, cancellation, memory use, and quality acceptance as separate measured gates.
+
+Large phase scope: personal fallback comparison operations. Live evaluation now emits JSON reports, and `fallback compare` aggregates multiple selectors under one minimum-task and zero-invalid-change gate. This phase does not add automatic switching, paid escalation, or a universal model ranking.
