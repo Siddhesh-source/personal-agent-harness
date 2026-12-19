@@ -202,6 +202,8 @@ Evaluation report summaries are now deduplicated in SQLite and queryable by mani
 
 The preflight command was exercised against a real task manifest with no eligibility cache refresh. It returned `hold_for_review` for unknown eligibility, preserved `networkUsed: false`, and did not execute a model.
 
+The same gate is now wired to `run --preflight`; the regression test confirms unknown evidence blocks before execution.
+
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
 
 | Lane | First-pass success | Final verified success | Elapsed | Repairs | Invalid changes |

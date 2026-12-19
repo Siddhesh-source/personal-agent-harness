@@ -146,6 +146,8 @@ Evaluation JSON reports can now be imported with `history import-evaluation` and
 
 `preflight <task.json>` is the final task-level gate. It composes instruction conflicts, cached or refreshed eligibility, quota cooldown, containment, path risk, and optional fallback approval. It never executes a model; unknown evidence returns `hold_for_review`, and only all-pass evidence returns `ready_for_explicit_execution`.
 
+`run --preflight <task.json>` enforces that gate immediately before any run setup. It is explicit, fail-closed, and leaves the existing run path unchanged when the flag is omitted.
+
 `instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
 
 `resume <event-log>` now reports resume availability explicitly and fails closed because no provider session-resume protocol is verified. It never replays a request or invents continuation state.

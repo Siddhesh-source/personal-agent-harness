@@ -148,6 +148,7 @@ async function main(): Promise<void> {
   if (command === "run") {
     const taskPath = args[0]; if (!taskPath) usage();
     const task = loadTask(taskPath); const prepared = prepareRun(task); const logPath = arg("--events", args) ?? eventPath(taskPath, prepared.runId);
+    if (args.includes("--preflight")) { const preflight = await runPreflight(taskPath, { refreshEligibility: args.includes("--refresh"), eligibilityCache: arg("--cache", args), quotaLedger: arg("--ledger", args), fallbackManifest: arg("--fallback-manifest", args), approval: arg("--approval", args) }); if (!preflight.ready) { console.log(JSON.stringify({ blocked: true, reason: preflight.recommendation, preflight }, null, 2)); process.exitCode = 1; return; } }
     if (args.includes("--dry-run")) { console.log(JSON.stringify({ dryRun: true, runId: prepared.runId, taskId: task.taskId, model: task.model.selector, limits: task.limits, policy: task.policy, containment: { decision: authorizeContainment(task), status: containmentStatus() }, checks: task.checks.map((check) => check.id), events: logPath }, null, 2)); return; }
     mkdirSync(dirname(logPath), { recursive: true }); const controller = new AbortController();
     const onSignal = () => controller.abort(); process.once("SIGINT", onSignal);

@@ -230,3 +230,5 @@ Completion phase: the `doctor` command now composes the local readiness surfaces
 Evaluation reports are now first-class history artifacts. The complete personal loop is live-run JSON → history import/query → doctor review; adoption still requires fresh held-out evidence.
 
 The task-level preflight now closes the execution boundary: run it before `run --opencode`, resolve any hold or block, then execute explicitly. No automatic model switching or paid escalation was added.
+
+The gate is now enforceable through `run --preflight`; an unknown eligibility cache blocks before worktree creation or adapter start.
