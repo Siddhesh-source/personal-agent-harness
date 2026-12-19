@@ -232,3 +232,5 @@ Evaluation reports are now first-class history artifacts. The complete personal 
 The task-level preflight now closes the execution boundary: run it before `run --opencode`, resolve any hold or block, then execute explicitly. No automatic model switching or paid escalation was added.
 
 The gate is now enforceable through `run --preflight`; an unknown eligibility cache blocks before worktree creation or adapter start.
+
+Muse now has a second clean 3-task held-out window, but the stopping rule still holds because the personal threshold is at least five tasks and two independent windows. Keep collecting real tasks before adoption.

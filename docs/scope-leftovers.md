@@ -251,6 +251,8 @@ Evaluation report summaries are now indexed in the same local history store. Raw
 
 The final task preflight now unifies the execution gates without weakening any unknown state. Remaining deferred work is evidence collection across fresh personal windows and intentionally separate dashboard/service products.
 
+Held-out evidence update: Muse Ember has two clean 3-task windows with zero invalid changes and zero repairs, but each report remains below the five-task gate and no quality rubric has been reviewed. Adoption remains blocked by policy.
+
 ## 10. Evaluation and measurement leftovers
 
 - The personal baseline and Phase C ablation are small directional samples, not stable estimates.

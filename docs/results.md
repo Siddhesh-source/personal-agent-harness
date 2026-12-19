@@ -204,6 +204,10 @@ The preflight command was exercised against a real task manifest with no eligibi
 
 The same gate is now wired to `run --preflight`; the regression test confirms unknown evidence blocks before execution.
 
+## Muse Ember held-out window (2026-12-19)
+
+The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.
+
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
 
 | Lane | First-pass success | Final verified success | Elapsed | Repairs | Invalid changes |
