@@ -2,6 +2,7 @@ let input = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk) => { input += chunk; });
 process.stdin.on("end", () => {
+  if (process.env.FAKE_PROVIDER_ERROR === "1") { process.stdout.write(JSON.stringify({ type: "error", error: { type: "provider.transport", message: "fixture transport failure" } }) + "\n"); return; }
   const delay = Number(process.env.FAKE_PROVIDER_DELAY_MS ?? 0);
   setTimeout(() => {
     if (process.env.FAKE_PROVIDER_EMPTY === "1") process.exit(0);

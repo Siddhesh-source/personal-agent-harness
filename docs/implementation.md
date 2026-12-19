@@ -134,6 +134,8 @@ The escalation ledger adds `escalation record`, `escalation list`, and `escalati
 
 `conformance opencode` probes only local version/help output and emits a versioned adapter-conformance report. Start, model selection, and JSON formatting are observed from help; cancellation, resume, usage provenance, and approval loops remain explicitly unavailable until controlled execution evidence exists.
 
+Provider error events now fail the adapter promptly and terminate the child process; they no longer wait for the outer wall-clock limit. The original structured provider error remains in the returned failure evidence.
+
 `instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
 
 `resume <event-log>` now reports resume availability explicitly and fails closed because no provider session-resume protocol is verified. It never replays a request or invents continuation state.

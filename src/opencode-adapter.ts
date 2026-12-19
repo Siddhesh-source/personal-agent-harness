@@ -81,7 +81,7 @@ export class OpenCodeAdapter implements AgentAdapter {
         input.emit("provider.event", parsed);
         const evidence = inspectProviderEvent(parsed); if (!evidence.valid) input.emit("provider.event.invalid", evidence); else if (evidence.sessionId) sessionId = sessionId ?? evidence.sessionId;
         if (parsed && typeof parsed === "object" && ["text", "message", "assistant", "step_finish"].includes(String((parsed as any).type))) responseEvidence = true;
-        if (parsed && typeof parsed === "object" && (parsed as any).type === "error") providerError = JSON.stringify((parsed as any).error ?? parsed);
+        if (parsed && typeof parsed === "object" && (parsed as any).type === "error") { providerError = JSON.stringify((parsed as any).error ?? parsed); child.kill(); finish({ success: false, error: providerError }, resolve); }
         if (parsed && typeof parsed === "object" && (parsed as any).type === "step_finish") {
           const usage = usageFromStepFinish(parsed); if (usage) latestUsage = usage; if (usage) input.emit("usage.observed", usage);
         }
