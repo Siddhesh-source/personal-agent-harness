@@ -236,3 +236,9 @@ The gate is now enforceable through `run --preflight`; an unknown eligibility ca
 Muse now has a second clean 3-task held-out window, but the stopping rule still holds because the personal threshold is at least five tasks and two independent windows. Keep collecting real tasks before adoption.
 
 Completion operations are now implemented in the core CLI: workflow dry-run, personal report, adoption hold/reject gates, execution-envelope validation, and history schema verification. The remaining gap is deliberate: an approved execution-envelope adapter must be wired before `workflow --execute` can run.
+
+## Next phase completed — personal evidence lineage
+
+The next phase closes the analytics gap without introducing a dashboard or copying repository source into SQLite. Imported envelopes now index verification checks, repair lifecycle events, context fingerprints, instruction status, and skill IDs. New commands are `history run <runId>`, `history health`, and maintenance schema verification now includes the lineage tables. Re-importing an existing envelope backfills missing lineage idempotently, so schema upgrades do not strand older personal evidence.
+
+Acceptance evidence: `npm test` passes 122/122; the captured OpenCode envelope was re-imported into the upgraded schema, `history run` returned its protected check/context/evidence links, and `history health` reported zero orphan links. This remains personal evidence only; no recommendation or default routing change is automatic.

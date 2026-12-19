@@ -90,6 +90,8 @@ async function main(): Promise<void> {
       if (action === "import-fallback") { const result = store.importFallback(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); return; }
       if (action === "import-run") { const result = store.importRun(args[1]); console.log(JSON.stringify({ dbPath, ...result }, null, 2)); if (result.rejected > 0) process.exitCode = 1; return; }
       if (action === "runs") { console.log(JSON.stringify({ dbPath, runs: store.runs() }, null, 2)); return; }
+      if (action === "run") { const runId = args[1]; if (!runId) usage(); console.log(JSON.stringify({ dbPath, run: store.runDetail(runId) }, null, 2)); return; }
+      if (action === "health") { console.log(JSON.stringify({ dbPath, health: store.health() }, null, 2)); return; }
       if (action === "summary") { console.log(JSON.stringify({ dbPath, summary: store.summary() }, null, 2)); return; }
       if (action === "tasks") { console.log(JSON.stringify({ dbPath, tasks: store.byTask() }, null, 2)); return; }
       if (action === "permissions") { console.log(JSON.stringify({ dbPath, permissions: store.permissions() }, null, 2)); return; }

@@ -220,6 +220,10 @@ Measured audit:
 
 This is personal evidence for this repository, account, installed route, and tested revision. It does not rank models, prove containment, or make claims about free tiers, paid tiers, or other developers. Automatic fallback, automatic routing changes, Codex/premium execution, local model installation, and dashboard/service work remain out of scope by design.
 
+## Personal evidence lineage phase (2026-12-19)
+
+The imported run history now answers “what exactly was verified and prepared for this run?” without retaining task source content. `run_verification_checks`, `run_repairs`, and `run_context` are populated from the envelope and append-only event evidence. `history run` exposes the lineage bundle; `history health` reports orphan links, unavailable request accounting, and terminal-failure counts. Existing envelopes are safely backfilled on duplicate import.
+
 ## Muse Ember held-out window (2026-12-19)
 
 The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.

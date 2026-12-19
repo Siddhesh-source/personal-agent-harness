@@ -36,3 +36,10 @@ test("malformed envelope never changes the database", async () => {
   const dir = await mkdtemp(join(tmpdir(), "harness-run-reject-")); const bad = join(dir, "bad.envelope.json"); const dbPath = join(dir, "history.db"); await writeFile(bad, "{not-json");
   const store = new HistoryStore(dbPath); const result = store.importRun(bad); assert.equal(result.rejected, 1); assert.equal(store.runs().length, 0); store.close();
 });
+
+test("run import exposes verification, context, and health lineage without source contents", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "harness-lineage-")); const events = join(dir, "events.jsonl"); const envelopePath = join(dir, "run.envelope.json"); const dbPath = join(dir, "history.db");
+  const log = new EventLog(events); log.append("run.prepared", "run-lineage", {}); log.append("run.started", "run-lineage", {}); log.append("run.state", "run-lineage", { state: "verifying" }); log.append("run.terminal", "run-lineage", { outcome: "completed" });
+  await writeFile(envelopePath, JSON.stringify({ schemaVersion: "1.0.0", runId: "run-lineage", taskId: "task-lineage", repository: { absolutePath: dir, revision: "rev" }, model: { selector: "fake" }, preparation: { contextFingerprint: "fp", instructionStatus: "clear", skillIds: ["context-budget"] }, preflight: { ready: true, recommendation: "ready", checks: [] }, execution: { started: true, terminalState: "completed", providerRequests: 1, providerProvenance: "reported" }, verification: { passed: true, checks: [{ id: "check", passed: true, exitCode: 0, durationMs: 4 }] }, scope: { passed: true, changedPaths: [], violations: [] }, repair: { attempts: 0 }, outcome: "completed", evidence: { rawEventPath: events } }));
+  const store = new HistoryStore(dbPath); store.importRun(envelopePath); const detail = store.runDetail("run-lineage"); assert.equal(detail.checks[0].id, "check"); assert.equal(detail.context.contextFingerprint, "fp"); assert.equal(detail.context.skillIds, "[\"context-budget\"]"); assert.equal(detail.evidence.some((entry) => entry.kind === "events"), true); assert.equal(store.health().orphanEvidenceLinks, 0); store.close();
+});
