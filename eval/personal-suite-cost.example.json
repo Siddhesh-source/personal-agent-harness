@@ -1,0 +1,10 @@
+{
+  "providerMs": 1200,
+  "preparationMs": 80,
+  "reviewMs": 200,
+  "repairMs": 0,
+  "requests": 1,
+  "requestProvenance": "reported",
+  "currency": "USD",
+  "amount": 0
+}

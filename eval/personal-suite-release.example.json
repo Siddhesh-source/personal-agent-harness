@@ -1,0 +1,10 @@
+{
+  "testsPassed": true,
+  "evidenceValid": true,
+  "reviewCoverage": 1,
+  "invalidChanges": 0,
+  "rollback": "git revert <commit>",
+  "ownershipApproved": true,
+  "sampleTasks": 5,
+  "windows": 2
+}

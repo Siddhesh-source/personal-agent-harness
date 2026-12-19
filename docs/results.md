@@ -251,3 +251,9 @@ At revision `0455043`, five real task-shaped tasks were run as ten fresh free-ro
 | Harness | 5/5 | 5/5 | 168,005 ms | 0 | 0 |
 
 For this five-task personal sample, Harness added 1,785 ms total and completed one additional verified task. The direct failure was a real scope violation: an edit to `test/fixtures/provider-fixture.mjs` outside the task's allowed test file. This is a personal baseline observation, not a general claim about models, paid tiers, or harnesses. Ten provider requests were reported; no paid or Codex calls occurred. The attempts are indexed in `.harness/history-personal-phase1.db` and the raw audit remains `.harness/evaluations/personal-phase1-v1/`.
+
+## Personal Operations Suite phase (2026-12-19)
+
+Ten additional controls are now implemented: personal config validation; full cost accounting; rubric-based quality scoring; context provenance; skill provenance validation; recurring-failure clustering; review burden summaries; evidence bundle hashing/validation; retention review; and release/adoption gating with an operator summary. The implementation is deliberately works-for-me-first: no universal ranking, no automatic model switch, no paid escalation, and no default change is inferred from these reports.
+
+Acceptance evidence: `npm test` passes **225/225**, including 50 new named tests. Provider-free CLI checks completed for `suite cost`, `suite context`, and an all-pass `suite release` fixture. Missing usage, review, and provenance remain visible as unknown rather than being treated as success.

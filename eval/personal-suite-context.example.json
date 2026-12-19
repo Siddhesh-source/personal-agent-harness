@@ -1,0 +1,7 @@
+{
+  "fingerprint": "personal-suite-live-check",
+  "itemIds": ["src/personal-suite.ts"],
+  "sources": ["src/personal-suite.ts"],
+  "instructionStatus": "root instructions loaded",
+  "budgetTokens": 5000
+}

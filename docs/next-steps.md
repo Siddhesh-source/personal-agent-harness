@@ -254,3 +254,9 @@ Acceptance evidence: `npm test` passes 125/125. A live provider-free plan agains
 This phase combines task provenance, personal analytics, fallback evidence, and adoption safety into one operator layer. `brief <task.json>` emits a source-free task brief with protected-check hash and unknowns. `analytics summarize|compare` computes verified/first-pass/invalid rates, elapsed variance, preparation, repairs, request provenance, review burden, quality coverage, and bootstrap intervals. `fallback-ledger append|list|summary` preserves explicit selector attempts without automatic switching. `adoption packet` creates a hold-by-default packet with sample, window, invalid-change, review, rollback, ownership, provider-accounting, and regression gates.
 
 The phase adds 50 dedicated test cases and brings the full suite to 175 passing tests. Live local checks produced a task brief, descriptive analytics report, cooldown-aware fallback ledger summary, and an adoption packet that correctly held on one task and one observation window.
+
+## Massive combined phase completed — Personal Operations Suite
+
+This phase combines ten personal-only controls: configuration validation, full cost accounting, quality rubrics, context provenance, skill-manifest provenance, recurring-failure clustering, review-burden summaries, evidence-bundle integrity, retention decisions, and release/adoption gates. Each control preserves unavailable data as an explicit unknown, rejects malformed or unsafe inputs, and never enables automatic routing or default mutation.
+
+The phase adds exactly 50 focused edge-case tests and brings the full suite to 225 passing tests. Provider-free live checks cover `suite cost`, `suite context`, and `suite release`; the release gate remains human-controlled even when all measured conditions pass. These are personal operator controls, not global model claims or a paid-tier comparison.
