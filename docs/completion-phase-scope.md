@@ -1,6 +1,6 @@
 # Completion Phase Scope: Personal Evidence Operations
 
-Status: scoped, not yet implemented
+Status: implemented and audited (2026-12-19)
 
 Owner: this personal Windows/OpenCode harness
 

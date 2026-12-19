@@ -206,6 +206,20 @@ The same gate is now wired to `run --preflight`; the regression test confirms un
 
 The completion batch added 8 new edge-case tests around adoption and execution envelopes, plus workflow and maintenance CLI coverage. `workflow run` remains dry-run-first and fails closed for execution.
 
+## Personal Evidence Operations completion audit (2026-12-19)
+
+The phase is implemented end-to-end for this personal Windows/OpenCode harness. The workflow now supports a deterministic dry run, explicit approval validation, optional explicit OpenCode execution in a disposable worktree, independent verification, versioned envelope emission, lifecycle integrity checks, and SQLite import/query. `history import-run` is atomic and idempotent; malformed, torn, and duplicate-terminal evidence is rejected. Adoption decisions are persisted but never mutate routing defaults.
+
+Measured audit:
+
+- `npm test`: **121/121 passed** (including four new lifecycle/import failure cases).
+- Refreshed exact-selector eligibility: eligible, zero catalog price, quota remaining unknown.
+- Controlled workflow execution: completed, **1 reported provider request**, protected Node check passed, **0 repairs**, **0 scope violations**.
+- Envelope import: `inserted: 1, links: 2`; repeat import: `duplicates: 1`.
+- Database verification: valid, WAL enabled, all required run/evidence/adoption tables and indexes present.
+
+This is personal evidence for this repository, account, installed route, and tested revision. It does not rank models, prove containment, or make claims about free tiers, paid tiers, or other developers. Automatic fallback, automatic routing changes, Codex/premium execution, local model installation, and dashboard/service work remain out of scope by design.
+
 ## Muse Ember held-out window (2026-12-19)
 
 The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.

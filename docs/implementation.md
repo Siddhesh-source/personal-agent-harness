@@ -148,7 +148,9 @@ Evaluation JSON reports can now be imported with `history import-evaluation` and
 
 `run --preflight <task.json>` enforces that gate immediately before any run setup. It is explicit, fail-closed, and leaves the existing run path unchanged when the flag is omitted.
 
-The completion batch adds a dry-run-first `workflow run`, personal report rendering, explicit adoption gates, and local history maintenance verification. `workflow run` cannot execute a model yet; `--execute` fails closed until an approved execution-envelope adapter is configured.
+The completion batch now closes the personal execution loop: `workflow run` is dry-run-first, requires a task-matched approval artifact for `--execute`, runs the existing adapter/worktree/verifier path, emits a versioned envelope, and exposes exact evidence paths. OpenCode execution remains explicit (`--opencode`); no automatic fallback or premium escalation is enabled.
+
+The final evidence-operations implementation adds lifecycle integrity (`run-lifecycle.ts`), envelope evidence validation, idempotent SQLite `history import-run`, `history runs`, adoption-decision persistence, `maintenance import-all`, WAL/index verification, and a complete edge-case suite. A controlled OpenCode smoke on 2026-12-19 completed with one reported request, one passing protected check, zero repairs, and zero scope changes; the envelope imported once and re-imported as a duplicate.
 
 `instructions <repo>` resolves nearby `AGENTS.md` and `README.md` sources by scope precedence, hashes each source, and reports directive conflicts for review. It does not silently flatten contradictory instructions into one prompt.
 

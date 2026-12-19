@@ -326,3 +326,12 @@ These additions must remain behind demonstrated CLI demand. They are not prerequ
 ## 15. Definition of “nothing left out” for this ledger
 
 This document intentionally preserves all original categories even when they are deferred: adapters, lifecycle, spending, eligibility, licensing, local inference, context, skills, routing, fallback, permissions, containment, verification, repair, evaluation, history, analytics, recommendations, ownership, learning, Codex escalation, dashboard, service, and product boundaries. New work may add implementation and evidence, but it must not silently delete a requirement, convert unknown into success, or convert observed behavior into enforcement.
+
+## Completion-phase implementation ledger (2026-12-19)
+
+The scoped Personal Evidence Operations phase is now implemented and live-audited. The remaining items below are intentionally outside this phase rather than hidden leftovers:
+
+- **Complete:** versioned execution envelope, lifecycle writer, exactly-once terminal validation, torn-log rejection, SQLite `run_envelopes`/`run_evidence_links`/`adoption_decisions` schema, atomic/idempotent `history import-run`, `history runs`, dry-run-first workflow, approval-gated explicit execution, independent verification linkage, adoption persistence, import-all maintenance, WAL/index verification, and redaction/prune primitives.
+- **Measured:** one controlled OpenCode workflow task on this personal repository; one reported request, successful protected check, zero repairs, zero scope violations, envelope import and duplicate re-import.
+- **Still unknown by design:** provider remaining quota, inner token ceilings, exact model license, OS containment enforcement, semantic correctness beyond declared checks, quality-review burden, and fallback quality.
+- **Deferred by scope:** automatic model switching, paid/Codex execution, local model installation, background service, dashboard, cross-machine claims, and universal model ranking.
