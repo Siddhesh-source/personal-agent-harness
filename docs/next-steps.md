@@ -222,3 +222,5 @@ Local inference feasibility is now probeable without network access. The current
 The local benchmark runner is now available for that next measurement. Supply an already-installed runtime command only; keep model-fit, cancellation, memory use, and quality acceptance as separate measured gates.
 
 Large phase scope: personal fallback comparison operations. Live evaluation now emits JSON reports, and `fallback compare` aggregates multiple selectors under one minimum-task and zero-invalid-change gate. This phase does not add automatic switching, paid escalation, or a universal model ranking.
+
+The comparison output now carries deterministic bootstrap intervals for verified-success rates, so future held-out runs can show uncertainty instead of only raw percentages.

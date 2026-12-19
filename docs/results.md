@@ -194,6 +194,8 @@ After the recorded cooldown window elapsed, a three-task controlled smoke used t
 
 The comparison operations layer is provider-free: candidate reports can be aggregated only when the declared personal evidence gates pass, and the output always carries `automaticRoutingChange: false`.
 
+Comparison candidates now include deterministic bootstrap intervals for direct and harness success rates; these are descriptive uncertainty bounds and do not authorize a routing change.
+
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
 
 | Lane | First-pass success | Final verified success | Elapsed | Repairs | Invalid changes |
