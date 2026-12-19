@@ -228,6 +228,17 @@ The imported run history now answers “what exactly was verified and prepared f
 
 The harness now produces a provider-free verification plan from task checks, repository scripts, and changed-path risk. High-risk changes surface an explicit review checkpoint and remain unknown until a developer reviews them. Review decisions are append-only JSONL records with reviewer, duration, findings, and rollback text; rejected reviews cannot be recorded without findings. No command in this phase executes a model, changes defaults, or treats a discovered check as proof of semantic correctness.
 
+## Personal Operations Scale phase (2026-12-19)
+
+The combined heavy phase is complete. Production additions cover task briefs, observation validation/ingestion, personal metrics, uncertainty intervals, regression comparison, fallback ledgering, and adoption packets. The implementation records unavailable usage and missing review evidence as unknown; it cannot silently promote a route or mutate a default. The suite now reports **175/175 passing tests**, including exactly 50 new phase-specific cases.
+
+Provider-free operator audit:
+
+- `brief eval/workflow-smoke.local.json` produced a revision-pinned brief with protected-check hash and semantic/provider unknowns.
+- `analytics summarize eval/personal-observations.example.jsonl` produced descriptive one-task metrics and correctly held adoption.
+- `fallback-ledger summary` preserved a skipped Muse fallback with unknown request accounting.
+- `adoption packet` returned `hold` at 1/5 tasks and 1/2 windows with `automaticDefaultChange: false`.
+
 ## Muse Ember held-out window (2026-12-19)
 
 The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.

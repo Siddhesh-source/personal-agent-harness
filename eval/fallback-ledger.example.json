@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","id":"fallback-example-1","taskId":"workflow-smoke","selector":"opencode/muse-ember-1.1-free","rank":2,"outcome":"skipped","reason":"cooldown active","providerRequests":null,"providerRequestProvenance":"unavailable","elapsedMs":0,"approvalId":"approval-example","createdAt":"2026-12-19T00:00:00.000Z"}

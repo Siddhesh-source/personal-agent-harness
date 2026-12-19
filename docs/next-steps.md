@@ -248,3 +248,9 @@ Acceptance evidence: `npm test` passes 122/122; the captured OpenCode envelope w
 `verify plan <task.json>` now discovers the repository's declared `npm test` check, retains task-authored protected checks, adds bounded high-risk review checkpoints, and reports missing checks as explicit unknowns. It never executes commands or models. `review record`/`review list` persist explicit developer review decisions, duration, findings, and rollback text as local JSONL. Rejection requires findings; approval never changes routing automatically.
 
 Acceptance evidence: `npm test` passes 125/125. A live provider-free plan against the personal workflow task classified `src/security.ts` as high risk, surfaced the protected check and repository test, and preserved the required semantic/security review as unknown. The provider-free doctor check remained green for trusted personal work and made no model call.
+
+## Massive combined phase completed — Personal Operations Scale
+
+This phase combines task provenance, personal analytics, fallback evidence, and adoption safety into one operator layer. `brief <task.json>` emits a source-free task brief with protected-check hash and unknowns. `analytics summarize|compare` computes verified/first-pass/invalid rates, elapsed variance, preparation, repairs, request provenance, review burden, quality coverage, and bootstrap intervals. `fallback-ledger append|list|summary` preserves explicit selector attempts without automatic switching. `adoption packet` creates a hold-by-default packet with sample, window, invalid-change, review, rollback, ownership, provider-accounting, and regression gates.
+
+The phase adds 50 dedicated test cases and brings the full suite to 175 passing tests. Live local checks produced a task brief, descriptive analytics report, cooldown-aware fallback ledger summary, and an adoption packet that correctly held on one task and one observation window.
