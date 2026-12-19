@@ -1,0 +1,3 @@
+import { existsSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+export function verifyHistoryDatabase(path: string): { valid: boolean; path: string; tables: string[]; missing: string[] } { if (!existsSync(path)) return { valid: false, path, tables: [], missing: ["database"] }; const db = new DatabaseSync(path); const tables = (db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all() as any[]).map((row) => row.name); db.close(); const required = ["evaluation_attempts", "run_events", "evaluation_reports", "fallback_reports"]; return { valid: required.every((table) => tables.includes(table)), path, tables, missing: required.filter((table) => !tables.includes(table)) }; }

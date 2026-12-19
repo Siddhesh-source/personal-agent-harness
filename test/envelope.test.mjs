@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { envelopeHash, validateExecutionEnvelope } from "../dist/execution-envelope.js";
+const base = (root) => ({ schemaVersion: "1.0.0", runId: "r1", taskId: "t1", repository: { absolutePath: root, revision: "abc" }, model: { selector: "opencode/free" }, preparation: { instructionStatus: "clear", skillIds: [] }, preflight: { ready: true, recommendation: "ready", checks: [] }, execution: { started: true, terminalState: "completed", providerRequests: 1, providerProvenance: "reported" }, verification: { passed: true, checks: [] }, scope: { passed: true, changedPaths: [], violations: [] }, repair: { attempts: 0 }, outcome: "completed", evidence: { rawEventPath: join(root, "events.jsonl") } });
+test("execution envelope validates a complete successful record", async () => { const dir = await mkdtemp(join(tmpdir(), "envelope-ok-")); await writeFile(join(dir, "events.jsonl"), "{}\n"); const value = base(dir); validateExecutionEnvelope(value); assert.equal(envelopeHash(value).length, 64); });
+test("execution envelope rejects success without verification", async () => { const dir = await mkdtemp(join(tmpdir(), "envelope-bad-")); await writeFile(join(dir, "events.jsonl"), "{}\n"); const value = base(dir); value.verification.passed = false; assert.throws(() => validateExecutionEnvelope(value), /completed envelope/); });
+test("execution envelope rejects invalid terminal outcomes", () => { const value = base("."); value.outcome = "unknown"; assert.throws(() => validateExecutionEnvelope(value), /outcome is invalid/); });

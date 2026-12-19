@@ -204,6 +204,8 @@ The preflight command was exercised against a real task manifest with no eligibi
 
 The same gate is now wired to `run --preflight`; the regression test confirms unknown evidence blocks before execution.
 
+The completion batch added 8 new edge-case tests around adoption and execution envelopes, plus workflow and maintenance CLI coverage. `workflow run` remains dry-run-first and fails closed for execution.
+
 ## Muse Ember held-out window (2026-12-19)
 
 The controlled Muse protocol was repeated in a fresh local window with the same three task categories. Direct completed `3/3` in `48,121 ms`; harness completed `3/3` in `38,252 ms`; both had zero invalid changes and zero repairs, with one reported provider request per call. The harness was `9,869 ms` faster in this window. The evidence stopping rule remains **hold** at three tasks and one window; this is personal repeated evidence, not a default or model-ranking decision.

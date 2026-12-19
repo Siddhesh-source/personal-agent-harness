@@ -234,3 +234,5 @@ The task-level preflight now closes the execution boundary: run it before `run -
 The gate is now enforceable through `run --preflight`; an unknown eligibility cache blocks before worktree creation or adapter start.
 
 Muse now has a second clean 3-task held-out window, but the stopping rule still holds because the personal threshold is at least five tasks and two independent windows. Keep collecting real tasks before adoption.
+
+Completion operations are now implemented in the core CLI: workflow dry-run, personal report, adoption hold/reject gates, execution-envelope validation, and history schema verification. The remaining gap is deliberate: an approved execution-envelope adapter must be wired before `workflow --execute` can run.
