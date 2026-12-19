@@ -166,6 +166,10 @@ The bounded local benchmark runner records repeated latency, p95, output-match, 
 
 The local quota ledger records provider free-limit/429 evidence per selector, including `retryAfterMs` when supplied and a computed cooldown deadline. The live Phase D refusal and Muse fallback refusal provide the evidence shape this ledger is designed to retain. A known cooldown blocks repeated `run --opencode` attempts for that selector; missing retry information remains unknown rather than becoming an invented timeout.
 
+## HY4 controlled smoke (2026-12-18/19, inconclusive)
+
+The same three-task protocol was attempted with `opencode/hy4-flash-free`. The localized-doc and multi-file tasks completed in both direct and harness lanes with protected checks and no recorded scope violations. The final security-test task did not produce a valid paired result: the direct lane received `provider.transport` / `getaddrinfo ENOTFOUND opencode.ai`, while the harness lane eventually failed closed on its wall-clock limit after the model session remained active. This is an environment/provider failure, not a quality score. HY4 remains unranked and non-adoptable; preserve the raw logs in `.harness/evaluations/live-hy4-20261218/` and repeat only after connectivity and timeout behavior are stable.
+
 The post-implementation adapter smoke at 2026-12-18T12:01:37Z captured a live `provider.free-limit` error with `status: 429` and `retryAfterMs: 4,490,000` (about 74.8 minutes). The ledger computed a selector cooldown through 13:16:27Z and reported it as active. No fallback or paid call was attempted.
 
 ## Phase E personal history index

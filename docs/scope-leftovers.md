@@ -73,6 +73,8 @@ Still missing:
 - Measured fallback performance for Muse Ember and HY4.
 
 Status update: a three-task Muse Ember controlled smoke now exists with complete verified success in both lanes and zero invalid changes. It is still below the five-task personal evidence gate, has no quality review scores, and does not establish a model ranking; HY4 and held-out repetition remain outstanding.
+
+HY4 status update: two of three controlled tasks completed in both lanes, but the final paired task was invalidated by a DNS transport failure in the direct lane and a wall-clock timeout in the harness lane. HY4 therefore remains unmeasured for adoption purposes.
 - A formal Pareto gate balancing verified success, elapsed time, requests, preparation, repairs, and review effort.
 
 Acceptance addition: retain a configuration only after repeated personal held-out tasks show no safety/ownership regression and a measured improvement in at least one declared personal objective without unacceptable regressions elsewhere.
