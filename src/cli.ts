@@ -31,8 +31,9 @@ import { resolveInstructions } from "./instructions.js";
 import { appendFallbackReport } from "./fallback-report.js";
 import { planFallback, validateFallbackManifest } from "./fallback-manifest.js";
 import { createFallbackApproval, policyFromApproval, writeFallbackApproval } from "./fallback-approval.js";
+import { runDoctor } from "./doctor.js";
 
-function usage(): never { console.error("Usage: harness <validate|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|fallback|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
+function usage(): never { console.error("Usage: harness <validate|doctor|eligibility|context|route|history|ownership|quota|learning|containment|evaluate|evidence|local|privacy|risk|readiness|codex|escalation|conformance|instructions|fallback|run|status|resume|cancel> ..."); process.exit(2); throw new Error("unreachable"); }
 function arg(name: string, args: string[]): string | undefined { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; }
 function eventPath(taskPath: string, runId: string): string { return resolve(dirname(taskPath), ".harness", `${runId}.jsonl`); }
 
@@ -43,6 +44,7 @@ async function main(): Promise<void> {
     const taskPath = args[0]; if (!taskPath) usage();
     const task = loadTask(taskPath); console.log(JSON.stringify({ valid: true, taskId: task.taskId }, null, 2)); return;
   }
+  if (command === "doctor") { const report = await runDoctor({ root: args[0] ?? ".", fallbackManifest: arg("--fallback-manifest", args), approval: arg("--approval", args), historyDb: arg("--db", args) }); console.log(JSON.stringify(report, null, 2)); if (report.recommendation === "hold_for_review") process.exitCode = 1; return; }
   if (command === "eligibility") {
     const selector = args[0]; if (!selector) usage();
     const cachePath = arg("--cache", args) ?? resolve(".harness", "eligibility.json"); const before = args.includes("--diagnose") ? await getEligibility(selector, { cachePath, requireOpenSourceLicense: args.includes("--open-source") }) : null; const result = await getEligibility(selector, { refresh: args.includes("--refresh") || args.includes("--diagnose"), requireOpenSourceLicense: args.includes("--open-source"), cachePath }); if (args.includes("--diagnose")) { console.log(JSON.stringify(compareEligibilityEvidence(before, result), null, 2)); return; }

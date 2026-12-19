@@ -196,6 +196,8 @@ The comparison operations layer is provider-free: candidate reports can be aggre
 
 Comparison candidates now include deterministic bootstrap intervals for direct and harness success rates; these are descriptive uncertainty bounds and do not authorize a routing change.
 
+The completion-phase `doctor` check now reports instruction state, OpenCode conformance, local inference availability, containment proof, Codex status, history summary, and fallback approval state in one JSON result. It preserves `networkUsed: false` and `modelExecution: false`.
+
 At revision `0455043`, five real task-shaped tasks were run as ten fresh free-route calls. The task categories were localized bug, multi-file feature, and security/test-sensitive work, with repeated categories allowed because a personal baseline needs several normal tasks rather than one example per category.
 
 | Lane | First-pass success | Final verified success | Elapsed | Repairs | Invalid changes |

@@ -224,3 +224,5 @@ The local benchmark runner is now available for that next measurement. Supply an
 Large phase scope: personal fallback comparison operations. Live evaluation now emits JSON reports, and `fallback compare` aggregates multiple selectors under one minimum-task and zero-invalid-change gate. This phase does not add automatic switching, paid escalation, or a universal model ranking.
 
 The comparison output now carries deterministic bootstrap intervals for verified-success rates, so future held-out runs can show uncertainty instead of only raw percentages.
+
+Completion phase: the `doctor` command now composes the local readiness surfaces into one provider-free operator report. It is the final preflight for this personal harness; remaining work is evidence collection and optional deferred products, not automatic optimization.

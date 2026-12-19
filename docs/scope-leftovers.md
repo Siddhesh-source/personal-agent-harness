@@ -245,6 +245,8 @@ Still missing from the original scope:
 
 The React dashboard remains intentionally deferred. It is not missing by accident; it is waiting for repeated CLI use to justify a second interface.
 
+Completion status: the provider-free `doctor` command now composes the current personal readiness surfaces into one operator report. It does not erase deferred evidence: local inference, containment enforcement, live fallback repetition, quality review, and dashboard/service work remain explicitly visible as unknown or deferred.
+
 ## 10. Evaluation and measurement leftovers
 
 - The personal baseline and Phase C ablation are small directional samples, not stable estimates.
