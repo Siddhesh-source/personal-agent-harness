@@ -228,3 +228,5 @@ The comparison output now carries deterministic bootstrap intervals for verified
 Completion phase: the `doctor` command now composes the local readiness surfaces into one provider-free operator report. It is the final preflight for this personal harness; remaining work is evidence collection and optional deferred products, not automatic optimization.
 
 Evaluation reports are now first-class history artifacts. The complete personal loop is live-run JSON → history import/query → doctor review; adoption still requires fresh held-out evidence.
+
+The task-level preflight now closes the execution boundary: run it before `run --opencode`, resolve any hold or block, then execute explicitly. No automatic model switching or paid escalation was added.

@@ -249,6 +249,8 @@ Completion status: the provider-free `doctor` command now composes the current p
 
 Evaluation report summaries are now indexed in the same local history store. Raw reports remain authoritative; no recommendation is generated from the index alone.
 
+The final task preflight now unifies the execution gates without weakening any unknown state. Remaining deferred work is evidence collection across fresh personal windows and intentionally separate dashboard/service products.
+
 ## 10. Evaluation and measurement leftovers
 
 - The personal baseline and Phase C ablation are small directional samples, not stable estimates.
